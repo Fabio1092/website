@@ -1,0 +1,223 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/pkvBeitragserhoehung/Hero.astro";
+import TrustBar from "@/components/pkvBeitragserhoehung/TrustBar.astro";
+import ProblemSection from "@/components/pkvBeitragserhoehung/ProblemSection.astro";
+import CalculatorSection from "@/components/pkvBeitragserhoehung/CalculatorSection.astro";
+import CausesSection from "@/components/pkvBeitragserhoehung/CausesSection.astro";
+import TerminationRightSection from "@/components/pkvBeitragserhoehung/TerminationRightSection.astro";
+import CriteriaSection from "@/components/pkvBeitragserhoehung/CriteriaSection.astro";
+import RisksSection from "@/components/pkvBeitragserhoehung/RisksSection.astro";
+import ProcessSteps from "@/components/ProcessSteps.astro";
+import AudienceSection from "@/components/pkvBeitragserhoehung/AudienceSection.astro";
+import AboutSection from "@/components/pkvBeitragserhoehung/AboutSection.astro";
+import Testimonials from "@/components/home/Testimonials.astro";
+import FaqSection, { type BapFaq } from "@/components/pkvBeitragserhoehung/FaqSection.astro";
+import FinalCtaSection from "@/components/pkvBeitragserhoehung/FinalCtaSection.astro";
+import SourcesSection from "@/components/pkvBeitragserhoehung/SourcesSection.astro";
+import StickyCta from "@/components/pkvBeitragserhoehung/StickyCta.astro";
+
+const pageTitle = "PKV-Beitragserhöhung? Jetzt Wechsel prüfen | Fabio Rumpf";
+const pageDescription =
+  "Deine PKV wird schon wieder teurer? Erfahre, wann sich ein Versichererwechsel lohnt und welche Alternativen du hast. Jetzt kostenloses Erstgespräch buchen.";
+const headline = "Deine private Krankenversicherung wird schon wieder teurer? Zeit, deine Alternativen zu prüfen.";
+
+// Date of the content as written; update dateModified whenever the content changes.
+const published = "2026-12-01";
+const modified = "2026-12-01";
+const modifiedLabel = new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" }).format(new Date(modified));
+
+const siteUrl = new URL("/", Astro.site).toString();
+const canonicalUrl = new URL("/pkv-beitragserhoehung/", Astro.site).toString();
+const aboutUrl = new URL("/ueber-mich/", Astro.site).toString();
+
+const faqs: BapFaq[] = [
+  {
+    question: "Muss ich eine Beitragserhöhung meiner PKV akzeptieren?",
+    answer:
+      "Nein. Bei einer entsprechenden Beitragsanpassung kannst du von deinem gesetzlichen Sonderkündigungsrecht Gebrauch machen. Ob ein Versichererwechsel wirtschaftlich und gesundheitlich sinnvoll ist, sollte allerdings vorher geprüft werden.",
+  },
+  {
+    question: "Wie lange habe ich nach einer Beitragserhöhung Zeit, meine PKV zu kündigen?",
+    answer:
+      "Grundsätzlich zwei Monate ab Zugang der Änderungsmitteilung gemäß § 205 Abs. 4 VVG. Maßgeblich sind die konkreten Umstände deiner Beitragsanpassung. Zusätzlich muss der lückenlose Anschlussversicherungsschutz sichergestellt und fristgerecht nachgewiesen werden.",
+  },
+  {
+    question: "Kann ich meine PKV trotz Vorerkrankungen wechseln?",
+    answer:
+      "Das hängt von deiner individuellen gesundheitlichen Vorgeschichte und den Annahmerichtlinien der jeweiligen Gesellschaft ab. Eine anonyme Risikovoranfrage kann dabei helfen, mögliche Optionen vor einer verbindlichen Antragstellung zu ermitteln.",
+  },
+  {
+    question: "Verliere ich bei einem PKV-Wechsel meine Alterungsrückstellungen?",
+    answer:
+      "Bei Verträgen ab 2009 ist grundsätzlich ein Teil der Alterungsrückstellungen übertragbar. Nicht übertragbare Anteile können beim bisherigen Versicherer verbleiben. Bei älteren Verträgen ist ein externer Wechsel deshalb besonders sorgfältig abzuwägen.",
+  },
+  {
+    question: "Kann ich durch einen Wechsel dauerhaft Geld sparen?",
+    answer:
+      "Ein Wechsel kann zu einem günstigeren Beitrag oder einem besseren Preis-Leistungs-Verhältnis führen. Dauerhafte Einsparungen lassen sich jedoch nicht garantieren, da auch der neue Versicherer seine Beiträge künftig anpassen kann.",
+  },
+  {
+    question: "Kann ich meine PKV auch ohne Beitragserhöhung wechseln?",
+    answer:
+      "Grundsätzlich ja. Dabei gelten die regulären Kündigungsfristen und gegebenenfalls vereinbarte Mindestvertragslaufzeiten. Auch hier muss ein lückenloser Versicherungsschutz sichergestellt sein.",
+  },
+  {
+    question: "Ist ein Versichererwechsel auch nach vielen Jahren sinnvoll?",
+    answer:
+      "Je länger du privat versichert bist, desto genauer müssen die Auswirkungen eines Wechsels geprüft werden. Insbesondere dein heutiges Eintrittsalter, deine Alterungsrückstellungen und dein Gesundheitszustand spielen dabei eine wichtige Rolle.",
+  },
+  {
+    question: "Was kostet mich das Erstgespräch?",
+    answer:
+      "Das Erstgespräch ist für dich kostenlos und unverbindlich. Entscheidest du dich anschließend für einen Versicherungsabschluss über mich, erhalte ich eine Vergütung in Form einer Courtage von der Versicherungsgesellschaft.",
+  },
+];
+
+const author = {
+  "@type": "Person",
+  "@id": `${aboutUrl}#fabio-rumpf`,
+  name: "Fabio Rumpf",
+  jobTitle: "Versicherungsmakler",
+  url: aboutUrl,
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: "de-DE",
+      isPartOf: { "@type": "WebSite", "@id": `${siteUrl}#website`, url: siteUrl, name: "Fabio Rumpf Makler" },
+      breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
+      primaryImageOfPage: new URL("/images/og-image.jpg", Astro.site).toString(),
+      datePublished: published,
+      dateModified: modified,
+    },
+    {
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      headline,
+      description: pageDescription,
+      inLanguage: "de-DE",
+      mainEntityOfPage: { "@id": `${canonicalUrl}#webpage` },
+      image: new URL("/images/og-image.jpg", Astro.site).toString(),
+      datePublished: published,
+      dateModified: modified,
+      author,
+      publisher: { "@type": "Organization", name: "Fabio Rumpf Makler", url: siteUrl },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "PKV", item: new URL("/private-krankenversicherung-kassel/", Astro.site).toString() },
+        { "@type": "ListItem", position: 3, name: "Beitragserhöhung", item: canonicalUrl },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      isPartOf: { "@id": `${canonicalUrl}#webpage` },
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<Layout title={pageTitle} description={pageDescription} fullTitle>
+  <Hero updatedIso={modified} updatedLabel={modifiedLabel} />
+  <TrustBar />
+  <ProblemSection />
+  <CalculatorSection />
+  <CausesSection />
+  <TerminationRightSection />
+  <CriteriaSection />
+  <RisksSection />
+  <ProcessSteps
+    id="beratungsprozess"
+    title="Erst die Möglichkeiten prüfen. Dann entscheiden."
+    intro="Mein Beratungsansatz unterscheidet sich bewusst von einem einfachen Online-PKV-Vergleich. Ich möchte dir nicht einfach eine Liste günstigerer Krankenversicherungen vorlegen und dich anschließend mit der Entscheidung alleinlassen. Stattdessen gehen wir strukturiert vor."
+    ctaLabel="Kostenloses Erstgespräch buchen"
+    ctaId="pkv_bap_process"
+    steps={[
+      {
+        number: "1",
+        duration: "Schritt 1",
+        title: "Kostenloses Erstgespräch",
+        description:
+          "In einem kurzen Gespräch besprechen wir deinen aktuellen Versicherer, deine Beitragserhöhung, deine Ausgangssituation und deine Erwartungen. Dabei klären wir zunächst, ob eine weiterführende Wechselberatung für dich sinnvoll ist.",
+      },
+      {
+        number: "2",
+        duration: "Schritt 2",
+        title: "Analyse deines bestehenden Vertrags",
+        description:
+          "Wir schauen uns deinen bisherigen Versicherungsschutz, deine Tarifbedingungen, deine Beitragsentwicklung und den möglichen Übertragungswert deiner Alterungsrückstellungen an. So schaffen wir eine vernünftige Vergleichsgrundlage.",
+      },
+      {
+        number: "3",
+        duration: "Schritt 3",
+        title: "Gesundheitsprüfung und anonyme Risikovoranfrage",
+        description:
+          "Falls erforderlich, bereiten wir deine gesundheitliche Vorgeschichte gemeinsam auf und prüfen anonym bei ausgewählten Gesellschaften, unter welchen Voraussetzungen eine Aufnahme möglich wäre.",
+      },
+      {
+        number: "4",
+        duration: "Schritt 4",
+        title: "Marktvergleich und konkrete Empfehlung",
+        description:
+          "Auf Basis deiner Anforderungen und der tatsächlichen Wechselmöglichkeiten vergleichen wir geeignete Versicherungsgesellschaften. Du erfährst, welche Vorteile, Nachteile und finanziellen Auswirkungen ein Wechsel für dich hätte.",
+      },
+      {
+        number: "5",
+        duration: "Schritt 5",
+        title: "Entscheidung und sichere Umsetzung",
+        description:
+          "Wenn ein Wechsel sinnvoll ist und du dich dafür entscheidest, begleite ich dich bei der Antragstellung, der Abstimmung der Kündigungsfristen und dem Übergang zum neuen Versicherer. Sollte dein bisheriger Vertrag weiterhin die bessere Lösung sein, sage ich dir das genauso offen.",
+      },
+    ]}
+    closing={{
+      title: "Lass uns deine Möglichkeiten in Ruhe prüfen.",
+      text: "Im kostenlosen Erstgespräch klären wir, ob eine weiterführende Wechselberatung für dich sinnvoll ist.",
+    }}
+  />
+  <AudienceSection />
+  <AboutSection />
+  <Testimonials />
+  <FaqSection faqs={faqs} />
+  <FinalCtaSection />
+  <SourcesSection updatedIso={modified} updatedLabel={modifiedLabel} />
+  <StickyCta />
+</Layout>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+<script>
+  // Page events for GTM. They carry the button position or FAQ number only — never entered amounts.
+  // Consent is enforced by Consent Mode in GTM; a completed booking is tracked separately on /erstgespraech-danke/.
+  const push = (data: Record<string, unknown>) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(data);
+  };
+
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLElement>('[data-cta^="pkv_bap_"]');
+    if (link) push({ event: "pkv_bap_cta_click", cta_position: link.dataset.cta!.slice("pkv_bap_".length) });
+  });
+
+  document.querySelectorAll<HTMLDetailsElement>("details[data-bap-faq]").forEach((faq) => {
+    faq.addEventListener("toggle", () => {
+      if (faq.open) push({ event: "pkv_bap_faq_open", faq_position: Number(faq.dataset.bapFaq) });
+    });
+  });
+</script>

@@ -1,0 +1,74 @@
+---
+import { CalendarClock, HeartPulse, Scale, RefreshCw, FileSearch } from "lucide-react";
+import BookingLink from "@/components/pkvBeitragserhoehung/BookingLink.astro";
+
+const criteria = [
+  {
+    icon: CalendarClock,
+    title: "Du bist noch nicht lange privat versichert.",
+    text: "Je kürzer du bisher privat versichert bist, desto geringer können die Nachteile durch nicht übertragbare Alterungsrückstellungen ausfallen.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Dein Gesundheitszustand ermöglicht einen Wechsel.",
+    text: "Wenn deine gesundheitliche Vorgeschichte eine Aufnahme bei einer anderen Gesellschaft zu attraktiven Konditionen ermöglicht, können sich zusätzliche Möglichkeiten ergeben.",
+  },
+  {
+    icon: Scale,
+    title: "Dein aktuelles Preis-Leistungs-Verhältnis überzeugt dich nicht mehr.",
+    text: "Möglicherweise gibt es Tarife, die bei vergleichbarem Beitrag einen besseren Leistungsumfang bieten oder deine Anforderungen günstiger erfüllen.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Deine Lebenssituation hat sich verändert.",
+    text: "Seit deinem ursprünglichen Vertragsabschluss haben sich vielleicht dein Einkommen, deine berufliche Situation, deine Familienplanung oder deine persönlichen Anforderungen verändert.",
+  },
+  {
+    icon: FileSearch,
+    title: "Du hast deine PKV seit Jahren nicht mehr überprüfen lassen.",
+    text: "Der Versicherungsmarkt entwickelt sich weiter. Deine damalige Entscheidung muss deshalb nicht zwangsläufig auch heute noch die beste für dich sein.",
+  },
+];
+---
+
+<section id="wann-lohnt-sich-ein-wechsel" class="scroll-mt-24 bg-white py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+        Wann kann sich der Wechsel zu einer anderen privaten Krankenversicherung lohnen?
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        Ein Wechsel des Versicherers kann insbesondere dann interessant sein, wenn mehrere der folgenden Punkte auf
+        dich zutreffen:
+      </p>
+    </div>
+
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        criteria.map((item) => (
+          <li class="flex flex-col rounded-2xl border border-black/5 bg-brand-50/30 p-6">
+            <item.icon className="h-6 w-6 text-brand-600" aria-hidden="true" />
+            <h3 class="mt-4 font-serif text-lg font-semibold leading-snug text-ink-950">{item.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-ink-700/80">{item.text}</p>
+          </li>
+        ))
+      }
+      <li class="flex flex-col justify-between rounded-2xl bg-ink-950 p-6 text-white">
+        <div>
+          <p class="font-serif text-lg font-semibold leading-snug">Du möchtest wissen, ob ein Wechsel für dich sinnvoll ist?</p>
+          <p class="mt-2 text-base leading-relaxed text-white/75">
+            In einem kostenlosen Erstgespräch schauen wir gemeinsam, welche Möglichkeiten in deiner Situation bestehen.
+          </p>
+        </div>
+        <div class="mt-6">
+          <BookingLink position="criteria" label="Jetzt Wechselmöglichkeiten prüfen lassen" variant="compact" class="w-full" />
+        </div>
+      </li>
+    </ul>
+
+    <p class="mt-8 max-w-2xl text-base leading-relaxed text-ink-700/80">
+      Ob einer dieser Punkte allein oder in Kombination tatsächlich einen Wechsel rechtfertigt, lässt sich nur
+      individuell beurteilen.
+    </p>
+  </div>
+</section>

@@ -12,6 +12,7 @@ export const primaryNav: NavLink[] = [
     href: "/private-krankenversicherung-kassel/",
     children: [
       { label: "PKV im Überblick", href: "/private-krankenversicherung-kassel/" },
+      { label: "PKV-Beitragserhöhung", href: "/pkv-beitragserhoehung/" },
       { label: "PKV für Angestellte", href: "/pkv-angestellte-kassel/" },
       { label: "PKV für Selbstständige", href: "/pkv-selbststaendige-kassel/" },
       { label: "PKV für Beamte", href: "/pkv-beamte-kassel/" },

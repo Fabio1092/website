@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import BookingLink from "@/components/pkvBeitragserhoehung/BookingLink.astro";
+import portrait from "@/assets/fabio/fabio-rumpf-sitzend.jpg";
+
+interface Props {
+  updatedIso: string;
+  updatedLabel: string;
+}
+
+const { updatedIso, updatedLabel } = Astro.props;
+---
+
+<section id="bap-hero" class="relative overflow-hidden bg-ink-950 text-white">
+  <div class="pointer-events-none absolute -top-40 right-[-10%] h-[32rem] w-[32rem] rounded-full bg-brand-500/20 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-32 left-[-10%] h-[26rem] w-[26rem] rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-white/60">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-white">Startseite</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/private-krankenversicherung-kassel/" class="hover:text-white">PKV</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-white/80" aria-current="page">Beitragserhöhung</li>
+      </ol>
+    </nav>
+
+    <div class="mt-6 grid gap-12 lg:mt-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
+      <div class="flex min-w-0 flex-col">
+        <p class="order-1 text-xs font-semibold uppercase tracking-wider text-brand-300">
+          Private Krankenversicherung · Beitragserhöhung · Versichererwechsel
+        </p>
+        <h1 class="order-1 mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          Deine private Krankenversicherung wird schon wieder teurer?
+        </h1>
+        <p class="order-1 mt-4 font-serif text-2xl leading-snug text-brand-300 sm:text-3xl">
+          Zeit, deine Alternativen zu prüfen.
+        </p>
+        <p class="order-1 mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+          Du hast eine Beitragserhöhung deiner privaten Krankenversicherung erhalten und fragst dich, ob dein
+          aktueller Versicherer überhaupt noch die richtige Wahl für dich ist?
+        </p>
+
+        <div class="order-2 mt-8 flex flex-col items-start gap-3 lg:order-3">
+          <BookingLink position="hero" label="Jetzt PKV-Wechsel prüfen lassen" class="w-full sm:w-auto" />
+          <p class="text-sm text-white/65">15 Minuten · Kostenlos · Unverbindlich</p>
+        </div>
+
+        <div class="order-3 mt-8 max-w-xl space-y-4 text-base leading-relaxed text-white/75 lg:order-2 lg:mt-4">
+          <p>
+            Vielleicht zahlst du mittlerweile deutlich mehr als bei deinem ursprünglichen Vertragsabschluss.
+            Vielleicht fragst du dich auch, ob du bei einer anderen Gesellschaft bessere Leistungen für einen
+            vergleichbaren oder sogar niedrigeren Beitrag bekommen könntest.
+          </p>
+          <p class="font-medium text-white">Genau das finden wir gemeinsam heraus.</p>
+          <p>
+            Als spezialisierter Versicherungsmakler unterstütze ich dich dabei, deinen bestehenden PKV-Vertrag
+            einzuordnen, Alternativen am Markt zu vergleichen und herauszufinden, ob sich ein Wechsel deiner
+            privaten Krankenversicherung wirklich lohnt.
+          </p>
+        </div>
+
+        <p class="order-4 mt-8 text-sm text-white/60">
+          Von <a href="/ueber-mich/" rel="author" class="font-medium text-white/85 underline decoration-white/30 underline-offset-4 hover:decoration-white">Fabio Rumpf</a>,
+          Versicherungsmakler aus Kassel · Stand: <time datetime={updatedIso}>{updatedLabel}</time>
+        </p>
+      </div>
+
+      <div class="mx-auto w-full max-w-[15rem] sm:max-w-xs lg:mx-0 lg:max-w-sm lg:justify-self-end">
+        <div class="relative">
+          <div class="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-500/25 via-transparent to-gold-500/15 blur-xl" aria-hidden="true"></div>
+          <Image
+            src={portrait}
+            alt="Fabio Rumpf, Versicherungsmakler aus Kassel mit Spezialisierung auf private Krankenversicherung"
+            widths={[240, 360, 480, 720]}
+            sizes="(min-width: 1024px) 24rem, (min-width: 640px) 20rem, 15rem"
+            class="aspect-[2/3] w-full rounded-[2rem] border border-white/10 object-cover shadow-2xl shadow-black/40"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

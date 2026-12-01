@@ -1,0 +1,30 @@
+---
+import { siteConfig } from "@/lib/site";
+
+interface Props {
+  /** Where the button sits on the page; sent as cta_position with the pkv_bap_cta_click event. */
+  position: string;
+  label: string;
+  variant?: "primary" | "compact";
+  class?: string;
+}
+
+const { position, label, variant = "primary", class: className = "" } = Astro.props;
+
+const variantClass = {
+  primary:
+    "min-h-12 px-8 text-base shadow-lg shadow-gold-500/20",
+  compact:
+    "min-h-12 px-7 text-sm shadow-sm",
+}[variant];
+---
+
+<a
+  href={siteConfig.calendlyUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-cta={`pkv_bap_${position}`}
+  class={`inline-flex items-center justify-center rounded-full bg-gold-500 text-center font-semibold text-ink-950 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-gold-400 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${variantClass} ${className}`.trim()}
+>
+  {label}
+</a>

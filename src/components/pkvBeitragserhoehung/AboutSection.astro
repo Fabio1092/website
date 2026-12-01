@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import { Check } from "lucide-react";
+import portrait from "@/assets/fabio/fabio-rumpf-stehend.jpg";
+
+const expectations = [
+  "Persönlicher Ansprechpartner statt anonymem Vergleichsportal",
+  "Gesellschaftsübergreifende Betrachtung",
+  "Strukturierte Aufbereitung deiner Gesundheitsangaben",
+  "Transparente Gegenüberstellung von Vor- und Nachteilen",
+  "Unterstützung bei der Umsetzung",
+  "Langfristige persönliche Betreuung",
+];
+---
+
+<section id="ueber-mich" class="scroll-mt-24 bg-brand-50/40 py-16 sm:py-24">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-start lg:gap-16 lg:px-8">
+    <div class="mx-auto w-full max-w-[16rem] sm:max-w-xs lg:sticky lg:top-28 lg:mx-0 lg:max-w-none">
+      <Image
+        src={portrait}
+        alt="Fabio Rumpf, unabhängiger Versicherungsmakler in Kassel"
+        widths={[256, 384, 512, 768]}
+        sizes="(min-width: 1024px) 22rem, (min-width: 640px) 20rem, 16rem"
+        class="aspect-[2/3] w-full rounded-3xl object-cover shadow-xl shadow-ink-950/10"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="min-w-0">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+        Warum du deine PKV mit mir gemeinsam überprüfen solltest
+      </h2>
+      <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        <p>
+          Ich bin Fabio Rumpf, Versicherungsmakler aus Kassel mit Spezialisierung auf private Krankenversicherung und
+          Berufsunfähigkeitsversicherung.
+        </p>
+        <p>
+          Ich bin nicht an eine einzelne Versicherungsgesellschaft gebunden. Dadurch kann ich unterschiedliche Anbieter
+          und Tariflösungen für deine persönliche Situation berücksichtigen.
+        </p>
+        <p>
+          Mein Anspruch ist nicht, dir aufgrund einer Beitragserhöhung möglichst schnell eine neue Krankenversicherung
+          zu vermitteln.
+        </p>
+        <p class="font-medium text-ink-950">
+          Mein Anspruch ist, dass du eine fundierte Entscheidung treffen kannst und auch in vielen Jahren noch weißt,
+          warum du dich für deinen Versicherer entschieden hast.
+        </p>
+      </div>
+
+      <div class="mt-8 rounded-2xl border border-black/5 bg-white p-6 sm:p-7">
+        <p class="font-serif text-lg font-semibold text-ink-950">Was du von meiner Beratung erwarten kannst:</p>
+        <ul class="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {
+            expectations.map((item) => (
+              <li class="flex items-start gap-2.5 text-base leading-snug text-ink-950">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" strokeWidth={2.5} aria-hidden="true" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <p class="mt-6 text-base font-medium text-ink-950">Persönlich in Kassel und Nordhessen. Digital in ganz Deutschland.</p>
+      <a href="/ueber-mich/" class="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+        Mehr über mich erfahren
+      </a>
+    </div>
+  </div>
+</section>

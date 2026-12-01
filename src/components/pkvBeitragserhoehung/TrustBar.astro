@@ -1,0 +1,44 @@
+---
+import { HeartPulse, Scale, SearchCheck, MapPin } from "lucide-react";
+
+const items = [
+  {
+    icon: HeartPulse,
+    title: "Spezialisiert auf private Krankenversicherung",
+    text: "Mein Schwerpunkt liegt auf PKV und Berufsunfähigkeit.",
+  },
+  {
+    icon: Scale,
+    title: "Gesellschaftsübergreifender Vergleich",
+    text: "Ich bin nicht an einen einzelnen Versicherer gebunden.",
+  },
+  {
+    icon: SearchCheck,
+    title: "Anonyme Risikovoranfrage",
+    text: "Bei Bedarf, bevor du einen verbindlichen Antrag stellst.",
+  },
+  {
+    icon: MapPin,
+    title: "Persönlich in Kassel",
+    text: "Und digital in ganz Deutschland.",
+  },
+];
+---
+
+<section aria-label="Was dich bei der Wechselprüfung erwartet" class="border-b border-black/5 bg-brand-50/40 py-10 sm:py-12">
+  <ul class="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+    {
+      items.map((item) => (
+        <li class="flex items-start gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-600 shadow-sm">
+            <item.icon className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span>
+            <span class="block text-sm font-semibold text-ink-950">{item.title}</span>
+            <span class="mt-1 block text-sm leading-relaxed text-ink-700/75">{item.text}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

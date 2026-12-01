@@ -1,0 +1,304 @@
+---
+import BookingLink from "@/components/pkvBeitragserhoehung/BookingLink.astro";
+import { calculateIncrease, formatEuro, formatSignedEuro, formatSignedPercent, formatYears } from "@/lib/premiumIncrease";
+
+const defaults = { oldPremium: 580, newPremium: 730, years: 10 };
+const initial = calculateIncrease(defaults.oldPremium, defaults.newPremium, defaults.years);
+const maxPremium = Math.max(defaults.oldPremium, defaults.newPremium);
+
+const examples = [50, 100, 150, 200].map((monthly) => ({
+  monthly: formatEuro(monthly),
+  yearly: formatEuro(monthly * 12),
+  tenYears: formatEuro(monthly * 120),
+}));
+
+const inputClass =
+  "w-full rounded-xl border border-black/15 bg-white py-3 pl-4 pr-10 text-lg tabular-nums text-ink-950 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 aria-[invalid=true]:border-danger-500 aria-[invalid=true]:ring-danger-500/20";
+---
+
+<section id="rechner" class="scroll-mt-24 bg-brand-50/40 py-16 sm:py-24">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+        Was kostet dich deine Beitragserhöhung tatsächlich?
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        Eine monatliche Beitragserhöhung klingt zunächst vielleicht überschaubar. Betrachtet man sie über mehrere
+        Jahre, entsteht allerdings schnell eine erhebliche zusätzliche finanzielle Belastung.
+      </p>
+    </div>
+
+    <div id="bap-calculator" class="mt-10 grid overflow-hidden rounded-3xl border border-black/5 bg-white shadow-soft lg:grid-cols-[0.9fr_1.1fr]">
+      <form class="border-b border-black/5 p-6 sm:p-8 lg:border-b-0 lg:border-r" novalidate aria-label="PKV-Beitragserhöhungsrechner">
+        <p class="font-serif text-xl font-semibold text-ink-950">Deine Beiträge</p>
+
+        <div class="mt-6">
+          <label for="bap-old" class="block text-sm font-medium text-ink-950">Bisheriger monatlicher Beitrag</label>
+          <div class="relative mt-2">
+            <input
+              id="bap-old"
+              name="old"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              value="580"
+              aria-describedby="bap-old-error"
+              class={inputClass}
+            />
+            <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-ink-700/60" aria-hidden="true">€</span>
+          </div>
+          <p id="bap-old-error" class="mt-1.5 min-h-5 text-sm text-danger-500" aria-live="polite"></p>
+        </div>
+
+        <div class="mt-2">
+          <label for="bap-new" class="block text-sm font-medium text-ink-950">Neuer monatlicher Beitrag</label>
+          <div class="relative mt-2">
+            <input
+              id="bap-new"
+              name="new"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              value="730"
+              aria-describedby="bap-new-error"
+              class={inputClass}
+            />
+            <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-ink-700/60" aria-hidden="true">€</span>
+          </div>
+          <p id="bap-new-error" class="mt-1.5 min-h-5 text-sm text-danger-500" aria-live="polite"></p>
+        </div>
+
+        <div class="mt-2">
+          <div class="flex items-baseline justify-between gap-4">
+            <label for="bap-years" class="text-sm font-medium text-ink-950">Betrachtungszeitraum</label>
+            <output id="bap-years-output" for="bap-years" class="font-serif text-lg font-semibold tabular-nums text-ink-950">
+              {defaults.years} Jahre
+            </output>
+          </div>
+          <input
+            id="bap-years"
+            name="years"
+            type="range"
+            min="1"
+            max="30"
+            step="1"
+            value={defaults.years}
+            aria-valuetext={`${defaults.years} Jahre`}
+            class="mt-3 h-2 w-full cursor-pointer accent-brand-600"
+          />
+          <div class="mt-1 flex justify-between text-xs text-ink-700/60" aria-hidden="true">
+            <span>1 Jahr</span>
+            <span>30 Jahre</span>
+          </div>
+        </div>
+      </form>
+
+      <div class="p-6 sm:p-8">
+        <p class="font-serif text-xl font-semibold text-ink-950">Ergebnis</p>
+
+        <dl class="mt-6 grid gap-2 sm:grid-cols-2 sm:gap-3" aria-live="polite" aria-atomic="true" data-results>
+          <div class="flex items-baseline justify-between gap-3 rounded-2xl bg-brand-50/50 px-4 py-3 sm:block sm:p-4">
+            <dt class="min-w-0 text-xs font-semibold uppercase tracking-wide text-ink-700/70">Pro Monat</dt>
+            <dd data-out="monthly" class="whitespace-nowrap text-right font-serif text-xl font-semibold tabular-nums sm:mt-1.5 sm:text-left sm:text-2xl lg:text-xl xl:text-2xl text-ink-950">{formatSignedEuro(initial.monthlyDiff)}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 rounded-2xl bg-brand-50/50 px-4 py-3 sm:block sm:p-4">
+            <dt class="min-w-0 text-xs font-semibold uppercase tracking-wide text-ink-700/70">Erhöhung</dt>
+            <dd data-out="percent" class="whitespace-nowrap text-right font-serif text-xl font-semibold tabular-nums sm:mt-1.5 sm:text-left sm:text-2xl lg:text-xl xl:text-2xl text-ink-950">{formatSignedPercent(initial.percent)}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 rounded-2xl bg-brand-50/50 px-4 py-3 sm:block sm:p-4">
+            <dt class="min-w-0 text-xs font-semibold uppercase tracking-wide text-ink-700/70">Mehrkosten pro Jahr</dt>
+            <dd data-out="yearly" class="whitespace-nowrap text-right font-serif text-xl font-semibold tabular-nums sm:mt-1.5 sm:text-left sm:text-2xl lg:text-xl xl:text-2xl text-ink-950">{formatEuro(initial.yearlyExtra)}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 rounded-2xl bg-ink-950 px-4 py-3 text-white sm:block sm:p-4">
+            <dt class="min-w-0 text-xs font-semibold uppercase tracking-wide text-white/70">
+              Mehrkosten in <span data-out="years-label">{formatYears(defaults.years)}</span>
+            </dt>
+            <dd data-out="total" class="whitespace-nowrap text-right font-serif text-xl font-semibold tabular-nums sm:mt-1.5 sm:text-left sm:text-2xl lg:text-xl xl:text-2xl">{formatEuro(initial.totalExtra)}</dd>
+          </div>
+        </dl>
+
+        <p data-out="message" class="mt-4 min-h-6 text-sm leading-relaxed text-ink-700/80"></p>
+
+        <div class="mt-4 space-y-3" data-bars>
+          <div>
+            <div class="flex justify-between text-sm">
+              <span class="text-ink-700/80">Bisheriger Beitrag</span>
+              <span data-out="old-value" class="font-medium tabular-nums text-ink-950">{formatEuro(defaults.oldPremium)}</span>
+            </div>
+            <div class="mt-1.5 h-3 overflow-hidden rounded-full bg-black/5" aria-hidden="true">
+              <div data-bar="old" class="h-full rounded-full bg-ink-700/40 transition-[width] duration-300 motion-reduce:transition-none" style={`width: ${(defaults.oldPremium / maxPremium) * 100}%`}></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm">
+              <span class="text-ink-700/80">Neuer Beitrag</span>
+              <span data-out="new-value" class="font-medium tabular-nums text-ink-950">{formatEuro(defaults.newPremium)}</span>
+            </div>
+            <div class="mt-1.5 h-3 overflow-hidden rounded-full bg-black/5" aria-hidden="true">
+              <div data-bar="new" class="h-full rounded-full bg-brand-600 transition-[width] duration-300 motion-reduce:transition-none" style={`width: ${(defaults.newPremium / maxPremium) * 100}%`}></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7">
+          <BookingLink position="calculator" label="Jetzt meine Wechselmöglichkeiten prüfen" variant="compact" class="w-full sm:w-auto" />
+        </div>
+
+        <p class="mt-5 text-xs leading-relaxed text-ink-700/70">
+          Vereinfachte Hochrechnung ohne weitere Beitragsanpassungen, Arbeitgeberzuschüsse und steuerliche
+          Auswirkungen. Die dargestellten Mehrkosten entsprechen keiner garantierten Wechselersparnis.
+        </p>
+        <p class="mt-2 text-xs leading-relaxed text-ink-700/70">
+          Deine Eingaben werden nur in deinem Browser berechnet. Sie werden weder gespeichert noch übermittelt.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div>
+        <h3 class="font-serif text-xl font-semibold text-ink-950">Beispielrechnung</h3>
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-black/5 bg-white">
+          <table class="w-full min-w-[22rem] border-collapse text-left text-sm">
+            <caption class="sr-only">Mehrkosten einer monatlichen Beitragserhöhung pro Jahr und über zehn Jahre</caption>
+            <thead>
+              <tr class="bg-brand-50/60">
+                <th scope="col" class="px-4 py-3 font-semibold text-ink-950">Monatliche Erhöhung</th>
+                <th scope="col" class="px-4 py-3 text-right font-semibold text-ink-950">Mehrkosten pro Jahr</th>
+                <th scope="col" class="px-4 py-3 text-right font-semibold text-ink-950">Mehrkosten in 10 Jahren</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/5">
+              {
+                examples.map((row) => (
+                  <tr>
+                    <th scope="row" class="px-4 py-3 font-medium tabular-nums text-ink-950">{row.monthly}</th>
+                    <td class="px-4 py-3 text-right tabular-nums text-ink-700/85">{row.yearly}</td>
+                    <td class="px-4 py-3 text-right tabular-nums text-ink-700/85">{row.tenYears}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-ink-700/70">
+          Vereinfachte Beispielrechnung ohne weitere Beitragsanpassungen, Arbeitgeberzuschüsse oder steuerliche
+          Effekte. Die dargestellten Mehrkosten entsprechen keiner garantierten Wechselersparnis.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-black/5 bg-white p-6 sm:p-7">
+        <p class="text-base leading-relaxed text-ink-700/80">
+          Entscheidend ist allerdings nicht allein, wie viel teurer deine Krankenversicherung geworden ist.
+        </p>
+        <p class="mt-4 font-serif text-xl leading-snug text-ink-950">
+          Viel wichtiger ist die Frage: Ist dein aktueller Versicherer unter Berücksichtigung deiner heutigen
+          Situation noch immer die richtige Wahl für dich?
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    parseEuro,
+    calculateIncrease,
+    formatEuro,
+    formatSignedEuro,
+    formatSignedPercent,
+    formatYears,
+    MAX_MONTHLY_PREMIUM,
+    type ParsedAmount,
+  } from "@/lib/premiumIncrease";
+
+  const root = document.getElementById("bap-calculator");
+
+  if (root) {
+    const form = root.querySelector("form")!;
+    const oldInput = root.querySelector<HTMLInputElement>("#bap-old")!;
+    const newInput = root.querySelector<HTMLInputElement>("#bap-new")!;
+    const yearsInput = root.querySelector<HTMLInputElement>("#bap-years")!;
+    const yearsOutput = root.querySelector<HTMLOutputElement>("#bap-years-output")!;
+    const out = (key: string) => root.querySelector<HTMLElement>(`[data-out="${key}"]`)!;
+    const bar = (key: string) => root.querySelector<HTMLElement>(`[data-bar="${key}"]`)!;
+
+    const errorText: Record<string, string> = {
+      empty: "Bitte gib einen Betrag ein.",
+      negative: "Bitte gib einen positiven Betrag ein.",
+      invalid: "Bitte gib einen gültigen Betrag ein, zum Beispiel 580 oder 580,50.",
+      zero: "Der Beitrag muss größer als 0 € sein.",
+      tooLarge: `Bitte gib einen Monatsbeitrag bis ${formatEuro(MAX_MONTHLY_PREMIUM)} ein.`,
+    };
+
+    const showError = (input: HTMLInputElement, parsed: ParsedAmount) => {
+      const error = document.getElementById(input.getAttribute("aria-describedby")!)!;
+      if (parsed.ok) {
+        input.removeAttribute("aria-invalid");
+        error.textContent = "";
+      } else {
+        input.setAttribute("aria-invalid", "true");
+        error.textContent = errorText[parsed.error];
+      }
+    };
+
+    const update = () => {
+      const years = Math.min(30, Math.max(1, Math.round(Number(yearsInput.value)) || 10));
+      const yearsText = years === 1 ? "1 Jahr" : `${years} Jahre`;
+      yearsOutput.textContent = yearsText;
+      yearsInput.setAttribute("aria-valuetext", yearsText);
+      out("years-label").textContent = formatYears(years);
+
+      const oldParsed = parseEuro(oldInput.value);
+      const newParsed = parseEuro(newInput.value, { allowZero: true });
+      showError(oldInput, oldParsed);
+      showError(newInput, newParsed);
+
+      if (!oldParsed.ok || !newParsed.ok) {
+        for (const key of ["monthly", "percent", "yearly", "total"]) out(key).textContent = "–";
+        out("message").textContent = "Sobald beide Beiträge gültig sind, siehst du hier dein Ergebnis.";
+        out("old-value").textContent = oldParsed.ok ? formatEuro(oldParsed.value) : "–";
+        out("new-value").textContent = newParsed.ok ? formatEuro(newParsed.value) : "–";
+        bar("old").style.width = "0%";
+        bar("new").style.width = "0%";
+        return;
+      }
+
+      const oldValue = oldParsed.value;
+      const newValue = newParsed.value;
+      const result = calculateIncrease(oldValue, newValue, years);
+
+      out("monthly").textContent = formatSignedEuro(result.monthlyDiff);
+      out("percent").textContent = formatSignedPercent(result.percent);
+      out("yearly").textContent = formatEuro(result.yearlyExtra);
+      out("total").textContent = formatEuro(result.totalExtra);
+      out("old-value").textContent = formatEuro(oldValue);
+      out("new-value").textContent = formatEuro(newValue);
+
+      out("message").textContent =
+        result.direction === "same"
+          ? "Dein Beitrag bleibt unverändert – es entstehen keine Mehrkosten."
+          : result.direction === "down"
+            ? "Dein neuer Beitrag liegt unter dem bisherigen – es entstehen keine Mehrkosten."
+            : "";
+
+      const max = Math.max(oldValue, newValue);
+      bar("old").style.width = `${(oldValue / max) * 100}%`;
+      bar("new").style.width = `${(newValue / max) * 100}%`;
+    };
+
+    let reported = false;
+    const onInput = () => {
+      update();
+      if (!reported) {
+        reported = true;
+        // Only the fact that the calculator was used – never the entered amounts.
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "pkv_bap_calculator_used" });
+      }
+    };
+
+    form.addEventListener("input", onInput);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    update();
+  }
+</script>

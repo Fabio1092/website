@@ -1,0 +1,57 @@
+---
+import { siteConfig } from "@/lib/site";
+---
+
+<div
+  id="bap-sticky-cta"
+  hidden
+  class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 right-24 z-40 transition-[opacity,transform] duration-300 motion-reduce:transition-none lg:hidden"
+>
+  {/* right-24 keeps the chat widget bubble in the bottom-right corner uncovered */}
+  <a
+    href={siteConfig.calendlyUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-cta="pkv_bap_sticky"
+    class="flex min-h-12 w-full max-w-xs items-center justify-center rounded-full bg-gold-500 px-5 text-sm font-semibold text-ink-950 shadow-lg shadow-ink-950/20"
+  >
+    PKV-Wechsel prüfen
+  </a>
+</div>
+
+<script>
+  const bar = document.getElementById("bap-sticky-cta");
+  const hero = document.getElementById("bap-hero");
+  const finalCta = document.getElementById("bap-final-cta");
+  const footer = document.querySelector("footer");
+  const cookieBanner = document.getElementById("cookie-consent");
+
+  if (bar && hero) {
+    let pastHero = false;
+    const visibleEndSections = new Set<Element>();
+
+    const update = () => {
+      const bannerOpen = cookieBanner !== null && !cookieBanner.classList.contains("hidden");
+      bar.hidden = !pastHero || visibleEndSections.size > 0 || bannerOpen;
+    };
+
+    new IntersectionObserver(([entry]) => {
+      pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      update();
+    }).observe(hero);
+
+    const endObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleEndSections.add(entry.target);
+        else visibleEndSections.delete(entry.target);
+      }
+      update();
+    });
+    if (finalCta) endObserver.observe(finalCta);
+    if (footer) endObserver.observe(footer);
+    // Avoid showing two booking buttons at once.
+    document.querySelectorAll('[data-cta^="pkv_bap_"]:not([data-cta="pkv_bap_sticky"])').forEach((cta) => endObserver.observe(cta));
+
+    if (cookieBanner) new MutationObserver(update).observe(cookieBanner, { attributes: true, attributeFilter: ["class"] });
+  }
+</script>

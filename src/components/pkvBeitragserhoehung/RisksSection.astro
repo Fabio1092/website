@@ -1,0 +1,157 @@
+---
+import { SearchCheck, Info } from "lucide-react";
+
+const coverageAreas = [
+  "Ambulante und stationäre Behandlungen",
+  "Zahnbehandlungen und Zahnersatz",
+  "Hilfs- und Heilmittel",
+  "Psychotherapie",
+  "Gebührenordnungen und Erstattungsgrenzen",
+  "Selbstbeteiligung",
+  "Krankentagegeld, sofern relevant",
+];
+
+const linkClass = "font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800";
+---
+
+<section id="worauf-achten" class="scroll-mt-24 bg-brand-50/40 py-16 sm:py-24">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+      Worauf du bei einem PKV-Wechsel unbedingt achten solltest
+    </h2>
+    <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+      <p>Ein niedrigerer Monatsbeitrag allein ist für mich kein ausreichender Grund, deine private Krankenversicherung zu wechseln.</p>
+      <p>Denn eine Entscheidung, die heute auf den ersten Blick attraktiv aussieht, kann dich langfristig deutlich mehr kosten.</p>
+      <p>Deshalb berücksichtige ich bei einem Versichererwechsel insbesondere folgende Faktoren:</p>
+    </div>
+
+    <ol class="mt-10 space-y-5">
+      <li class="rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
+        <div class="flex items-baseline gap-4">
+          <span class="font-serif text-3xl font-semibold text-brand-600/60" aria-hidden="true">01</span>
+          <h3 class="font-serif text-xl font-semibold text-ink-950 sm:text-2xl">Deine Alterungsrückstellungen</h3>
+        </div>
+        <div class="mt-4 space-y-3 text-base leading-relaxed text-ink-700/80">
+          <p>
+            Bei Verträgen, die ab 2009 abgeschlossen wurden, kann grundsätzlich ein gesetzlich bestimmter Teil der
+            Alterungsrückstellungen auf den neuen Versicherer übertragen werden.
+          </p>
+          <p>
+            Andere Teile können beim bisherigen Versicherer verbleiben. Bei älteren Verträgen ist eine Übertragung der
+            Alterungsrückstellungen in der Krankenvollversicherung grundsätzlich nicht vorgesehen.
+          </p>
+          <p class="font-medium text-ink-950">Deshalb müssen wir genau prüfen, welche finanziellen Auswirkungen ein Wechsel für dich hat.</p>
+          <p class="text-sm">
+            Was Alterungsrückstellungen bewirken, erkläre ich im Artikel zur
+            <a href="/wissen/private-krankenversicherung/pkv-beitragsentwicklung/#alterungsrueckstellungen" class={linkClass}>PKV-Beitragsentwicklung</a>.
+          </p>
+        </div>
+
+        <aside class="mt-6 flex items-start gap-3 rounded-2xl bg-brand-50/60 p-5" aria-label="Interner Tarifwechsel und Versichererwechsel">
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" aria-hidden="true" />
+          <p class="text-sm leading-relaxed text-ink-700/85">
+            <strong class="font-semibold text-ink-950">Zur Abgrenzung:</strong> Neben dem Wechsel zu einer anderen
+            Gesellschaft gibt es den Tarifwechsel innerhalb deines bisherigen Versicherers nach § 204 VVG. Dabei werden
+            erworbene Rechte und Alterungsrückstellungen grundsätzlich angerechnet. Auf dieser Seite geht es um den
+            Wechsel zu einem anderen Versicherer. Mehr zum internen Weg findest du im Artikel zum
+            <a href="/wissen/private-krankenversicherung/pkv-tarifwechsel/" class={linkClass}>PKV-Tarifwechsel</a>.
+          </p>
+        </aside>
+      </li>
+
+      <li class="rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
+        <div class="flex items-baseline gap-4">
+          <span class="font-serif text-3xl font-semibold text-brand-600/60" aria-hidden="true">02</span>
+          <h3 class="font-serif text-xl font-semibold text-ink-950 sm:text-2xl">Deine gesundheitliche Vorgeschichte</h3>
+        </div>
+        <div class="mt-4 space-y-3 text-base leading-relaxed text-ink-700/80">
+          <p>Ein neuer Versicherer bewertet deinen Gesundheitszustand in der Regel erneut.</p>
+          <p>Vorerkrankungen können zu Risikozuschlägen, Leistungsausschlüssen oder einer Ablehnung führen.</p>
+          <p class="text-sm">
+            Wie du die Fragen sauber beantwortest, erfährst du bei den
+            <a href="/pkv-gesundheitsfragen/" class={linkClass}>Gesundheitsfragen in der PKV</a>.
+          </p>
+        </div>
+        <div class="mt-6 rounded-2xl border border-brand-200 bg-brand-50/40 p-5">
+          <p class="flex items-center gap-2 font-semibold text-ink-950">
+            <SearchCheck className="h-5 w-5 text-brand-700" aria-hidden="true" />
+            Anonyme Risikovoranfrage
+          </p>
+          <p class="mt-2 text-base leading-relaxed text-ink-700/85">
+            Um unnötige Risiken zu vermeiden, arbeite ich bei Bedarf mit einer anonymen Risikovoranfrage bei
+            ausgewählten Versicherungsgesellschaften. So können wir vor einer verbindlichen Antragstellung besser
+            einschätzen, welche Möglichkeiten tatsächlich bestehen.
+          </p>
+          <a href="/pkv-risikovoranfrage/" class={`mt-3 inline-flex min-h-11 items-center text-sm ${linkClass}`}>So funktioniert die PKV-Risikovoranfrage</a>
+        </div>
+      </li>
+
+      <li class="rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
+        <div class="flex items-baseline gap-4">
+          <span class="font-serif text-3xl font-semibold text-brand-600/60" aria-hidden="true">03</span>
+          <h3 class="font-serif text-xl font-semibold text-ink-950 sm:text-2xl">Deine Versicherungsbedingungen</h3>
+        </div>
+        <div class="mt-4 space-y-3 text-base leading-relaxed text-ink-700/80">
+          <p>
+            Zwei private Krankenversicherungen können auf den ersten Blick nahezu identisch aussehen und sich im
+            Leistungsfall dennoch erheblich unterscheiden.
+          </p>
+          <p>Ich prüfe deshalb unter anderem die Leistungen in folgenden Bereichen:</p>
+        </div>
+        <ul class="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+          {
+            coverageAreas.map((area) => (
+              <li class="flex items-start gap-2.5 text-base leading-snug text-ink-950">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+                {area}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 text-base leading-relaxed text-ink-950">
+          Es geht nicht darum, irgendeinen günstigeren Tarif zu finden. Es geht darum, einen Tarif zu finden, der auch
+          dann funktioniert, wenn du ihn wirklich brauchst.
+        </p>
+      </li>
+
+      <li class="rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
+        <div class="flex items-baseline gap-4">
+          <span class="font-serif text-3xl font-semibold text-brand-600/60" aria-hidden="true">04</span>
+          <h3 class="font-serif text-xl font-semibold text-ink-950 sm:text-2xl">Die langfristige finanzielle Perspektive</h3>
+        </div>
+        <div class="mt-4 space-y-3 text-base leading-relaxed text-ink-700/80">
+          <p>Der heutige Beitrag ist nur eine Momentaufnahme.</p>
+          <p>
+            Wir betrachten deshalb auch die bisherige Beitragsentwicklung, relevante Tarifmerkmale, deine finanzielle
+            Situation im Ruhestand und mögliche Auswirkungen auf deine langfristige Absicherung.
+          </p>
+          <p class="font-medium text-ink-950">Eine Garantie für künftig stabile Beiträge gibt es bei keiner privaten Krankenversicherung.</p>
+          <p class="text-sm">
+            Weiterlesen: <a href="/wissen/private-krankenversicherung/pkv-im-alter/" class={linkClass}>PKV im Alter</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
+        <div class="flex items-baseline gap-4">
+          <span class="font-serif text-3xl font-semibold text-brand-600/60" aria-hidden="true">05</span>
+          <h3 class="font-serif text-xl font-semibold text-ink-950 sm:text-2xl">Deine tatsächliche finanzielle Belastung</h3>
+        </div>
+        <div class="mt-4 space-y-3 text-base leading-relaxed text-ink-700/80">
+          <p>
+            Gerade bei Angestellten ist die reine Versicherungsprämie nicht gleichbedeutend mit den tatsächlichen
+            monatlichen Kosten.
+          </p>
+          <p>
+            Deshalb berücksichtigen wir auch Arbeitgeberzuschüsse, Selbstbeteiligungen, mögliche
+            Beitragsrückerstattungen und steuerliche Auswirkungen.
+          </p>
+          <p class="font-medium text-ink-950">Erst dann lässt sich sinnvoll beurteilen, ob ein Wechsel wirtschaftlich attraktiv ist.</p>
+          <p class="text-sm">
+            Weiterlesen: <a href="/wissen/private-krankenversicherung/pkv-selbstbehalt/" class={linkClass}>PKV-Selbstbehalt</a>
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

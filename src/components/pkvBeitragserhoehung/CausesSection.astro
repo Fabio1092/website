@@ -1,0 +1,56 @@
+---
+import { Stethoscope, Pill, Hourglass, Receipt, Layers } from "lucide-react";
+
+const causes = [
+  { icon: Stethoscope, text: "Steigende Kosten für medizinische Behandlungen" },
+  { icon: Pill, text: "Neue Medikamente und moderne Behandlungsmethoden" },
+  { icon: Hourglass, text: "Veränderungen der Lebenserwartung" },
+  { icon: Receipt, text: "Veränderungen der kalkulierten Versicherungsleistungen" },
+  { icon: Layers, text: "Veränderungen relevanter Rechnungsgrundlagen" },
+];
+---
+
+<section id="ursachen" class="scroll-mt-24 bg-white py-16 sm:py-24">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+        Warum steigen die Beiträge in der privaten Krankenversicherung?
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        Beitragsanpassungen gehören grundsätzlich zum System der privaten Krankenversicherung. Sie können bei allen
+        Gesellschaften auftreten.
+      </p>
+    </div>
+
+    <p class="mt-10 text-sm font-semibold uppercase tracking-wide text-ink-700/70">Zu den Ursachen zählen unter anderem</p>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        causes.map((cause) => (
+          <li class="flex items-start gap-3 rounded-2xl border border-black/5 bg-brand-50/30 p-4 lg:flex-col lg:gap-3 lg:p-5">
+            <cause.icon className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+            <span class="text-sm leading-relaxed text-ink-950">{cause.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-10">
+      <p class="text-base leading-relaxed text-ink-700/80">
+        Nicht jede Beitragserhöhung bedeutet automatisch, dass dein Versicherer schlecht wirtschaftet oder dein Tarif
+        schlecht kalkuliert ist.
+      </p>
+      <div class="text-base leading-relaxed text-ink-700/80">
+        <p>
+          Allerdings unterscheiden sich private Krankenversicherungen hinsichtlich ihrer Tarifbedingungen,
+          Beitragsentwicklung und ihres Preis-Leistungs-Verhältnisses.
+        </p>
+        <p class="mt-3 font-medium text-ink-950">Deshalb lohnt es sich, genauer hinzuschauen.</p>
+      </div>
+    </div>
+
+    <p class="mt-8 text-sm leading-relaxed text-ink-700/80">
+      Wie Beitragsanpassungen in der PKV zustande kommen, erkläre ich ausführlich im Artikel zur
+      <a href="/wissen/private-krankenversicherung/pkv-beitragsentwicklung/" class="font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800">PKV-Beitragsentwicklung</a>.
+    </p>
+  </div>
+</section>
