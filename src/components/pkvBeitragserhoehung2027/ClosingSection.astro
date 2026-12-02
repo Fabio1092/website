@@ -9,6 +9,15 @@ interface Props {
 const { updatedIso, updatedLabel } = Astro.props;
 
 const sources = [
+  { label: "PKV-Verband: Warum die Beiträge steigen", href: "https://www.pkv.de/wissen/beitraege/warum-die-beitraege-steigen/" },
+  {
+    label: "Versicherungsjournal: Wie Versicherer PKV-Beiträge im Neugeschäft 2027 anpassen",
+    href: "https://www.versicherungsjournal.de/versicherungen-und-finanzen/wie-versicherer-pkv-beitraege-im-neugeschaeft-2027-anpassen-157288",
+  },
+  {
+    label: "Versicherungsbote: PKV-Beitragsanpassung 2027 – diese privaten Krankenversicherer erhöhen ihre Beiträge",
+    href: "https://www.versicherungsbote.de/id/4953381/PKV-Beitragsanpassung-2027-Diese-privaten-Krankenversicherer-erhoehen-ihre-Beitraege/",
+  },
   { label: "§ 205 VVG – Kündigung des Versicherungsnehmers", href: "https://www.gesetze-im-internet.de/vvg_2008/__205.html" },
   { label: "§ 204 VVG – Tarifwechsel und Übertragung der Alterungsrückstellung", href: "https://www.gesetze-im-internet.de/vvg_2008/__204.html" },
 ];
@@ -23,7 +32,7 @@ const sources = [
 
 <section aria-labelledby="quellen" class="border-t border-black/5 bg-white py-10 sm:py-12">
   <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-    <h2 id="quellen" class="font-sans text-xs font-semibold uppercase tracking-wide text-ink-700/70">Rechtliche Grundlagen</h2>
+    <h2 id="quellen" class="font-sans text-xs font-semibold uppercase tracking-wide text-ink-700/70">Quellen und rechtliche Grundlagen</h2>
     <ul class="mt-3 space-y-1">
       {
         sources.map((source) => (

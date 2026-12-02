@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import LandingCta from "@/components/pkvBeitragserhoehung2027/LandingCta.astro";
 
 const keyFacts = [
+  "Nach Angaben des PKV-Verbands steigen die Beiträge zum 1. Januar 2027 für rund 53 Prozent der Privatversicherten – bei den Betroffenen im Schnitt um 13,4 Prozent.",
   "Beitragsanpassungen werden für jeden Tarif gesondert berechnet. Nicht jeder Tarif eines Versicherers ist gleich betroffen.",
   "Verbindlich für dich ist allein die Mitteilung deines Versicherers zu deinem Vertrag.",
   "Bei einer Erhöhung aufgrund einer Anpassungsklausel besteht grundsätzlich ein Sonderkündigungsrecht von zwei Monaten (§ 205 Abs. 4 VVG).",
@@ -39,6 +40,16 @@ const steps = [
   },
 ];
 
+// Beitragsstudie 2027 (Rüdiger Jakobs): new-business premiums Dec 2026 vs. Jan 2027, 227 tariff variants, 22 insurers.
+const newBusinessExamples = [
+  { insurer: "Hallesche", value: "Ø 17,1 %", note: "einzelne Tarife zwischen 7,3 und 24,3 %" },
+  { insurer: "SDK", value: "Ø 17,1 %", note: "" },
+  { insurer: "AXA", value: "Ø 9,8 %", note: "" },
+  { insurer: "Bayerische Beamtenkrankenkasse", value: "Ø 5 bis 10 %", note: "" },
+  { insurer: "Allianz", value: "Ø 1,9 %", note: "" },
+  { insurer: "Continentale", value: "Ø 1,7 %", note: "" },
+];
+
 const linkClass = "font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800";
 ---
 
@@ -64,16 +75,56 @@ const linkClass = "font-medium text-brand-700 underline underline-offset-2 hover
       <h2 class="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">Welche Versicherer erhöhen 2027 ihre Beiträge?</h2>
       <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/85">
         <p>
-          Beitragsanpassungen teilen die Versicherer ihren Kundinnen und Kunden einzeln mit. Eine vollständige und
-          verlässlich geprüfte Übersicht aller Gesellschaften und Tarife für 2027 liegt mir nicht vor. Deshalb nenne ich
-          hier bewusst keine Versicherernamen und keine Prozentwerte.
+          Nach Angaben des PKV-Verbands steigen die Beiträge zum 1. Januar 2027 für rund 53 Prozent aller
+          Privatversicherten. Betroffen sind damit Kundinnen und Kunden zahlreicher Gesellschaften – allerdings nicht in
+          jedem Tarif.
         </p>
         <p>
-          Veröffentlichte Auswertungen erfassen in der Regel nur einen Teil der Tarife. Sie eignen sich nicht, um die
-          Anpassung deines eigenen Vertrags vorherzusagen.
+          Konkrete Hinweise auf einzelne Versicherer liefert die Beitragsstudie 2027 des Versicherungsmaklers Rüdiger
+          Jakobs. Er hat 227 Tarifvarianten von 22 Versicherern ausgewertet und die Beiträge für Neukunden im Dezember 2026
+          mit denen im Januar 2027 verglichen. Im Mittel stiegen sie um 5,6 Prozent. Einige Beispiele:
         </p>
-        <p class="font-medium text-ink-950">
-          Ob und wie stark du 2027 betroffen bist, erfährst du verbindlich nur aus der Mitteilung deines Versicherers.
+      </div>
+
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-black/5">
+        <table class="w-full min-w-[20rem] border-collapse text-left text-sm">
+          <caption class="sr-only">Durchschnittliche Beitragsanpassung im Neugeschäft zum Jahreswechsel 2026/2027 nach Versicherer</caption>
+          <thead>
+            <tr class="bg-brand-50/60">
+              <th scope="col" class="px-4 py-3 font-semibold text-ink-950">Versicherer</th>
+              <th scope="col" class="px-4 py-3 font-semibold text-ink-950">Anpassung im Neugeschäft</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-black/5 bg-white">
+            {
+              newBusinessExamples.map((row) => (
+                <tr>
+                  <th scope="row" class="px-4 py-3 font-medium text-ink-950">{row.insurer}</th>
+                  <td class="px-4 py-3 text-ink-700/85">
+                    <span class="font-semibold tabular-nums text-ink-950">{row.value}</span>
+                    {row.note && <span class="mt-0.5 block text-xs text-ink-700/70">{row.note}</span>}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-ink-700/70">
+        Quelle: Beitragsstudie 2027 von Rüdiger Jakobs, berichtet von Versicherungsjournal und Versicherungsbote.
+        Durchschnitt für einen 38-jährigen Musterkunden, ungewichtet; Debeka und HUK-Coburg sind nicht enthalten.
+      </p>
+
+      <div class="mt-6 space-y-4 text-base leading-relaxed text-ink-700/85">
+        <p>
+          Laut der Studie sind die Unterschiede zwischen den Tarifen größer als die zwischen den Versicherern. Einige
+          Gesellschaften passen ihre Beiträge außerdem erst im Laufe des Jahres an, etwa die HUK-Coburg zum 1. März und die
+          DKV zum 1. April 2027.
+        </p>
+        <p class="rounded-2xl bg-gold-50/70 p-4 text-sm text-ink-950 sm:p-5">
+          <strong class="font-semibold">Wichtig:</strong> Diese Werte gelten für die Beiträge von Neukunden. Auf
+          bestehende Verträge lassen sie sich nicht übertragen. Ob und wie stark du 2027 betroffen bist, erfährst du
+          verbindlich nur aus der Mitteilung deines Versicherers.
         </p>
       </div>
     </section>
@@ -105,12 +156,39 @@ const linkClass = "font-medium text-brand-700 underline underline-offset-2 hover
       <h2 class="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">Wie hoch fallen die Beitragsanpassungen aus?</h2>
       <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/85">
         <p>
-          Die Höhe unterscheidet sich je nach Versicherer, Tarif und versicherter Person. Prozentangaben in Medienberichten
-          beziehen sich meist auf Durchschnittswerte und können von deiner persönlichen Anpassung deutlich abweichen.
+          Für Privatversicherte, deren Tarif zum 1. Januar 2027 angepasst wird, erwartet der PKV-Verband im Schnitt eine
+          Erhöhung um <strong class="font-semibold text-ink-950">13,4 Prozent</strong>:
+        </p>
+      </div>
+      <dl class="mt-5 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-2xl border border-black/5 bg-brand-50/40 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-ink-700/70">Alle Betroffenen</dt>
+          <dd class="mt-1 font-serif text-2xl font-semibold text-ink-950">Ø 13,4 %</dd>
+        </div>
+        <div class="rounded-2xl border border-black/5 bg-brand-50/40 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-ink-700/70">Tarife für Beihilfeberechtigte</dt>
+          <dd class="mt-1 font-serif text-2xl font-semibold text-ink-950">Ø 11,4 %</dd>
+        </div>
+        <div class="rounded-2xl border border-black/5 bg-brand-50/40 p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-ink-700/70">Alle übrigen Tarife</dt>
+          <dd class="mt-1 font-serif text-2xl font-semibold text-ink-950">Ø 15,3 %</dd>
+        </div>
+      </dl>
+      <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/85">
+        <p>
+          Die durchschnittlichen Anpassungen für betroffene Bestandskunden bewegen sich damit je nach Tarifgruppe bei gut
+          11 bis gut 15 Prozent. Rechnet man die Versicherten ohne Erhöhung mit ein, ergibt sich über alle Privatversicherten
+          rechnerisch ein Plus von rund 7 Prozent. Die Zahlen sind vorläufig; Anpassungen im Laufe des Jahres sind darin noch
+          nicht enthalten.
         </p>
         <p>
-          Eine einzelne Erhöhung sagt außerdem wenig über die langfristige Entwicklung eines Tarifs aus. Häufig wird mit
-          einer Anpassung eine Kostenentwicklung sichtbar, die sich bereits über mehrere Jahre aufgebaut hat.
+          Einzelne Tarife steigen deutlich stärker als der Durchschnitt. In der Auswertung der Neukundenbeiträge reichten
+          die Anpassungen bei einem Versicherer bis zu rund 24 Prozent.
+        </p>
+        <p>
+          Deine persönliche Erhöhung kann von all diesen Durchschnittswerten deutlich abweichen. Eine einzelne Erhöhung sagt
+          außerdem wenig über die langfristige Entwicklung eines Tarifs aus: Häufig wird damit eine Kostenentwicklung
+          sichtbar, die sich bereits über mehrere Jahre aufgebaut hat.
         </p>
         <p>
           Was deine Erhöhung über mehrere Jahre bedeutet, kannst du mit dem Beitragserhöhungsrechner auf meiner Seite zur
@@ -127,6 +205,11 @@ const linkClass = "font-medium text-brand-700 underline underline-offset-2 hover
           die tatsächlichen Leistungsausgaben oder die Sterbewahrscheinlichkeiten über gesetzlich beziehungsweise vertraglich
           festgelegte Schwellenwerte hinaus von der bisherigen Kalkulation abweichen. Eine notwendige Anpassung darf erst
           wirksam werden, nachdem ein unabhängiger Treuhänder zugestimmt hat.
+        </p>
+        <p>
+          Hauptgrund für die Anpassungen 2027 sind laut PKV-Verband die gestiegenen Leistungsausgaben: Für
+          Krankenhausbehandlungen zahlten die privaten Krankenversicherer 2025 fast 7,5 Prozent mehr als im Vorjahr, für
+          Arzneimittel rund 8 Prozent mehr.
         </p>
         <p>Zu den typischen Ursachen zählen unter anderem:</p>
         <ul class="space-y-2.5">

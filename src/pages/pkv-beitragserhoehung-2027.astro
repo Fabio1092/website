@@ -5,10 +5,10 @@ import Content from "@/components/pkvBeitragserhoehung2027/Content.astro";
 import FaqSection, { type Faq2027 } from "@/components/pkvBeitragserhoehung2027/FaqSection.astro";
 import ClosingSection from "@/components/pkvBeitragserhoehung2027/ClosingSection.astro";
 
-// No verified overview of insurers, tariffs or percentages for 2027 is available, so the title promises none.
-const pageTitle = "PKV Beitragserhöhung 2027: Was Versicherte wissen sollten";
+// Figures: PKV-Verband (Bestand, 1 Jan 2027) and Beitragsstudie 2027 by Rüdiger Jakobs (Neugeschäft); see ClosingSection sources.
+const pageTitle = "PKV Beitragserhöhung 2027: Versicherer, Höhe & was du tun kannst";
 const pageDescription =
-  "Deine PKV wird 2027 teurer? Woran du erkennst, welcher Tarif betroffen ist, warum Beiträge steigen und was du nach der Beitragserhöhung jetzt tun solltest.";
+  "PKV-Beitragserhöhung 2027: Rund 53 % der Privatversicherten sind betroffen, im Schnitt mit 13,4 % mehr. Welche Versicherer erhöhen und was du jetzt tun solltest.";
 const headline = "PKV-Beitragserhöhung 2027: Was Privatversicherte jetzt wissen sollten";
 
 // First published with commit 5537708; date of the editorial rework below.
@@ -24,7 +24,12 @@ const faqs: Faq2027[] = [
   {
     question: "Wird jede private Krankenversicherung 2027 teurer?",
     answer:
-      "Nein. Beitragsanpassungen werden für jeden Tarif gesondert berechnet. Ob dein Tarif 2027 angepasst wird, erfährst du aus der Mitteilung deines Versicherers.",
+      "Nein. Nach Angaben des PKV-Verbands steigen die Beiträge zum 1. Januar 2027 für rund 53 Prozent der Privatversicherten. Beitragsanpassungen werden für jeden Tarif gesondert berechnet. Ob dein Tarif 2027 angepasst wird, erfährst du aus der Mitteilung deines Versicherers.",
+  },
+  {
+    question: "Wie stark steigen die PKV-Beiträge 2027?",
+    answer:
+      "Wer zum 1. Januar 2027 eine Erhöhung bekommt, zahlt laut PKV-Verband im Schnitt 13,4 Prozent mehr: in Tarifen für Beihilfeberechtigte durchschnittlich 11,4 Prozent, in allen übrigen Tarifen durchschnittlich 15,3 Prozent. Einzelne Tarife steigen deutlich stärker. Die Werte sind vorläufig.",
   },
   {
     question: "Darf meine PKV den Beitrag einfach erhöhen?",
