@@ -1,0 +1,191 @@
+---
+import { Check } from "lucide-react";
+import LandingCta from "@/components/pkvBeitragserhoehung2027/LandingCta.astro";
+
+const keyFacts = [
+  "Beitragsanpassungen werden für jeden Tarif gesondert berechnet. Nicht jeder Tarif eines Versicherers ist gleich betroffen.",
+  "Verbindlich für dich ist allein die Mitteilung deines Versicherers zu deinem Vertrag.",
+  "Bei einer Erhöhung aufgrund einer Anpassungsklausel besteht grundsätzlich ein Sonderkündigungsrecht von zwei Monaten (§ 205 Abs. 4 VVG).",
+  "Kündige deinen bestehenden Vertrag nicht, bevor ein neuer Versicherungsschutz verbindlich geklärt ist.",
+];
+
+const letterChecklist = [
+  "welche Tarife beziehungsweise Bausteine deines Vertrags angepasst werden",
+  "dein bisheriger und dein neuer Beitrag für jeden betroffenen Baustein",
+  "ab wann der neue Beitrag gilt",
+  "welche Gründe dein Versicherer für die Anpassung nennt",
+];
+
+const steps = [
+  {
+    title: "Prüfe das Schreiben in Ruhe",
+    text: "Kläre, welche Bausteine betroffen sind, wie hoch die Erhöhung für dich konkret ausfällt und ab wann sie gilt.",
+  },
+  {
+    title: "Notiere dir die Frist",
+    text: "Bei einer Erhöhung aufgrund einer Anpassungsklausel kannst du den Vertrag für die betroffene versicherte Person grundsätzlich innerhalb von zwei Monaten nach Erhalt der Mitteilung zum Zeitpunkt der Erhöhung kündigen (§ 205 Abs. 4 VVG).",
+  },
+  {
+    title: "Betrachte deine tatsächliche Belastung",
+    text: "Gerade bei Angestellten entspricht der Tarifbeitrag nicht automatisch deinen eigenen Kosten. Arbeitgeberzuschuss, Selbstbehalt und mögliche Beitragsrückerstattungen gehören in die Rechnung.",
+  },
+  {
+    title: "Kenne deine Optionen",
+    text: "Du kannst deinen Vertrag unverändert fortführen, innerhalb deines Versicherers in einen anderen Tarif wechseln oder prüfen lassen, ob ein Wechsel zu einer anderen Gesellschaft für dich infrage kommt. Keine dieser Möglichkeiten ist pauschal die bessere.",
+  },
+  {
+    title: "Kündige nicht vorschnell",
+    text: "Bei einer Krankenversicherung, die die gesetzliche Versicherungspflicht erfüllt, wird eine Kündigung nur wirksam, wenn du eine lückenlose Anschlussversicherung fristgerecht nachweist (§ 205 Abs. 6 VVG). Ein neuer Versicherer prüft in der Regel erneut deine Gesundheit – kläre deshalb zuerst die Annahme.",
+  },
+];
+
+const linkClass = "font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800";
+---
+
+<div class="bg-white">
+  <div class="mx-auto max-w-3xl space-y-14 px-4 py-12 sm:space-y-20 sm:px-6 sm:py-16 lg:px-8">
+    <section aria-labelledby="auf-einen-blick" class="rounded-3xl border border-black/5 bg-brand-50/40 p-6 sm:p-8">
+      <h2 id="auf-einen-blick" class="font-serif text-xl font-semibold text-ink-950 sm:text-2xl">Das Wichtigste auf einen Blick</h2>
+      <ul class="mt-5 space-y-3">
+        {
+          keyFacts.map((fact) => (
+            <li class="flex items-start gap-3 text-base leading-relaxed text-ink-950">
+              <Check className="mt-1 h-5 w-5 shrink-0 text-brand-600" strokeWidth={2.5} aria-hidden="true" />
+              {fact}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <LandingCta position="intro" />
+
+    <section id="versicherer-2027" class="scroll-mt-24">
+      <h2 class="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">Welche Versicherer erhöhen 2027 ihre Beiträge?</h2>
+      <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/85">
+        <p>
+          Beitragsanpassungen teilen die Versicherer ihren Kundinnen und Kunden einzeln mit. Eine vollständige und
+          verlässlich geprüfte Übersicht aller Gesellschaften und Tarife für 2027 liegt mir nicht vor. Deshalb nenne ich
+          hier bewusst keine Versicherernamen und keine Prozentwerte.
+        </p>
+        <p>
+          Veröffentlichte Auswertungen erfassen in der Regel nur einen Teil der Tarife. Sie eignen sich nicht, um die
+          Anpassung deines eigenen Vertrags vorherzusagen.
+        </p>
+        <p class="font-medium text-ink-950">
+          Ob und wie stark du 2027 betroffen bist, erfährst du verbindlich nur aus der Mitteilung deines Versicherers.
+        </p>
+      </div>
+    </section>
+
+    <section id="betroffene-tarife" class="scroll-mt-24">
+      <h2 class="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">Welche Tarife sind betroffen?</h2>
+      <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/85">
+        <p>
+          In der privaten Krankenversicherung wird jeder Tarif gesondert kalkuliert. Innerhalb derselben Gesellschaft kann
+          deshalb ein Tarif teurer werden, während ein anderer unverändert bleibt. Auch die einzelnen Bausteine deines
+          Vertrags – etwa ambulante, stationäre und zahnärztliche Leistungen, Krankentagegeld oder Pflegepflichtversicherung
+          – können unterschiedlich angepasst werden.
+        </p>
+        <p>In deinem Anpassungsschreiben solltest du deshalb vor allem nachsehen:</p>
+      </div>
+      <ul class="mt-4 space-y-2.5">
+        {
+          letterChecklist.map((item) => (
+            <li class="flex items-start gap-3 text-base leading-relaxed text-ink-950">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="hoehe-2027" class="scroll-mt-24">
+      <h2 class="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">Wie hoch fallen die Beitragsanpassungen aus?</h2>
+      <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/85">
+        <p>
+          Die Höhe unterscheidet sich je nach Versicherer, Tarif und versicherter Person. Prozentangaben in Medienberichten
+          beziehen sich meist auf Durchschnittswerte und können von deiner persönlichen Anpassung deutlich abweichen.
+        </p>
+        <p>
+          Eine einzelne Erhöhung sagt außerdem wenig über die langfristige Entwicklung eines Tarifs aus. Häufig wird mit
+          einer Anpassung eine Kostenentwicklung sichtbar, die sich bereits über mehrere Jahre aufgebaut hat.
+        </p>
+        <p>
+          Was deine Erhöhung über mehrere Jahre bedeutet, kannst du mit dem Beitragserhöhungsrechner auf meiner Seite zur
+          <a href="/pkv-beitragserhoehung/#rechner" class={linkClass}>PKV-Beitragserhöhung</a> durchrechnen.
+        </p>
+      </div>
+    </section>
+
+    <section id="ursachen-2027" class="scroll-mt-24">
+      <h2 class="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">Welche Ursachen haben die Beitragsanpassungen?</h2>
+      <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-700/85">
+        <p>
+          Ein Versicherer darf den Beitrag nicht nach Belieben erhöhen. Die Beiträge eines Tarifs werden überprüft, wenn
+          die tatsächlichen Leistungsausgaben oder die Sterbewahrscheinlichkeiten über gesetzlich beziehungsweise vertraglich
+          festgelegte Schwellenwerte hinaus von der bisherigen Kalkulation abweichen. Eine notwendige Anpassung darf erst
+          wirksam werden, nachdem ein unabhängiger Treuhänder zugestimmt hat.
+        </p>
+        <p>Zu den typischen Ursachen zählen unter anderem:</p>
+        <ul class="space-y-2.5">
+          {
+            [
+              "steigende Kosten für medizinische Behandlungen",
+              "neue Medikamente und moderne Behandlungsmethoden",
+              "eine höhere Lebenserwartung",
+              "Veränderungen der Rechnungsgrundlagen, etwa des Rechnungszinses",
+            ].map((item) => (
+              <li class="flex items-start gap-3 text-ink-950">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <p>
+          Weil eine Anpassung erst ausgelöst wird, wenn ein Schwellenwert überschritten ist, wirken Beitragserhöhungen in der
+          PKV oft sprunghaft: Mehrere Jahre ändert sich wenig, dann steigt der Beitrag deutlich.
+        </p>
+        <p>
+          Ausführlich erkläre ich den Mechanismus im Artikel zur
+          <a href="/wissen/private-krankenversicherung/pkv-beitragsentwicklung/" class={linkClass}>PKV-Beitragsentwicklung</a>.
+        </p>
+      </div>
+    </section>
+
+    <LandingCta position="middle" />
+
+    <section id="was-jetzt-tun" class="scroll-mt-24">
+      <h2 class="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">Was sollten betroffene Privatversicherte jetzt tun?</h2>
+      <ol class="mt-6 space-y-5">
+        {
+          steps.map((step, index) => (
+            <li class="flex gap-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink-950 font-serif text-sm font-semibold text-white">{index + 1}</span>
+              <div class="min-w-0">
+                <h3 class="font-serif text-lg font-semibold text-ink-950">{step.title}</h3>
+                <p class="mt-1.5 text-base leading-relaxed text-ink-700/85">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-8 space-y-3 rounded-2xl bg-brand-50/50 p-5 text-sm leading-relaxed text-ink-700/85 sm:p-6">
+        <p>
+          <strong class="font-semibold text-ink-950">Tarifwechsel oder Versichererwechsel?</strong> Wechselst du innerhalb
+          deines Versicherers in einen Tarif mit gleichartigem Versicherungsschutz, werden erworbene Rechte und
+          Alterungsrückstellungen grundsätzlich angerechnet (§ 204 VVG). Mehr dazu im Artikel zum
+          <a href="/wissen/private-krankenversicherung/pkv-tarifwechsel/" class={linkClass}>PKV-Tarifwechsel</a>.
+        </p>
+        <p>
+          Bei einem Wechsel zu einem anderen Versicherer wird bei ab 2009 abgeschlossenen Verträgen grundsätzlich nur der
+          gesetzlich bestimmte Teil der Alterungsrückstellung übertragen, der dem Leistungsumfang des Basistarifs
+          entspricht. Worauf es dabei ankommt, erkläre ich auf meiner Seite zur
+          <a href="/pkv-beitragserhoehung/" class={linkClass}>PKV-Beitragserhöhung und Wechselberatung</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+</div>

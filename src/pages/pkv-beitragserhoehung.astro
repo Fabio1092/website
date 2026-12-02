@@ -22,9 +22,9 @@ const pageDescription =
   "Deine PKV wird schon wieder teurer? Erfahre, wann sich ein Versichererwechsel lohnt und welche Alternativen du hast. Jetzt kostenloses Erstgespräch buchen.";
 const headline = "Deine private Krankenversicherung wird schon wieder teurer? Zeit, deine Alternativen zu prüfen.";
 
-// Date of the content as written; update dateModified whenever the content changes.
-const published = "2026-12-01";
-const modified = "2026-12-01";
+// Go-live date; update dateModified whenever the content changes.
+const published = "2026-12-02";
+const modified = "2026-12-02";
 const modifiedLabel = new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" }).format(new Date(modified));
 
 const siteUrl = new URL("/", Astro.site).toString();
@@ -40,7 +40,7 @@ const faqs: BapFaq[] = [
   {
     question: "Wie lange habe ich nach einer Beitragserhöhung Zeit, meine PKV zu kündigen?",
     answer:
-      "Grundsätzlich zwei Monate ab Zugang der Änderungsmitteilung gemäß § 205 Abs. 4 VVG. Maßgeblich sind die konkreten Umstände deiner Beitragsanpassung. Zusätzlich muss der lückenlose Anschlussversicherungsschutz sichergestellt und fristgerecht nachgewiesen werden.",
+      "Grundsätzlich zwei Monate ab Zugang der Änderungsmitteilung gemäß § 205 Abs. 4 VVG. Maßgeblich sind die konkreten Umstände deiner Beitragsanpassung. Zusätzlich muss der lückenlose Anschlussversicherungsschutz sichergestellt und fristgerecht nachgewiesen werden: grundsätzlich innerhalb von zwei Monaten nach deiner Kündigungserklärung oder – wenn dein Vertrag erst später endet – bis zu diesem Zeitpunkt.",
   },
   {
     question: "Kann ich meine PKV trotz Vorerkrankungen wechseln?",
@@ -50,7 +50,7 @@ const faqs: BapFaq[] = [
   {
     question: "Verliere ich bei einem PKV-Wechsel meine Alterungsrückstellungen?",
     answer:
-      "Bei Verträgen ab 2009 ist grundsätzlich ein Teil der Alterungsrückstellungen übertragbar. Nicht übertragbare Anteile können beim bisherigen Versicherer verbleiben. Bei älteren Verträgen ist ein externer Wechsel deshalb besonders sorgfältig abzuwägen.",
+      "Bei Verträgen ab 2009 ist grundsätzlich ein Teil der Alterungsrückstellungen übertragbar, nämlich der Teil, der dem Leistungsumfang des Basistarifs entspricht. Nicht übertragbare Anteile können beim bisherigen Versicherer verbleiben. Bei älteren Verträgen ist ein externer Wechsel deshalb besonders sorgfältig abzuwägen.",
   },
   {
     question: "Kann ich durch einen Wechsel dauerhaft Geld sparen?",

@@ -1,51 +1,43 @@
 ---
-import BookingButton from "@/components/pkvBeitragserhoehung2027/BookingButton.astro";
+interface Props {
+  updatedIso: string;
+  updatedLabel: string;
+}
+
+const { updatedIso, updatedLabel } = Astro.props;
 ---
 
-<section id="hero" class="relative overflow-hidden bg-white">
-  <div class="pointer-events-none absolute -top-32 right-[-8%] h-96 w-96 rounded-full bg-brand-100/50 blur-3xl" aria-hidden="true"></div>
+<section id="hero" class="relative overflow-hidden bg-ink-950 text-white">
+  <div class="pointer-events-none absolute -top-40 right-[-10%] h-[32rem] w-[32rem] rounded-full bg-brand-500/20 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-32 left-[-10%] h-[26rem] w-[26rem] rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true"></div>
 
-  <div class="relative mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 lg:py-20 lg:px-8">
-    <div class="order-1 min-w-0 text-center lg:text-left">
-      <span class="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700">
-        PKV-Beitragserhöhung 2027
-      </span>
+  <div class="relative mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-white/60">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-white">Startseite</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/private-krankenversicherung-kassel/" class="hover:text-white">PKV</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-white/80" aria-current="page">Beitragserhöhung 2027</li>
+      </ol>
+    </nav>
 
-      <h1 class="mx-auto mt-6 max-w-[640px] hyphens-auto text-balance break-words text-[2.1rem] font-semibold leading-[1.15] tracking-tight text-ink-950 sm:text-4xl md:text-5xl lg:mx-0">
-        Deine PKV wird teurer. <span class="text-brand-600">Lohnt sich ein anderer Versicherer?</span>
-      </h1>
+    <h1 class="mt-6 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+      PKV-Beitragserhöhung 2027: Was Privatversicherte jetzt wissen sollten
+    </h1>
 
-      <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-700/80 lg:mx-0">
-        Prüfe, wie stark dich die Beitragserhöhung trifft und welche Faktoren bei einem Wechsel zu einer
-        anderen privaten Krankenversicherung wichtig sind.
+    <div class="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-white/80 sm:text-lg">
+      <p>
+        Du hast ein Schreiben deiner privaten Krankenversicherung erhalten, in dem eine Beitragsanpassung für 2027
+        angekündigt wird? Dann stellen sich meist dieselben Fragen: Welche Tarife sind betroffen, wie stark steigt der
+        Beitrag, warum passiert das – und was solltest du jetzt tun?
       </p>
-
-      <div class="mt-8 flex flex-col items-center gap-3 lg:items-start">
-        <BookingButton location="hero" class="w-full sm:w-auto" />
-        <p class="text-sm text-ink-700/60">15 Minuten · kostenlos &amp; unverbindlich</p>
-      </div>
-
-      <p class="mx-auto mt-6 max-w-xl text-sm font-medium text-ink-700/70 lg:mx-0">
-        Unabhängiger Versicherungsmakler · Kassel · Digital deutschlandweit
-      </p>
+      <p>Auf dieser Seite ordne ich diese Fragen sachlich ein.</p>
     </div>
 
-    <div class="order-2 mx-auto w-full max-w-xs sm:max-w-sm lg:mx-0 lg:max-w-none">
-      <div class="relative">
-        <div
-          class="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-500/15 via-transparent to-gold-500/10 blur-xl"
-          aria-hidden="true"
-        >
-        </div>
-        <img
-          src="/images/1-19.jpg"
-          alt="Fabio Rumpf, Versicherungsmakler aus Kassel"
-          class="aspect-[4/5] w-full rounded-[2rem] border border-black/5 object-cover shadow-2xl shadow-black/10"
-          width="800"
-          height="1000"
-          fetchpriority="high"
-        />
-      </div>
-    </div>
+    <p class="mt-8 text-sm text-white/60">
+      Von <a href="/ueber-mich/" rel="author" class="font-medium text-white/85 underline decoration-white/30 underline-offset-4 hover:decoration-white">Fabio Rumpf</a>,
+      Versicherungsmakler aus Kassel · Stand: <time datetime={updatedIso}>{updatedLabel}</time>
+    </p>
   </div>
 </section>

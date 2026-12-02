@@ -1,53 +1,119 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/pkvBeitragserhoehung2027/Hero.astro";
-import TrustBar from "@/components/pkvBeitragserhoehung2027/TrustBar.astro";
-import BeitragsrechnerSection from "@/components/pkvBeitragserhoehung2027/BeitragsrechnerSection.astro";
-import GesellschaftenChartSection from "@/components/pkvBeitragserhoehung2027/GesellschaftenChartSection.astro";
-import WechselCheckSection from "@/components/pkvBeitragserhoehung2027/WechselCheckSection.astro";
-import ThreeFactorsSection from "@/components/pkvBeitragserhoehung2027/ThreeFactorsSection.astro";
-import ProcessSection from "@/components/pkvBeitragserhoehung2027/ProcessSection.astro";
-import AdvisorSection from "@/components/pkvBeitragserhoehung2027/AdvisorSection.astro";
-import FaqSection from "@/components/pkvBeitragserhoehung2027/FaqSection.astro";
-import FinalCtaSection from "@/components/pkvBeitragserhoehung2027/FinalCtaSection.astro";
+import Content from "@/components/pkvBeitragserhoehung2027/Content.astro";
+import FaqSection, { type Faq2027 } from "@/components/pkvBeitragserhoehung2027/FaqSection.astro";
+import ClosingSection from "@/components/pkvBeitragserhoehung2027/ClosingSection.astro";
 
-const pageTitle = "PKV Beitragserhöhung 2027: Versichererwechsel prüfen";
+// No verified overview of insurers, tariffs or percentages for 2027 is available, so the title promises none.
+const pageTitle = "PKV Beitragserhöhung 2027: Was Versicherte wissen sollten";
 const pageDescription =
-  "Deine PKV wird 2027 teurer? Prüfe, ob ein Wechsel zu einer anderen privaten Krankenversicherung sinnvoll ist – mit Blick auf Leistungen, Gesundheit und Kosten.";
+  "Deine PKV wird 2027 teurer? Woran du erkennst, welcher Tarif betroffen ist, warum Beiträge steigen und was du nach der Beitragserhöhung jetzt tun solltest.";
+const headline = "PKV-Beitragserhöhung 2027: Was Privatversicherte jetzt wissen sollten";
+
+// First published with commit 5537708; date of the editorial rework below.
+const published = "2026-10-28";
+const modified = "2026-12-02";
+const modifiedLabel = new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" }).format(new Date(modified));
+
+const siteUrl = new URL("/", Astro.site).toString();
 const canonicalUrl = new URL("/pkv-beitragserhoehung-2027/", Astro.site).toString();
+const aboutUrl = new URL("/ueber-mich/", Astro.site).toString();
 
-const webPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Deine PKV wird teurer. Lohnt sich ein anderer Versicherer?",
-  description: pageDescription,
-  inLanguage: "de-DE",
-  url: canonicalUrl,
-  isPartOf: { "@type": "WebSite", name: "Fabio Rumpf Makler", url: new URL("/", Astro.site).toString() },
-};
+const faqs: Faq2027[] = [
+  {
+    question: "Wird jede private Krankenversicherung 2027 teurer?",
+    answer:
+      "Nein. Beitragsanpassungen werden für jeden Tarif gesondert berechnet. Ob dein Tarif 2027 angepasst wird, erfährst du aus der Mitteilung deines Versicherers.",
+  },
+  {
+    question: "Darf meine PKV den Beitrag einfach erhöhen?",
+    answer:
+      "Nein. Eine Anpassung setzt voraus, dass Leistungsausgaben oder Sterbewahrscheinlichkeiten über festgelegte Schwellenwerte hinaus von der Kalkulation abweichen. Außerdem muss ein unabhängiger Treuhänder zustimmen.",
+  },
+  {
+    question: "Woran erkenne ich, welche Tarife betroffen sind?",
+    answer:
+      "Am Anpassungsschreiben deines Versicherers. Dort siehst du, welche Tarife oder Bausteine angepasst werden, wie sich der Beitrag verändert und ab wann der neue Beitrag gilt.",
+  },
+  {
+    question: "Kann ich nach einer Beitragserhöhung 2027 kündigen?",
+    answer:
+      "Bei einer Erhöhung aufgrund einer Anpassungsklausel besteht grundsätzlich ein Sonderkündigungsrecht: Du kannst für die betroffene versicherte Person innerhalb von zwei Monaten nach Erhalt der Mitteilung zum Zeitpunkt der Erhöhung kündigen. Bei einer Krankenversicherung, die die gesetzliche Versicherungspflicht erfüllt, wird die Kündigung nur wirksam, wenn du eine lückenlose Anschlussversicherung nachweist.",
+  },
+  {
+    question: "Ist ein Wechsel nach einer Beitragserhöhung immer sinnvoll?",
+    answer:
+      "Nein. Ob ein Tarifwechsel innerhalb deines Versicherers, ein Wechsel zu einer anderen Gesellschaft oder das Beibehalten deines Vertrags besser passt, hängt von Gesundheit, Alterungsrückstellungen, Leistungen und deiner finanziellen Situation ab.",
+  },
+];
 
-const breadcrumbSchema = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Startseite", item: new URL("/", Astro.site).toString() },
-    { "@type": "ListItem", position: 2, name: "PKV Beitragserhöhung 2027", item: canonicalUrl },
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: "de-DE",
+      isPartOf: { "@type": "WebSite", "@id": `${siteUrl}#website`, url: siteUrl, name: "Fabio Rumpf Makler" },
+      breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
+      datePublished: published,
+      dateModified: modified,
+    },
+    {
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      headline,
+      description: pageDescription,
+      inLanguage: "de-DE",
+      mainEntityOfPage: { "@id": `${canonicalUrl}#webpage` },
+      image: new URL("/images/og-image.jpg", Astro.site).toString(),
+      datePublished: published,
+      dateModified: modified,
+      author: { "@type": "Person", "@id": `${aboutUrl}#fabio-rumpf`, name: "Fabio Rumpf", jobTitle: "Versicherungsmakler", url: aboutUrl },
+      publisher: { "@type": "Organization", name: "Fabio Rumpf Makler", url: siteUrl },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "PKV", item: new URL("/private-krankenversicherung-kassel/", Astro.site).toString() },
+        { "@type": "ListItem", position: 3, name: "Beitragserhöhung 2027", item: canonicalUrl },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      isPartOf: { "@id": `${canonicalUrl}#webpage` },
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
   ],
 };
 ---
 
 <Layout title={pageTitle} description={pageDescription} fullTitle>
-  <Hero />
-  <TrustBar />
-  <BeitragsrechnerSection />
-  <GesellschaftenChartSection />
-  <WechselCheckSection />
-  <ThreeFactorsSection />
-  <ProcessSection />
-  <AdvisorSection />
-  <FaqSection />
-  <FinalCtaSection />
+  <Hero updatedIso={modified} updatedLabel={modifiedLabel} />
+  <Content />
+  <FaqSection faqs={faqs} />
+  <ClosingSection updatedIso={modified} updatedLabel={modifiedLabel} />
 </Layout>
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(webPageSchema)} />
-<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+<script>
+  // Clicks from this editorial page to the switching landing page. Only the CTA position is sent.
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLElement>('[data-cta^="pkv_2027_"]');
+    if (!link) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "pkv_bap_2027_to_landingpage_click", cta_position: link.dataset.cta!.slice("pkv_2027_".length) });
+  });
+</script>

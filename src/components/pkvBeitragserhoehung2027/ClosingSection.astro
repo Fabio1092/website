@@ -1,0 +1,52 @@
+---
+import LandingCta from "@/components/pkvBeitragserhoehung2027/LandingCta.astro";
+
+interface Props {
+  updatedIso: string;
+  updatedLabel: string;
+}
+
+const { updatedIso, updatedLabel } = Astro.props;
+
+const sources = [
+  { label: "§ 205 VVG – Kündigung des Versicherungsnehmers", href: "https://www.gesetze-im-internet.de/vvg_2008/__205.html" },
+  { label: "§ 204 VVG – Tarifwechsel und Übertragung der Alterungsrückstellung", href: "https://www.gesetze-im-internet.de/vvg_2008/__204.html" },
+];
+---
+
+<section id="weiter" class="relative overflow-hidden bg-ink-950 py-14 text-white sm:py-20">
+  <div class="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[min(40rem,100%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/15 blur-3xl" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <LandingCta position="end" tone="dark" />
+  </div>
+</section>
+
+<section aria-labelledby="quellen" class="border-t border-black/5 bg-white py-10 sm:py-12">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <h2 id="quellen" class="font-sans text-xs font-semibold uppercase tracking-wide text-ink-700/70">Rechtliche Grundlagen</h2>
+    <ul class="mt-3 space-y-1">
+      {
+        sources.map((source) => (
+          <li>
+            <a
+              href={source.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-9 items-center text-sm leading-relaxed text-ink-700/80 underline decoration-black/20 underline-offset-2 hover:text-brand-700 hover:decoration-brand-400"
+            >
+              {source.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 text-xs leading-relaxed text-ink-700/70">
+      Diese Seite dient der allgemeinen Information und ersetzt keine individuelle Beratung. Verbindlich für deinen
+      Vertrag sind die Mitteilung deines Versicherers und deine Versicherungsbedingungen.
+    </p>
+    <p class="mt-2 text-xs text-ink-700/70">
+      Autor: <a href="/ueber-mich/" rel="author" class="underline underline-offset-2 hover:text-brand-700">Fabio Rumpf</a>, Versicherungsmakler
+      aus Kassel · Stand: <time datetime={updatedIso}>{updatedLabel}</time>
+    </p>
+  </div>
+</section>

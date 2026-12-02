@@ -1,136 +1,36 @@
 ---
-import { ChevronDown } from "lucide-react";
+export interface Faq2027 {
+  question: string;
+  answer: string;
+}
 
-const primaryFaqs = [
-  {
-    question: "Kann ich wegen der Beitragserhöhung zu einer anderen Gesellschaft wechseln?",
-    answer: ["Grundsätzlich ja. Die neue Gesellschaft entscheidet dabei eigenständig über die Annahme – ein Wechsel ist keine Formalität."],
-  },
-  {
-    question: "Muss ich erneut Gesundheitsfragen beantworten?",
-    answer: [
-      "Ja. Anders als beim internen Tarifwechsel prüft eine andere Gesellschaft deinen Gesundheitszustand bei Antragstellung grundsätzlich erneut – mit möglicher Annahme, Zuschlag, Ausschluss, Zurückstellung oder Ablehnung.",
-    ],
-  },
-  {
-    question: "Was passiert mit meinen Alterungsrückstellungen?",
-    answer: [
-      "Für ab 2009 abgeschlossene Verträge besteht ein gesetzlich geregelter Übertragungswert. Bei älteren Verträgen ist eine Übertragung bei einem gewöhnlichen Gesellschaftswechsel grundsätzlich nicht möglich.",
-    ],
-  },
-  {
-    question: "Spare ich durch einen Wechsel automatisch Geld?",
-    answer: [
-      "Nein. Es gibt keine garantierte Ersparnis und keinen garantierten neuen Vertrag. Ob sich ein Wechsel lohnt, hängt von Gesundheit, Übertragungswert, Leistungen und langfristiger Wirtschaftlichkeit ab.",
-    ],
-  },
-  {
-    question: "Wann darf ich meine bisherige PKV kündigen?",
-    answer: [
-      "Bei einer Beitragsanpassung besteht grundsätzlich ein Sonderkündigungsrecht nach § 205 Abs. 4 VVG, innerhalb von zwei Monaten nach Zugang der Mitteilung. Kündige aber erst, wenn der neue Versicherungsschutz verbindlich geklärt ist.",
-    ],
-  },
-];
+interface Props {
+  faqs: Faq2027[];
+}
 
-const moreFaqs = [
-  {
-    question: "Was ist eine Risikovoranfrage und wofür brauche ich sie?",
-    answer: [
-      "Eine anonymisierte oder pseudonymisierte Anfrage, mit der mögliche Annahmebedingungen vorab eingeschätzt werden können. Sie ersetzt keine verbindliche Zusage.",
-    ],
-  },
-  {
-    question: "Kann ein Wechsel auch bei Vorerkrankungen funktionieren?",
-    answer: ["Das hängt von Art und Schwere der Vorerkrankung sowie der Annahmepolitik der Gesellschaft ab. Zuschläge, Ausschlüsse oder eine Ablehnung sind möglich."],
-  },
-  {
-    question: "Was passiert, wenn ich bei der neuen Gesellschaft abgelehnt werde?",
-    answer: ["Dein bisheriger Vertrag bleibt unverändert bestehen, solange du ihn nicht gekündigt hast."],
-  },
-  {
-    question: "Lohnt sich ein Wechsel auch für langjährig Privatversicherte?",
-    answer: ["Das lässt sich nicht pauschal beantworten. Je länger du versichert bist, desto höher sind meist die nicht übertragbaren Alterungsrückstellungen."],
-  },
-];
+const { faqs } = Astro.props;
 ---
 
-<section id="faq" class="scroll-mt-20 bg-brand-50/30 py-16 sm:py-24">
+<section id="faq" class="scroll-mt-24 bg-brand-50/40 py-14 sm:py-20">
   <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 class="font-serif text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">Häufige Fragen</h2>
-    </div>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">Häufige Fragen zur PKV-Beitragserhöhung 2027</h2>
 
-    <div data-reveal id="faq-list" class="mx-auto mt-10 max-w-2xl divide-y divide-black/5 overflow-hidden rounded-2xl border border-black/5 bg-white shadow-soft">
+    <div class="mt-8 divide-y divide-black/5 overflow-hidden rounded-2xl border border-black/5 bg-white shadow-soft">
       {
-        primaryFaqs.map((faq) => (
+        faqs.map((faq) => (
           <details class="group">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 marker:content-none [&::-webkit-details-marker]:hidden">
-              <h3 class="font-serif text-base font-semibold text-ink-950 sm:text-lg">{faq.question}</h3>
-              <ChevronDown className="h-5 w-5 shrink-0 text-ink-700/50 transition-transform duration-200 group-open:rotate-180" aria-hidden={true} />
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-brand-50/40 sm:px-6 [&::-webkit-details-marker]:hidden">
+              <h3 class="font-sans text-base font-medium text-ink-950">{faq.question}</h3>
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition-colors group-open:bg-brand-600 group-open:text-white" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </span>
             </summary>
-            <div class="space-y-3 px-6 pb-6 text-sm leading-relaxed text-ink-700/80 sm:text-base">
-              {faq.answer.map((paragraph) => (
-                <p>{paragraph}</p>
-              ))}
-            </div>
+            <p class="px-5 pb-5 text-base leading-relaxed text-ink-700/85 sm:px-6">{faq.answer}</p>
           </details>
         ))
       }
-
-      <div id="faq-more" hidden>
-        {
-          moreFaqs.map((faq) => (
-            <details class="group">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 marker:content-none [&::-webkit-details-marker]:hidden">
-                <h3 class="font-serif text-base font-semibold text-ink-950 sm:text-lg">{faq.question}</h3>
-                <ChevronDown className="h-5 w-5 shrink-0 text-ink-700/50 transition-transform duration-200 group-open:rotate-180" aria-hidden={true} />
-              </summary>
-              <div class="space-y-3 px-6 pb-6 text-sm leading-relaxed text-ink-700/80 sm:text-base">
-                {faq.answer.map((paragraph) => (
-                  <p>{paragraph}</p>
-                ))}
-              </div>
-            </details>
-          ))
-        }
-      </div>
     </div>
-
-    <div class="mt-6 text-center">
-      <button
-        type="button"
-        id="faq-toggle"
-        class="text-sm font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800"
-        aria-expanded="false"
-        aria-controls="faq-more"
-      >
-        Mehr Fragen anzeigen
-      </button>
-    </div>
-
-    <noscript>
-      <style>
-        #faq-more {
-          display: block !important;
-        }
-        #faq-toggle {
-          display: none;
-        }
-      </style>
-    </noscript>
   </div>
 </section>
-
-<script is:inline>
-  (function () {
-    var btn = document.getElementById("faq-toggle");
-    var more = document.getElementById("faq-more");
-    if (!btn || !more) return;
-    btn.addEventListener("click", function () {
-      var expanded = btn.getAttribute("aria-expanded") === "true";
-      more.hidden = expanded;
-      btn.setAttribute("aria-expanded", String(!expanded));
-      btn.textContent = expanded ? "Mehr Fragen anzeigen" : "Weniger Fragen anzeigen";
-    });
-  })();
-</script>

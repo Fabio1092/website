@@ -1,0 +1,37 @@
+---
+import { ArrowRight } from "lucide-react";
+
+interface Props {
+  /** Sent as cta_position with the pkv_bap_2027_to_landingpage_click event. */
+  position: "intro" | "middle" | "end";
+  tone?: "light" | "dark";
+}
+
+const { position, tone = "light" } = Astro.props;
+const dark = tone === "dark";
+---
+
+<aside
+  aria-label="PKV-Wechselmöglichkeiten prüfen"
+  class:list={[
+    "flex flex-col items-start gap-6 rounded-3xl p-6 sm:p-8",
+    dark ? "border border-white/10 bg-white/5 text-white" : "border border-gold-200 bg-gold-50/60",
+  ]}
+>
+  <div class="min-w-0">
+    <p class:list={["font-serif text-xl font-semibold sm:text-2xl", dark ? "text-white" : "text-ink-950"]}>Deine PKV wird 2027 teurer?</p>
+    <p class:list={["mt-2 max-w-2xl text-base leading-relaxed", dark ? "text-white/75" : "text-ink-700/85"]}>
+      Eine Beitragserhöhung ist ein guter Anlass, deine private Krankenversicherung auf den Prüfstand zu stellen.
+      Erfahre, ob sich ein Wechsel zu einer anderen Versicherungsgesellschaft für dich lohnen könnte und welche
+      Voraussetzungen du dafür erfüllen solltest.
+    </p>
+  </div>
+  <a
+    href="/pkv-beitragserhoehung/"
+    data-cta={`pkv_2027_${position}`}
+    class="group inline-flex min-h-12 w-full items-center sm:w-auto justify-center gap-2 rounded-full bg-gold-500 px-6 text-center text-sm font-semibold text-ink-950 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-gold-400 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+  >
+    Jetzt PKV-Wechselmöglichkeiten prüfen
+    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+  </a>
+</aside>

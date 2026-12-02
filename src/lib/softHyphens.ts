@@ -12,6 +12,7 @@ const RULES: RegExp[] = [
   /(?<=\bSelbst)(?=ständig|behalt)/gu,
   /(?<=\bRisiko)(?=lebens)/gu,
   /(?<=\bJahres)(?=arbeits)/gu,
+  /(?<=\b[Pp]rivat)(?=versich)/gu,
 ];
 
 export function softHyphenate(text: string): string {

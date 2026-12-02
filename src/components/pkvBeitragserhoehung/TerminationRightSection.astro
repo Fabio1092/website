@@ -18,7 +18,7 @@ const facts = [
     icon: ShieldCheck,
     label: "Voraussetzung",
     value: "Lückenloser Anschluss",
-    text: "Bei einer Krankenvollversicherung muss die Anschlussversicherung fristgerecht nachgewiesen werden (§ 205 Abs. 6 VVG).",
+    text: "Bei einer Krankenversicherung, die die gesetzliche Versicherungspflicht erfüllt, wird die Kündigung nur mit lückenloser Anschlussversicherung wirksam (§ 205 Abs. 6 VVG).",
   },
 ];
 
@@ -39,7 +39,8 @@ const steps = [
         </h2>
         <p class="mt-5 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg">
           Ja. Wenn dein Versicherer deinen Beitrag aufgrund einer Anpassungsklausel erhöht, steht dir grundsätzlich
-          ein Sonderkündigungsrecht nach § 205 Abs. 4 VVG zu.
+          ein Sonderkündigungsrecht nach § 205 Abs. 4 VVG zu. Es gilt für die versicherte Person, deren Beitrag erhöht
+          wird.
         </p>
 
         <dl class="mt-8 grid gap-4 md:grid-cols-3">
@@ -58,6 +59,16 @@ const steps = [
             ))
           }
         </dl>
+
+        <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6">
+          <p class="font-semibold text-white">So funktioniert der Nachweis der Anschlussversicherung</p>
+          <p class="mt-2 text-base leading-relaxed text-white/80">
+            Du musst belegen, dass du ohne Unterbrechung bei einem neuen Versicherer versichert bist. Diesen Nachweis
+            musst du grundsätzlich innerhalb von zwei Monaten nach deiner Kündigungserklärung erbringen. Endet dein
+            Vertrag erst später als zwei Monate nach der Kündigungserklärung, reicht der Nachweis bis zu diesem
+            Zeitpunkt.
+          </p>
+        </div>
       </div>
 
       <div class="border-t border-white/10 bg-white/[0.03] p-6 sm:p-10 lg:p-12">
