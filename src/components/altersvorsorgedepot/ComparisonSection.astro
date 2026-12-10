@@ -1,0 +1,70 @@
+---
+import BookingLink from "@/components/altersvorsorgedepot/BookingLink.astro";
+
+const columns = ["Altersvorsorgedepot", "ETF-Sparplan", "Klassischer Riester-Vertrag"];
+const rows = [
+  { criterion: "Staatliche Zulagen", values: ["Bei Förderberechtigung", "Nein", "Bei Förderberechtigung"] },
+  { criterion: "Steuerliche Förderung der Beiträge", values: ["Möglich", "In der Regel nein", "Möglich"] },
+  { criterion: "Kapitalmarktanlage", values: ["Ja", "Ja", "Produktabhängig"] },
+  { criterion: "Beitragsgarantie", values: ["Nicht verpflichtend", "Nein", "Gesetzlich vorgesehen"] },
+  { criterion: "Freie Kapitalverfügbarkeit", values: ["Eingeschränkt", "In der Regel ja", "Eingeschränkt"] },
+  { criterion: "Besteuerung im Ruhestand", values: ["Nachgelagert", "Besteuerung der Kapitalerträge", "Nachgelagert"] },
+];
+---
+
+<section id="vergleich" class="scroll-mt-24 bg-brand-50/40 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">Altersvorsorgedepot, ETF-Sparplan oder Riester-Rente?</h2>
+      <div class="mt-4 space-y-3 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        <p>Nicht jede Form der Altersvorsorge passt zu jedem Menschen.</p>
+        <p>
+          Während ein klassischer ETF-Sparplan besonders flexibel ist, verbindet das Altersvorsorgedepot die Möglichkeiten
+          des Kapitalmarkts mit staatlicher Förderung und besonderen gesetzlichen Rahmenbedingungen.
+        </p>
+      </div>
+    </div>
+
+    {/* One semantic table; below md every row becomes a card with labelled values. */}
+    <table class="mt-10 w-full border-collapse text-left text-sm md:overflow-hidden md:rounded-3xl md:bg-white md:shadow-soft">
+      <caption class="sr-only">Vergleich von Altersvorsorgedepot, ETF-Sparplan und klassischem Riester-Vertrag</caption>
+      <thead class="max-md:sr-only">
+        <tr class="bg-ink-950 text-white">
+          <th scope="col" class="px-5 py-4 font-semibold">Merkmal</th>
+          {columns.map((column, index) => <th scope="col" class:list={["px-5 py-4 font-semibold", index === 0 && "text-brand-300"]}>{column}</th>)}
+        </tr>
+      </thead>
+      <tbody class="max-md:space-y-3 md:divide-y md:divide-black/5">
+        {
+          rows.map((row) => (
+            <tr class="max-md:block max-md:rounded-2xl max-md:border max-md:border-black/5 max-md:bg-white max-md:p-4">
+              <th scope="row" class="font-semibold text-ink-950 max-md:block max-md:pb-2 max-md:text-base md:px-5 md:py-4">{row.criterion}</th>
+              {row.values.map((value, index) => (
+                <td
+                  data-label={columns[index]}
+                  class:list={[
+                    "text-ink-700/85 max-md:flex max-md:justify-between max-md:gap-4 max-md:border-t max-md:border-black/5 max-md:py-2 max-md:text-right max-md:before:text-left max-md:before:font-medium max-md:before:text-ink-950 max-md:before:content-[attr(data-label)] md:px-5 md:py-4",
+                    index === 0 && "md:bg-brand-50/50 md:font-medium md:text-ink-950",
+                  ]}
+                >
+                  {value}
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+      <div class="space-y-3 text-base leading-relaxed text-ink-700/80">
+        <p>
+          Welche Variante für dich sinnvoll ist, hängt unter anderem von deinem Einkommen, deiner familiären Situation,
+          deinem Sicherheitsbedürfnis und deinen langfristigen Zielen ab.
+        </p>
+        <p>Auch eine Kombination verschiedener Vorsorgelösungen kann sinnvoll sein.</p>
+      </div>
+      <BookingLink position="comparison" label="Welche Altersvorsorge passt zu mir?" variant="compact" class="w-full lg:w-auto lg:justify-self-end" />
+    </div>
+  </div>
+</section>

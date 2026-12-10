@@ -9,6 +9,7 @@ import RatingExplanation from "@/components/ratgeber/RatingExplanation.astro";
 import Recommendations from "@/components/ratgeber/Recommendations.astro";
 import UpdatedGuides from "@/components/ratgeber/UpdatedGuides.astro";
 import GuideCTA from "@/components/ratgeber/GuideCTA.astro";
+import RelatedTopic from "@/components/RelatedTopic.astro";
 import { guides, guideHref } from "@/lib/guides";
 
 const pageTitle = "Versicherungs-Ratgeber | Fabio Rumpf";
@@ -53,6 +54,11 @@ const itemListSchema = {
 <Layout title={pageTitle} fullTitle description={pageDescription}>
   <Hero />
   <SpecialtyCards />
+  <RelatedTopic
+    title="Neu ab 2027: das Altersvorsorgedepot. Was es mit ETFs, staatlichen Zulagen und Steuervorteilen auf sich hat – und wo die Risiken liegen."
+    href="/altersvorsorgedepot/"
+    linkLabel="Zum Altersvorsorgedepot mit Rechner"
+  />
   <FeaturedGuides />
   <GuideCategoryList />
   <Philosophy />

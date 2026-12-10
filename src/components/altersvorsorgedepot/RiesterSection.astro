@@ -1,0 +1,44 @@
+---
+import { siteConfig } from "@/lib/site";
+---
+
+<section id="riester" class="scroll-mt-24 bg-white py-16 sm:py-24">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="relative overflow-hidden rounded-[2rem] bg-ink-950 p-8 text-white sm:p-12">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-500/15 blur-3xl" aria-hidden="true"></div>
+      <div class="relative max-w-2xl">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-300">Für Riester-Sparer</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Du hast bereits einen Riester-Vertrag?</h2>
+          <p class="mt-4 font-serif text-xl text-gold-200">Dann solltest du jetzt nicht vorschnell kündigen.</p>
+          <div class="mt-5 space-y-3 text-base leading-relaxed text-white/75">
+            <p>
+              Die Reform bedeutet nicht automatisch, dass dein bisheriger Vertrag schlecht ist oder du unbedingt wechseln
+              solltest.
+            </p>
+            <p>
+              Bestehende Garantien, bisher erhaltene Förderungen, Vertragskosten und mögliche Wechselkosten müssen
+              berücksichtigt werden.
+            </p>
+            <p>
+              Gemeinsam schauen wir uns an, welche Möglichkeiten du hast und welche nächsten Schritte für dich sinnvoll sein
+              können.
+            </p>
+          </div>
+        </div>
+        <div class="mt-8">
+          <a
+            href={siteConfig.calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="avd_riester"
+            class="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-7 text-center text-base font-semibold text-ink-950 shadow-lg shadow-gold-500/20 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-gold-400 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto sm:whitespace-nowrap"
+          >
+            Bestehende Altersvorsorge prüfen lassen
+          </a>
+          <p class="mt-3 text-sm text-white/60">Kostenlos · Unverbindlich</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

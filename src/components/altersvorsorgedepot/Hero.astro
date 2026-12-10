@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import { Calculator, MapPin, MessageCircle, Video } from "lucide-react";
+import BookingLink from "@/components/altersvorsorgedepot/BookingLink.astro";
+import portrait from "@/assets/fabio/fabio-rumpf-sitzend.jpg";
+
+interface Props {
+  updatedIso: string;
+  updatedLabel: string;
+}
+
+const { updatedIso, updatedLabel } = Astro.props;
+
+const trust = [
+  { icon: MessageCircle, label: "Kostenloses Erstgespräch" },
+  { icon: MapPin, label: "Persönlich in Kassel" },
+  { icon: Video, label: "Deutschlandweit online" },
+];
+---
+
+<section id="avd-hero" class="relative overflow-hidden bg-ink-950 text-white">
+  <div class="pointer-events-none absolute -top-40 right-[-10%] h-[32rem] w-[32rem] rounded-full bg-brand-500/20 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-32 left-[-10%] h-[26rem] w-[26rem] rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-white/60">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-white">Startseite</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/360-beratung/" class="hover:text-white">360° Beratung</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-white/80" aria-current="page">Altersvorsorgedepot</li>
+      </ol>
+    </nav>
+
+    <div class="mt-6 grid gap-12 lg:mt-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
+      <div class="flex min-w-0 flex-col">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-300">Staatlich geförderte Altersvorsorge ab 2027</p>
+        <h1 class="mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          Altersvorsorgedepot&nbsp;– investiere in deine Zukunft. <span class="text-brand-300">Mit Unterstützung vom Staat.</span>
+        </h1>
+        <p class="mt-5 max-w-xl font-serif text-xl leading-snug text-white/90 sm:text-2xl">
+          Mit ETFs fürs Alter vorsorgen, staatliche Zulagen erhalten und gleichzeitig von möglichen Steuervorteilen profitieren.
+        </p>
+        <div class="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-white/75 sm:text-lg">
+          <p>
+            Das neue Altersvorsorgedepot eröffnet dir neue Möglichkeiten, langfristig Vermögen für deinen Ruhestand
+            aufzubauen.
+          </p>
+          <p>
+            Ich zeige dir, welche Chancen sich daraus für dich ergeben und ob das Altersvorsorgedepot zu deiner
+            persönlichen Finanzstrategie passt.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <BookingLink position="hero" label="Jetzt persönliche Förderung prüfen" class="w-full sm:w-auto sm:whitespace-nowrap" />
+          <a
+            href="#rechner"
+            data-cta="avd_hero_rechner"
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-base font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5 sm:w-auto sm:whitespace-nowrap"
+          >
+            <Calculator className="h-5 w-5" aria-hidden="true" />
+            Altersvorsorge berechnen
+          </a>
+        </div>
+
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/80" aria-label="Was dich erwartet">
+          {
+            trust.map((item) => (
+              <li class="inline-flex items-center gap-2">
+                <item.icon className="h-4 w-4 text-brand-300" aria-hidden="true" />
+                {item.label}
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-8 text-sm text-white/60">
+          Von <a href="/ueber-mich/" rel="author" class="font-medium text-white/85 underline decoration-white/30 underline-offset-4 hover:decoration-white">Fabio Rumpf</a>,
+          Versicherungs- und Finanzmakler aus Kassel · Informationsstand: <time datetime={updatedIso}>{updatedLabel}</time>
+        </p>
+      </div>
+
+      <div class="mx-auto w-full max-w-[15rem] sm:max-w-xs lg:mx-0 lg:max-w-sm lg:justify-self-end">
+        <div class="relative">
+          <div class="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-500/25 via-transparent to-gold-500/15 blur-xl" aria-hidden="true"></div>
+          <Image
+            src={portrait}
+            alt="Fabio Rumpf, Versicherungs- und Finanzmakler aus Kassel"
+            widths={[240, 360, 480, 720]}
+            sizes="(min-width: 1024px) 24rem, (min-width: 640px) 20rem, 15rem"
+            class="aspect-[2/3] w-full rounded-[2rem] border border-white/10 object-cover shadow-2xl shadow-black/40"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

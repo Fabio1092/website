@@ -35,7 +35,14 @@ export const primaryNav: NavLink[] = [
       { label: "BU-Wissen", href: "/wissen/berufsunfaehigkeitsversicherung/" },
     ],
   },
-  { label: "360° Beratung", href: "/360-beratung/" },
+  {
+    label: "360° Beratung",
+    href: "/360-beratung/",
+    children: [
+      { label: "360° Beratung im Überblick", href: "/360-beratung/" },
+      { label: "Altersvorsorgedepot", href: "/altersvorsorgedepot/" },
+    ],
+  },
   { label: "Ratgeber", href: "/ratgeber/" },
   { label: "Über mich", href: "/ueber-mich/" },
 ];

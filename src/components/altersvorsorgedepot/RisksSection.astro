@@ -1,0 +1,73 @@
+---
+import { TrendingDown, ShieldOff, Lock, ReceiptText, Coins, Undo2 } from "lucide-react";
+
+const risks = [
+  {
+    icon: TrendingDown,
+    title: "Kapitalmarktrisiken",
+    text: "Ein Altersvorsorgedepot ohne Beitragsgarantie unterliegt den Schwankungen der Kapitalmärkte. Zwischenzeitliche und dauerhafte Verluste sind möglich.",
+  },
+  {
+    icon: ShieldOff,
+    title: "Keine Beitragsgarantie",
+    text: "Anders als beim klassischen Riester-Vertrag ist eine Garantie deiner eingezahlten Beiträge nicht verpflichtend. Zum Rentenbeginn kann dein Kapital unter deinen Einzahlungen liegen.",
+  },
+  {
+    icon: Lock,
+    title: "Eingeschränkte Verfügbarkeit",
+    text: "Das geförderte Kapital ist grundsätzlich für deinen Ruhestand vorgesehen. Du kannst nicht wie bei einem gewöhnlichen Depot jederzeit frei darüber verfügen.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Nachgelagerte Besteuerung",
+    text: "Die Leistungen im Ruhestand sind grundsätzlich steuerpflichtig. Wie hoch die Belastung ausfällt, hängt von deiner persönlichen Situation im Ruhestand ab.",
+  },
+  {
+    icon: Coins,
+    title: "Produktkosten",
+    text: "Kosten mindern deine Rendite. Die Effektivkostenobergrenze von 1 Prozent gilt für das Standard-Altersvorsorgedepot – andere Produkte können teurer sein.",
+  },
+  {
+    icon: Undo2,
+    title: "Rückforderung von Förderungen",
+    text: "Verwendest du das geförderte Kapital vorzeitig oder nicht für deine Altersvorsorge, können Zulagen und Steuervorteile zurückgefordert werden.",
+  },
+];
+---
+
+<section id="risiken" class="scroll-mt-24 bg-brand-50/40 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div>
+        <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">Gibt es beim Altersvorsorgedepot auch Nachteile?</h2>
+        <p class="mt-4 font-serif text-xl text-ink-950">Ja. Und genau darüber sollten wir sprechen, bevor du dich entscheidest.</p>
+      </div>
+      <div class="space-y-4 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        <p>
+          Eine vorzeitige Verfügung kann finanzielle und steuerliche Nachteile verursachen. Auch die spätere Besteuerung,
+          die tatsächlichen Produktkosten und die Auszahlungsbedingungen spielen eine wichtige Rolle.
+        </p>
+        <p>
+          Mein Anspruch ist es, dass du nicht nur die Vorteile einer Altersvorsorgelösung kennst, sondern auch verstehst,
+          welche Verpflichtungen und Risiken damit verbunden sind.
+        </p>
+      </div>
+    </div>
+
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        risks.map((risk, index) => (
+          <li data-reveal style={`transition-delay: ${index * 60}ms`} class="rounded-3xl border border-black/5 bg-white p-6 sm:p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-50 text-gold-700">
+              <risk.icon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 class="mt-4 text-base font-semibold text-ink-950">{risk.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700/80">{risk.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-10 text-center font-serif text-2xl text-ink-950">Denn eine gute finanzielle Entscheidung beginnt mit Klarheit.</p>
+  </div>
+</section>

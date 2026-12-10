@@ -1,0 +1,57 @@
+---
+interface Props {
+  updatedIso: string;
+  updatedLabel: string;
+}
+
+const { updatedIso, updatedLabel } = Astro.props;
+
+const sources = [
+  {
+    label: "Bundesregierung: Fragen und Antworten – Private Altersvorsorge reformiert",
+    href: "https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072",
+  },
+  {
+    label: "Bundesfinanzministerium: Fragen und Antworten zur Reform der geförderten privaten Altersvorsorge",
+    href: "https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html",
+  },
+  {
+    label: "Deutscher Bundestag (DIP): Gesetzgebungsverfahren zum Altersvorsorgereformgesetz",
+    href: "https://dip.bundestag.de/vorgang/id/329543",
+  },
+];
+---
+
+<section aria-labelledby="quellen" class="border-t border-black/5 bg-white py-10 sm:py-12">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <h2 id="quellen" class="font-sans text-xs font-semibold uppercase tracking-wide text-ink-700/70">Offizielle Informationen zur Altersvorsorgereform</h2>
+    <ul class="mt-3 space-y-1">
+      {
+        sources.map((source) => (
+          <li>
+            <a
+              href={source.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-9 items-center text-sm leading-relaxed text-ink-700/80 underline decoration-black/20 underline-offset-2 hover:text-brand-700 hover:decoration-brand-400"
+            >
+              {source.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 text-xs leading-relaxed text-ink-700/70">
+      Stand: <time datetime={updatedIso}>{updatedLabel}</time>. Grundlage ist das vom Bundestag beschlossene
+      Altersvorsorgereformgesetz. Die Informationen dienen der allgemeinen Orientierung und ersetzen keine individuelle
+      Anlage- oder Steuerberatung. Kapitalanlagen sind mit Risiken verbunden. Förderungen und steuerliche Auswirkungen
+      hängen von den gesetzlichen Voraussetzungen und der persönlichen Situation ab. Welche Produkte konkret angeboten
+      werden und zu welchen Konditionen, entscheiden die Anbieter.
+    </p>
+    <p class="mt-2 text-xs text-ink-700/70">
+      Autor: <a href="/ueber-mich/" rel="author" class="underline underline-offset-2 hover:text-brand-700">Fabio Rumpf</a>,
+      Versicherungs- und Finanzmakler aus Kassel ·
+      <a href="/erstinformation/" class="underline underline-offset-2 hover:text-brand-700">Erstinformation</a>
+    </p>
+  </div>
+</section>

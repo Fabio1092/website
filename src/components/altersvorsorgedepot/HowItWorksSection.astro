@@ -1,0 +1,41 @@
+---
+const steps = [
+  {
+    title: "Du zahlst regelmäßig ein",
+    text: "Du investierst einen Beitrag, der zu deinem Einkommen, deinem Budget und deinen langfristigen Zielen passt.",
+  },
+  {
+    title: "Der Staat unterstützt dich",
+    text: "Abhängig von deiner Förderberechtigung und deinen Einzahlungen kannst du staatliche Zulagen und gegebenenfalls zusätzliche Steuervorteile erhalten.",
+  },
+  {
+    title: "Dein Geld wird investiert",
+    text: "Deine Beiträge werden entsprechend der gewählten Anlagestrategie am Kapitalmarkt angelegt. Dadurch entstehen Renditechancen, aber auch Verlustrisiken.",
+  },
+  {
+    title: "Du nutzt dein Vermögen im Ruhestand",
+    text: "Dein angespartes Kapital steht dir im Rahmen der gesetzlichen und vertraglichen Auszahlungsregelungen für deine Altersvorsorge zur Verfügung.",
+  },
+];
+---
+
+<section id="funktionsweise" class="scroll-mt-24 bg-ink-950 py-16 text-white sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <h2 class="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Wie funktioniert das Altersvorsorgedepot?</h2>
+
+    <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      {
+        steps.map((step, index) => (
+          <li data-reveal style={`transition-delay: ${index * 90}ms`} class="relative">
+            <div class="flex items-center gap-4">
+              <span class="font-serif text-4xl font-semibold tabular-nums text-brand-300">{String(index + 1).padStart(2, "0")}</span>
+              {index < steps.length - 1 && <span class="hidden h-px flex-1 bg-white/15 lg:block" aria-hidden="true" />}
+            </div>
+            <h3 class="mt-4 font-serif text-xl font-semibold text-white">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/70">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

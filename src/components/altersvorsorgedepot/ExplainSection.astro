@@ -1,0 +1,68 @@
+---
+import { ChartLine, Landmark, ReceiptText, Users, BadgePercent, Sprout } from "lucide-react";
+
+const benefits = [
+  {
+    icon: ChartLine,
+    title: "Investieren mit ETFs",
+    text: "Nutze die langfristigen Entwicklungsmöglichkeiten der internationalen Kapitalmärkte.",
+  },
+  {
+    icon: Landmark,
+    title: "Staatliche Zulagen",
+    text: "Unter bestimmten Voraussetzungen unterstützt dich der Staat mit zusätzlichen Beiträgen zu deiner Altersvorsorge.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Mögliche Steuervorteile",
+    text: "Deine Beiträge können sich im Rahmen der gesetzlichen Regelungen steuerlich positiv auswirken.",
+  },
+  {
+    icon: Users,
+    title: "Förderung für Familien",
+    text: "Eltern können unter bestimmten Voraussetzungen von zusätzlichen Kinderzulagen profitieren.",
+  },
+  {
+    icon: BadgePercent,
+    title: "Kostenbewusste Altersvorsorge",
+    text: "Für das gesetzlich vorgesehene Standard-Altersvorsorgedepot gilt eine Effektivkostenobergrenze von 1 Prozent.",
+  },
+  {
+    icon: Sprout,
+    title: "Langfristiger Vermögensaufbau",
+    text: "Nutze deinen Anlagehorizont und die Möglichkeiten des Zinseszinseffekts, um Kapital für deinen Ruhestand aufzubauen.",
+  },
+];
+---
+
+<section id="was-ist-das" class="scroll-mt-24 bg-brand-50/40 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">Was ist das Altersvorsorgedepot?</h2>
+      <div class="space-y-4 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        <p>Das Altersvorsorgedepot ist eine neue Form der staatlich geförderten privaten Altersvorsorge.</p>
+        <p>
+          Im Gegensatz zur klassischen Riester-Rente ermöglicht es dir, auch ohne verpflichtende Beitragsgarantie am
+          Kapitalmarkt zu investieren – beispielsweise über breit gestreute ETFs.
+        </p>
+        <p>Dabei kombinierst du langfristigen Vermögensaufbau mit staatlichen Fördermöglichkeiten.</p>
+        <p class="font-medium text-ink-950">Das Ziel: mehr Renditechancen für deine private Altersvorsorge.</p>
+      </div>
+    </div>
+
+    <h3 class="mt-14 font-serif text-xl font-semibold text-ink-950">Deine Vorteile auf einen Blick</h3>
+    <ul class="mt-6 grid gap-px overflow-hidden rounded-3xl bg-black/[0.06] shadow-soft sm:grid-cols-2 lg:grid-cols-3">
+      {
+        benefits.map((benefit, index) => (
+          <li data-reveal style={`transition-delay: ${index * 60}ms`} class="bg-white p-6 sm:p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600">
+              <benefit.icon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h4 class="mt-4 text-base font-semibold text-ink-950">{benefit.title}</h4>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700/75">{benefit.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

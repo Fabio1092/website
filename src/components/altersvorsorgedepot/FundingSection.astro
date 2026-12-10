@@ -1,0 +1,93 @@
+---
+import { Check } from "lucide-react";
+
+// Figures per Altersvorsorgereformgesetz as described in the BMF FAQ (see SourcesSection). Always phrased as "bis zu".
+const figures = [
+  {
+    value: "540 €",
+    prefix: "bis zu",
+    title: "Grundzulage pro Jahr",
+    text: "50 Prozent auf die ersten 360 € Eigenbeitrag und 25 Prozent auf jeden weiteren Euro bis 1.800 € Eigenbeitrag im Jahr.",
+  },
+  {
+    value: "300 €",
+    prefix: "bis zu",
+    title: "Kinderzulage pro Jahr und förderberechtigtem Kind",
+    text: "Für jedes Kind 100 Prozent auf den Eigenbeitrag – den Höchstbetrag erreichst du ab 300 € Eigenbeitrag im Jahr.",
+  },
+  {
+    value: "200 €",
+    prefix: "einmalig",
+    title: "Berufseinsteigerbonus",
+    text: "Für junge Sparerinnen und Sparer, die vor ihrem 25. Geburtstag mit der geförderten Altersvorsorge beginnen und die Voraussetzungen erfüllen.",
+  },
+  {
+    value: "50 %",
+    prefix: "Förderquote",
+    title: "auf die ersten 360 € Eigenbeitrag",
+    text: "Gerade kleinere Sparbeiträge werden damit besonders stark gefördert: Auf 30 € im Monat kommen bis zu 180 € Grundzulage im Jahr.",
+  },
+];
+
+const requirements = [
+  "Du gehörst zum förderberechtigten Personenkreis. Dazu zählen insbesondere rentenversicherungspflichtig Beschäftigte und Beamte; mit der Reform können auch Selbstständige unter bestimmten Voraussetzungen gefördert werden.",
+  "Du zahlst mindestens 120 € im Jahr selbst ein. Darunter gibt es keine Zulagen.",
+  "Kinderzulagen gibt es grundsätzlich für Kinder, für die du Kindergeld erhältst.",
+  "Die Zulagen werden beantragt und nach Ablauf des Beitragsjahres deinem Vertrag gutgeschrieben.",
+  "Zusätzlich kann ein Sonderausgabenabzug in deiner Steuererklärung günstiger sein als die Zulagen. Das prüft das Finanzamt im Einzelfall.",
+];
+---
+
+<section id="foerderung" class="scroll-mt-24 bg-white py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+        So unterstützt dich der Staat beim Vermögensaufbau.
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        Die Förderung setzt sich aus Zulagen und möglichen Steuervorteilen zusammen. Wie viel davon bei dir ankommt,
+        hängt von deiner Förderberechtigung, deinen Einzahlungen und deiner familiären Situation ab.
+      </p>
+    </div>
+
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        figures.map((figure, index) => (
+          <li
+            data-reveal
+            style={`transition-delay: ${index * 60}ms`}
+            class:list={[
+              "flex flex-col rounded-3xl p-6 sm:p-7",
+              index === 0 ? "bg-ink-950 text-white" : "border border-black/5 bg-brand-50/40",
+            ]}
+          >
+            <span class:list={["text-xs font-semibold uppercase tracking-wide", index === 0 ? "text-brand-300" : "text-brand-700"]}>{figure.prefix}</span>
+            <span class="mt-1 font-serif text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">{figure.value}</span>
+            <span class:list={["mt-3 text-base font-semibold", index === 0 ? "text-white" : "text-ink-950"]}>{figure.title}</span>
+            <span class:list={["mt-2 text-sm leading-relaxed", index === 0 ? "text-white/70" : "text-ink-700/75"]}>{figure.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-10 grid gap-8 rounded-3xl border border-black/5 bg-white p-6 shadow-soft sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+      <div>
+        <h3 class="font-serif text-xl font-semibold text-ink-950">Welche Voraussetzungen gelten?</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-700/80">
+          Die Kennzahlen zeigen die gesetzlichen Höchstbeträge. Sie sind kein garantierter Förderanspruch: Ob und in
+          welcher Höhe du gefördert wirst, ergibt sich erst aus deiner persönlichen Situation.
+        </p>
+      </div>
+      <ul class="space-y-3">
+        {
+          requirements.map((item) => (
+            <li class="flex items-start gap-3 text-base leading-relaxed text-ink-950">
+              <Check className="mt-1 h-5 w-5 shrink-0 text-brand-600" strokeWidth={2.5} aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

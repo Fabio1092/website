@@ -1,0 +1,195 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/altersvorsorgedepot/Hero.astro";
+import ProblemSection from "@/components/altersvorsorgedepot/ProblemSection.astro";
+import ExplainSection from "@/components/altersvorsorgedepot/ExplainSection.astro";
+import FundingSection from "@/components/altersvorsorgedepot/FundingSection.astro";
+import HowItWorksSection from "@/components/altersvorsorgedepot/HowItWorksSection.astro";
+import CalculatorSection from "@/components/altersvorsorgedepot/CalculatorSection.astro";
+import AudienceSection from "@/components/altersvorsorgedepot/AudienceSection.astro";
+import ComparisonSection from "@/components/altersvorsorgedepot/ComparisonSection.astro";
+import RiesterSection from "@/components/altersvorsorgedepot/RiesterSection.astro";
+import RisksSection from "@/components/altersvorsorgedepot/RisksSection.astro";
+import AboutSection from "@/components/altersvorsorgedepot/AboutSection.astro";
+import Testimonials from "@/components/home/Testimonials.astro";
+import ProcessSteps from "@/components/ProcessSteps.astro";
+import FaqSection, { type AvdFaq } from "@/components/altersvorsorgedepot/FaqSection.astro";
+import FinalCtaSection from "@/components/altersvorsorgedepot/FinalCtaSection.astro";
+import SourcesSection from "@/components/altersvorsorgedepot/SourcesSection.astro";
+import StickyCta from "@/components/altersvorsorgedepot/StickyCta.astro";
+
+const pageTitle = "Altersvorsorgedepot 2027 – Beratung & Rechner | FR Makler";
+const pageDescription =
+  "Altersvorsorgedepot 2027: Staatliche Zulagen, ETFs und Steuervorteile. Jetzt Förderung berechnen und persönlich von Fabio Rumpf beraten lassen.";
+
+// Informationsstand of the legal content; update both whenever the content changes.
+const published = "2026-12-10";
+const modified = "2026-12-10";
+const modifiedLabel = new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" }).format(new Date(modified));
+
+const siteUrl = new URL("/", Astro.site).toString();
+const canonicalUrl = new URL("/altersvorsorgedepot/", Astro.site).toString();
+const aboutUrl = new URL("/ueber-mich/", Astro.site).toString();
+
+const faqs: AvdFaq[] = [
+  {
+    question: "Ab wann gibt es das Altersvorsorgedepot?",
+    answer:
+      "Die neuen Altersvorsorgeprodukte können ab dem 1. Januar 2027 angeboten werden. Wann einzelne Anbieter tatsächlich starten, entscheiden sie selbst. Bereits heute kannst du dich mit den neuen Möglichkeiten beschäftigen und deine persönliche Altersvorsorgestrategie vorbereiten.",
+  },
+  {
+    question: "Wie hoch ist die staatliche Förderung?",
+    answer:
+      "Die Höhe deiner Förderung hängt unter anderem von deinen Einzahlungen, deiner Förderberechtigung und deiner familiären Situation ab. Die Grundzulage beträgt bis zu 540 € im Jahr. Für förderberechtigte Eltern ist eine Kinderzulage von bis zu 300 € je Kind und Jahr vorgesehen, für junge Berufseinsteiger ein einmaliger Bonus von 200 €.",
+  },
+  {
+    question: "Kann ich mit ETFs für meine Rente sparen?",
+    answer:
+      "Ja. Das Altersvorsorgedepot ermöglicht unter anderem die Anlage in geeignete ETFs. Welche Anlagen konkret zur Verfügung stehen, hängt vom jeweiligen Produkt und den gesetzlichen Anforderungen ab.",
+  },
+  {
+    question: "Ist mein Geld im Altersvorsorgedepot garantiert?",
+    answer:
+      "Bei einem Altersvorsorgedepot ohne Garantie besteht keine verpflichtende Beitragsgarantie. Dadurch ergeben sich höhere Renditechancen, gleichzeitig aber auch Verlustrisiken.",
+  },
+  {
+    question: "Kann ich jederzeit auf mein Geld zugreifen?",
+    answer:
+      "Das Altersvorsorgedepot dient dem langfristigen Aufbau deiner privaten Altersvorsorge. Eine vorzeitige Auszahlung ist nicht mit der freien Verfügbarkeit eines gewöhnlichen ETF-Depots vergleichbar und kann zur Rückzahlung von Förderungen führen.",
+  },
+  {
+    question: "Muss ich das Altersvorsorgedepot später versteuern?",
+    answer:
+      "Die geförderten Leistungen unterliegen grundsätzlich der nachgelagerten Besteuerung. Deine tatsächliche steuerliche Belastung hängt von deiner persönlichen Situation im Ruhestand ab.",
+  },
+  {
+    question: "Kann ich meinen bestehenden Riester-Vertrag behalten?",
+    answer:
+      "Ja. Bestehende Riester-Verträge können grundsätzlich weitergeführt werden. Ein Wechsel ist freiwillig und sollte individuell geprüft werden.",
+  },
+  {
+    question: "Wie wird das Altersvorsorgedepot ausgezahlt?",
+    answer:
+      "Vorgesehen sind unter anderem eine lebenslange Rente oder ein Auszahlungsplan, der frühestens mit Vollendung des 85. Lebensjahres endet. Die Auszahlung beginnt grundsätzlich frühestens mit 65 und spätestens mit 70 Jahren.",
+  },
+  {
+    question: "Berätst du auch außerhalb von Kassel?",
+    answer:
+      "Ja. Neben persönlichen Gesprächen in Kassel und Nordhessen biete ich deutschlandweit Onlinegespräche an.",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: "de-DE",
+      isPartOf: { "@type": "WebSite", "@id": `${siteUrl}#website`, url: siteUrl, name: "Fabio Rumpf Makler" },
+      breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
+      primaryImageOfPage: new URL("/images/og-image.jpg", Astro.site).toString(),
+      about: { "@type": "Thing", name: "Altersvorsorgedepot" },
+      author: { "@type": "Person", "@id": `${aboutUrl}#fabio-rumpf`, name: "Fabio Rumpf", url: aboutUrl },
+      datePublished: published,
+      dateModified: modified,
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Startseite", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "360° Beratung", item: new URL("/360-beratung/", Astro.site).toString() },
+        { "@type": "ListItem", position: 3, name: "Altersvorsorgedepot", item: canonicalUrl },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      isPartOf: { "@id": `${canonicalUrl}#webpage` },
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<Layout title={pageTitle} description={pageDescription} fullTitle>
+  <Hero updatedIso={modified} updatedLabel={modifiedLabel} />
+  <ProblemSection />
+  <ExplainSection />
+  <FundingSection />
+  <HowItWorksSection />
+  <CalculatorSection />
+  <AudienceSection />
+  <ComparisonSection />
+  <RiesterSection />
+  <RisksSection />
+  <AboutSection />
+  <Testimonials />
+  <ProcessSteps
+    id="beratungsprozess"
+    title="In vier Schritten zu deiner persönlichen Altersvorsorgestrategie"
+    intro="Wir gehen strukturiert vor – vom ersten Kennenlernen bis zu deiner Entscheidung, die du in Ruhe triffst."
+    ctaLabel="Jetzt kostenloses Erstgespräch buchen"
+    ctaId="avd_process"
+    steps={[
+      {
+        number: "1",
+        duration: "Schritt 1",
+        title: "Kostenloses Erstgespräch",
+        description: "Wir lernen uns kennen und sprechen über deine aktuelle Situation, deine Wünsche und deine Ziele.",
+      },
+      {
+        number: "2",
+        duration: "Schritt 2",
+        title: "Analyse deiner Altersvorsorge",
+        description:
+          "Wir betrachten deine bestehenden Verträge, deine voraussichtliche Versorgungslücke und deine finanziellen Möglichkeiten.",
+      },
+      {
+        number: "3",
+        duration: "Schritt 3",
+        title: "Individuelle Strategie",
+        description:
+          "Wir besprechen, welche Vorsorgemöglichkeiten für dich infrage kommen und welche Vor- und Nachteile diese mit sich bringen.",
+      },
+      {
+        number: "4",
+        duration: "Schritt 4",
+        title: "Deine Entscheidung",
+        description: "Du entscheidest in Ruhe, welche nächsten Schritte du gehen möchtest.",
+      },
+    ]}
+  />
+  <FaqSection faqs={faqs} />
+  <FinalCtaSection />
+  <SourcesSection updatedIso={modified} updatedLabel={modifiedLabel} />
+  <StickyCta />
+</Layout>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+<script>
+  // Page events for GTM. They carry the button position only – never values entered in the calculator.
+  // Consent is enforced by Consent Mode in GTM; a completed booking is tracked separately on /erstgespraech-danke/.
+  const push = (data: Record<string, unknown>) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(data);
+  };
+
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-cta^="avd_"]');
+    if (!link) return;
+    const position = link.dataset.cta!.slice("avd_".length);
+    push({ event: "altersvorsorgedepot_cta_click", cta_position: position });
+    if (link.hostname.endsWith("calendly.com")) push({ event: "altersvorsorgedepot_booking_click", cta_position: position });
+    if (position === "riester") push({ event: "altersvorsorgedepot_riester_check_click" });
+  });
+</script>

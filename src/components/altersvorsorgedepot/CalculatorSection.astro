@@ -1,0 +1,502 @@
+---
+import { TriangleAlert } from "lucide-react";
+import BookingLink from "@/components/altersvorsorgedepot/BookingLink.astro";
+import { calculateDepot, formatEuro, formatEuroCents, formatSignedEuro, LIMITS, type DepotInput } from "@/lib/altersvorsorgedepot";
+import { CHART_COLORS, renderDepotChart, tableRows } from "@/lib/altersvorsorgedepotChart";
+
+const defaults: DepotInput = {
+  age: 32,
+  retirementAge: 67,
+  monthlyContribution: 150,
+  eligible: true,
+  childYears: [],
+  returnPct: 5,
+  startCapital: 0,
+  inflationPct: 2,
+};
+const initial = calculateDepot(defaults);
+const scenarios = [-2, 0, 3, 5, 7];
+const retirementAges = Array.from({ length: LIMITS.retirementAge.max - LIMITS.retirementAge.min + 1 }, (_, i) => LIMITS.retirementAge.min + i);
+const childCounts = Array.from({ length: LIMITS.children.max + 1 }, (_, i) => i);
+
+const label = "block text-sm font-medium text-ink-950";
+const field =
+  "w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base tabular-nums text-ink-950 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 aria-[invalid=true]:border-danger-500 aria-[invalid=true]:ring-danger-500/20";
+const error = "mt-1.5 min-h-5 text-sm text-danger-500";
+const resultRow = "flex items-baseline justify-between gap-4 py-2.5";
+const resultValue = "whitespace-nowrap text-right font-semibold tabular-nums text-ink-950";
+
+const assumptions = [
+  "Eigenbeiträge werden monatlich zu Monatsbeginn eingezahlt und mit dem konformen Monatszins der angenommenen Jahresrendite verzinst: (1 + Rendite)^(1/12) − 1.",
+  "Die angenommene Rendite ist eine Nettorendite nach Produktkosten und vor Steuern. Sie bleibt über die gesamte Laufzeit gleich – in der Realität schwanken Kapitalmärkte.",
+  "Zulagen werden einmal jährlich zum Ende des Beitragsjahres gutgeschrieben. In der Praxis kann die Gutschrift später erfolgen.",
+  "Grundzulage: 50 % auf die ersten 360 € und 25 % auf den Eigenbeitrag darüber bis 1.800 € im Jahr. Kinderzulage: 100 % auf den Eigenbeitrag bis 300 € je Kind und Jahr. Ohne mindestens 120 € Eigenbeitrag im Jahr gibt es keine Zulagen.",
+  "Der Berufseinsteigerbonus von 200 € wird vereinfachend einmalig im ersten Jahr berücksichtigt, wenn du jünger als 25 bist.",
+  "Steuervorteile, Steuern in der Auszahlungsphase, Beitragsänderungen und eine mögliche Rückforderung von Förderungen werden nicht berechnet.",
+];
+---
+
+<section id="rechner" class="scroll-mt-24 bg-brand-50/40 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">Was könnte aus deinem monatlichen Sparbeitrag werden?</h2>
+      <div class="mt-4 space-y-3 text-base leading-relaxed text-ink-700/80 sm:text-lg">
+        <p>Schon regelmäßige Sparbeträge können über einen langen Zeitraum einen erheblichen Unterschied machen.</p>
+        <p>
+          Mit dem Altersvorsorgerechner kannst du verschiedene Szenarien durchspielen und herausfinden, wie sich deine
+          private Altersvorsorge entwickeln könnte. Entdecke, welchen Einfluss deine Sparrate, dein Anlagezeitraum und die
+          angenommene Wertentwicklung auf dein späteres Vermögen haben.
+        </p>
+      </div>
+    </div>
+
+    <div id="avd-calculator" class="mt-10 overflow-hidden rounded-3xl border border-black/5 bg-white shadow-soft">
+      <div class="grid lg:grid-cols-[1fr_1fr]">
+        <form class="border-b border-black/5 p-6 sm:p-8 lg:border-b-0 lg:border-r" novalidate aria-label="Altersvorsorgedepot-Rechner">
+          <p class="font-serif text-xl font-semibold text-ink-950">Deine Angaben</p>
+
+          <div class="mt-6 grid gap-x-4 sm:grid-cols-2">
+            <div>
+              <label for="avd-age" class={label}>Aktuelles Alter</label>
+              <input id="avd-age" name="age" type="number" inputmode="numeric" min={LIMITS.age.min} max={LIMITS.age.max} step="1" value={defaults.age} aria-describedby="avd-age-error" class={`mt-2 ${field}`} />
+              <p id="avd-age-error" class={error} aria-live="polite"></p>
+            </div>
+            <div>
+              <label for="avd-retirement" class={label}>Geplanter Rentenbeginn</label>
+              <select id="avd-retirement" name="retirementAge" aria-describedby="avd-retirement-error" class={`mt-2 ${field}`}>
+                {retirementAges.map((age) => <option value={age} selected={age === defaults.retirementAge}>mit {age} Jahren</option>)}
+              </select>
+              <p id="avd-retirement-error" class={error} aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="avd-monthly" class={label}>Monatlicher Eigenbeitrag</label>
+            <div class="relative mt-2">
+              <input id="avd-monthly" name="monthly" type="text" inputmode="decimal" autocomplete="off" value={defaults.monthlyContribution} aria-describedby="avd-monthly-error avd-monthly-hint" class={`${field} pr-10`} />
+              <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-ink-700/60" aria-hidden="true">€</span>
+            </div>
+            <p id="avd-monthly-hint" class="mt-1.5 text-xs text-ink-700/65">Die Grundzulage ist ab 150 € im Monat (1.800 € im Jahr) ausgeschöpft.</p>
+            <p id="avd-monthly-error" class={error} aria-live="polite"></p>
+          </div>
+
+          <fieldset>
+            <legend class={label}>Förderberechtigung</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-black/15 px-4 py-2.5 text-sm text-ink-950 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50/60">
+                <input type="radio" name="eligible" value="yes" checked class="h-4 w-4 accent-brand-600" />
+                Voraussichtlich förderberechtigt
+              </label>
+              <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-black/15 px-4 py-2.5 text-sm text-ink-950 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50/60">
+                <input type="radio" name="eligible" value="no" class="h-4 w-4 accent-brand-600" />
+                Nicht förderberechtigt oder unklar
+              </label>
+            </div>
+            <p class="mt-1.5 min-h-5 text-xs text-ink-700/65">Ohne Förderberechtigung rechnet der Rechner ohne Zulagen.</p>
+          </fieldset>
+
+          <div class="mt-4">
+            <label for="avd-children" class={label}>Anzahl förderberechtigter Kinder</label>
+            <select id="avd-children" name="children" class={`mt-2 ${field}`}>
+              {childCounts.map((count) => <option value={count} selected={count === 0}>{count === 0 ? "Keine Kinder" : count === 1 ? "1 Kind" : `${count} Kinder`}</option>)}
+            </select>
+            <div data-children class="mt-3 grid gap-x-4 sm:grid-cols-2"></div>
+            <p data-children-hint hidden class="text-xs leading-relaxed text-ink-700/65">
+              Verbleibende Förderjahre: Kinderzulage gibt es grundsätzlich, solange du Kindergeld erhältst – in der Regel bis
+              zum 18. Geburtstag, in Ausbildung oder Studium längstens bis zum 25.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <label for="avd-return" class={label}>Angenommene Rendite pro Jahr</label>
+              <output id="avd-return-output" for="avd-return" class="font-serif text-lg font-semibold tabular-nums text-ink-950">5 %</output>
+            </div>
+            <input id="avd-return" name="returnPct" type="range" min="-5" max="10" step="0.5" value={defaults.returnPct} aria-valuetext="5 Prozent" aria-describedby="avd-return-hint" class="mt-3 h-2 w-full cursor-pointer accent-brand-600" />
+            <div class="mt-1 flex justify-between text-xs text-ink-700/60" aria-hidden="true"><span>−5 %</span><span>10 %</span></div>
+            <p id="avd-return-hint" class="mt-1 text-xs text-ink-700/65">Nettorendite nach Produktkosten und vor Steuern.</p>
+            <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Renditeszenario wählen">
+              {
+                scenarios.map((value) => (
+                  <button
+                    type="button"
+                    data-scenario={value}
+                    aria-pressed={value === defaults.returnPct ? "true" : "false"}
+                    class="min-h-10 rounded-full border border-black/15 px-4 text-sm font-medium tabular-nums text-ink-950 transition-colors hover:border-brand-500 aria-pressed:border-brand-600 aria-pressed:bg-brand-600 aria-pressed:text-white"
+                  >
+                    {value > 0 ? `${value} %` : value === 0 ? "0 %" : `−${Math.abs(value)} %`}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <details class="group mt-6 rounded-2xl border border-black/10 open:bg-brand-50/30">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-ink-950 [&::-webkit-details-marker]:hidden">
+              Weitere Annahmen (optional)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="grid gap-x-4 px-4 pb-2 sm:grid-cols-2">
+              <div>
+                <label for="avd-start" class={label}>Bestehendes Startkapital</label>
+                <div class="relative mt-2">
+                  <input id="avd-start" name="startCapital" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="avd-start-error" class={`${field} pr-10`} />
+                  <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-ink-700/60" aria-hidden="true">€</span>
+                </div>
+                <p id="avd-start-error" class={error} aria-live="polite"></p>
+              </div>
+              <div>
+                <label for="avd-inflation" class={label}>Angenommene Inflation pro Jahr</label>
+                <div class="relative mt-2">
+                  <input id="avd-inflation" name="inflationPct" type="text" inputmode="decimal" autocomplete="off" value="2" aria-describedby="avd-inflation-error" class={`${field} pr-10`} />
+                  <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-ink-700/60" aria-hidden="true">%</span>
+                </div>
+                <p id="avd-inflation-error" class={error} aria-live="polite"></p>
+              </div>
+            </div>
+          </details>
+        </form>
+
+        <div class="flex flex-col p-6 sm:p-8">
+          <p class="font-serif text-xl font-semibold text-ink-950">Dein Szenario</p>
+
+          <div class="mt-5 rounded-2xl bg-ink-950 p-5 text-white sm:p-6" aria-live="polite" aria-atomic="true">
+            <p class="text-xs font-semibold uppercase tracking-wide text-white/70">
+              Mögliches Kapital mit <span data-out="retirementAge">{defaults.retirementAge}</span> Jahren
+            </p>
+            <p data-out="finalCapital" class="mt-1.5 font-serif text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">{formatEuro(initial.finalCapital)}</p>
+            <p data-out="realCapital" class="mt-2 text-sm text-white/70">
+              Entspricht in heutiger Kaufkraft etwa {formatEuro(initial.realCapital ?? initial.finalCapital)} (bei 2 % Inflation pro Jahr).
+            </p>
+          </div>
+
+          <dl class="mt-4 divide-y divide-black/[0.06] text-sm" data-results>
+            <div class={resultRow}><dt class="text-ink-700/80">Jährlicher Eigenbeitrag</dt><dd data-out="annualContribution" class={resultValue}>{formatEuroCents(initial.annualContribution)}</dd></div>
+            <div class={resultRow}><dt class="text-ink-700/80">Mögliche Grundzulage pro Jahr</dt><dd data-out="grundzulage" class={resultValue}>{formatEuroCents(initial.grundzulage)}</dd></div>
+            <div class={resultRow}><dt class="text-ink-700/80">Mögliche Kinderzulage pro Jahr <span class="text-ink-700/60">(im ersten Jahr)</span></dt><dd data-out="kinderzulage" class={resultValue}>{formatEuroCents(initial.kinderzulage)}</dd></div>
+            <div class={resultRow} data-row="starterBonus" hidden><dt class="text-ink-700/80">Berufseinsteigerbonus (einmalig)</dt><dd data-out="starterBonus" class={resultValue}>{formatEuroCents(initial.starterBonus)}</dd></div>
+            <div class={resultRow}>
+              <dt class="flex items-center gap-2 text-ink-700/80"><span class="h-2.5 w-2.5 rounded-sm" style={`background:${CHART_COLORS.allowances}`} aria-hidden="true"></span>Staatliche Zulagen gesamt</dt>
+              <dd data-out="totalAllowances" class={resultValue}>{formatEuro(initial.totalAllowances)}</dd>
+            </div>
+            <div class={resultRow}>
+              <dt class="flex items-center gap-2 text-ink-700/80"><span class="h-2.5 w-2.5 rounded-sm" style={`background:${CHART_COLORS.own}`} aria-hidden="true"></span>Eigene Einzahlungen gesamt<span data-out="startNote" class="text-ink-700/60"></span></dt>
+              <dd data-out="totalOwn" class={resultValue}>{formatEuro(initial.totalOwn)}</dd>
+            </div>
+            <div class={resultRow}>
+              <dt class="flex items-center gap-2 text-ink-700/80"><span class="h-2.5 w-2.5 rounded-sm" style={`background:${CHART_COLORS.growth}`} aria-hidden="true"></span>Rechnerische Wertentwicklung</dt>
+              <dd data-out="growth" class={resultValue}>{formatSignedEuro(initial.growth)}</dd>
+            </div>
+          </dl>
+
+          <p data-out="message" class="mt-3 min-h-5 text-sm leading-relaxed text-ink-700/85"></p>
+          <p class="mt-auto pt-4 text-xs leading-relaxed text-ink-700/65">
+            Vereinfachtes Szenario ohne Steuervorteile. Deine Eingaben werden nur in deinem Browser berechnet – sie werden
+            weder gespeichert noch übermittelt.
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-black/5 p-6 sm:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+          <h3 class="font-serif text-lg font-semibold text-ink-950">Entwicklung bis zum Rentenbeginn</h3>
+          <ul class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-700/85" aria-label="Legende">
+            <li class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm" style={`background:${CHART_COLORS.own}`} aria-hidden="true"></span>Eigene Einzahlungen</li>
+            <li class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm" style={`background:${CHART_COLORS.allowances}`} aria-hidden="true"></span>Staatliche Zulagen</li>
+            <li class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm" style={`background:${CHART_COLORS.growth}`} aria-hidden="true"></span>Wertentwicklung</li>
+            <li data-legend-value hidden class="inline-flex items-center gap-2"><span class="h-0.5 w-4 bg-ink-950" aria-hidden="true"></span>Depotwert</li>
+          </ul>
+        </div>
+        <div class="relative mt-5">
+          <div data-chart class="w-full" set:html={renderDepotChart(initial.rows, defaults.age)} />
+          <div data-tooltip hidden role="presentation" class="pointer-events-none absolute z-10 w-56 rounded-xl border border-black/10 bg-white p-3 text-xs shadow-lg"></div>
+        </div>
+        <p class="mt-2 text-xs text-ink-700/60">Alter am Ende des jeweiligen Sparjahres. Negative Wertentwicklung erscheint unterhalb der Nulllinie.</p>
+
+        <details class="mt-4">
+          <summary class="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">Werte als Tabelle anzeigen</summary>
+          <div class="mt-3 overflow-x-auto rounded-2xl border border-black/5">
+            <table class="w-full min-w-[34rem] border-collapse text-left text-sm">
+              <caption class="sr-only">Entwicklung von eigenen Einzahlungen, Zulagen, Wertentwicklung und Depotwert nach Alter</caption>
+              <thead>
+                <tr class="bg-brand-50/60">
+                  <th scope="col" class="px-4 py-2.5 font-semibold text-ink-950">Alter</th>
+                  <th scope="col" class="px-4 py-2.5 text-right font-semibold text-ink-950">Eigene Einzahlungen</th>
+                  <th scope="col" class="px-4 py-2.5 text-right font-semibold text-ink-950">Zulagen</th>
+                  <th scope="col" class="px-4 py-2.5 text-right font-semibold text-ink-950">Wertentwicklung</th>
+                  <th scope="col" class="px-4 py-2.5 text-right font-semibold text-ink-950">Depotwert</th>
+                </tr>
+              </thead>
+              <tbody data-table class="divide-y divide-black/5">
+                {
+                  tableRows(initial.rows).map((row) => (
+                    <tr>
+                      <th scope="row" class="px-4 py-2 font-medium tabular-nums text-ink-950">{row.age}</th>
+                      <td class="px-4 py-2 text-right tabular-nums">{formatEuro(row.own)}</td>
+                      <td class="px-4 py-2 text-right tabular-nums">{formatEuro(row.allowances)}</td>
+                      <td class="px-4 py-2 text-right tabular-nums">{formatSignedEuro(row.growth)}</td>
+                      <td class="px-4 py-2 text-right font-medium tabular-nums text-ink-950">{formatEuro(row.value)}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-3xl border-2 border-gold-300 bg-gold-50 p-6 sm:p-8" role="note" aria-labelledby="avd-risk-title">
+      <div class="flex items-start gap-3">
+        <TriangleAlert className="mt-0.5 h-6 w-6 shrink-0 text-gold-700" aria-hidden="true" />
+        <div>
+          <h3 id="avd-risk-title" class="font-sans text-base font-semibold text-ink-950">Wichtiger Risikohinweis</h3>
+          <p class="mt-2 text-base leading-relaxed text-ink-950">
+            Die Berechnung dient ausschließlich der Veranschaulichung. Sie stellt keine Prognose oder garantierte
+            Wertentwicklung dar. Kapitalanlagen unterliegen Schwankungen und Verlustrisiken – im ungünstigen Fall kann dein
+            Kapital zum Rentenbeginn unter deinen Einzahlungen liegen.
+          </p>
+        </div>
+      </div>
+      <details class="mt-4 sm:ml-9">
+        <summary class="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-ink-950 underline underline-offset-2">Verwendete Berechnungsannahmen</summary>
+        <ul class="mt-2 space-y-2 text-sm leading-relaxed text-ink-700/85">
+          {assumptions.map((item) => <li class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-600" aria-hidden="true"></span><span>{item}</span></li>)}
+        </ul>
+      </details>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start gap-6 rounded-3xl bg-white p-6 shadow-soft sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl">
+        <h3 class="font-serif text-2xl font-semibold text-ink-950">Möchtest du wissen, welche Förderung dir tatsächlich zusteht?</h3>
+        <p class="mt-2 text-base leading-relaxed text-ink-700/80">
+          Der Rechner zeigt ein vereinfachtes Szenario. Im Gespräch prüfen wir deine Förderberechtigung, deine bestehende
+          Vorsorge und deine Ziele.
+        </p>
+      </div>
+      <BookingLink position="calculator" label="Jetzt persönliche Förderung prüfen" class="w-full shrink-0 sm:w-auto" />
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    calculateDepot,
+    formatEuro,
+    formatEuroCents,
+    formatPercent,
+    formatSignedEuro,
+    parseNumber,
+    validateInput,
+    type DepotInput,
+    type FieldError,
+  } from "@/lib/altersvorsorgedepot";
+  import { renderDepotChart, tableRows } from "@/lib/altersvorsorgedepotChart";
+
+  const root = document.getElementById("avd-calculator");
+
+  if (root) {
+    const form = root.querySelector("form")!;
+    const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const out = (key: string) => $(`[data-out="${key}"]`);
+    const ageInput = $<HTMLInputElement>("#avd-age");
+    const retirementInput = $<HTMLSelectElement>("#avd-retirement");
+    const monthlyInput = $<HTMLInputElement>("#avd-monthly");
+    const childrenSelect = $<HTMLSelectElement>("#avd-children");
+    const childrenBox = $<HTMLDivElement>("[data-children]");
+    const childrenHint = $<HTMLParagraphElement>("[data-children-hint]");
+    const returnInput = $<HTMLInputElement>("#avd-return");
+    const returnOutput = $<HTMLOutputElement>("#avd-return-output");
+    const startInput = $<HTMLInputElement>("#avd-start");
+    const inflationInput = $<HTMLInputElement>("#avd-inflation");
+    const chart = $<HTMLDivElement>("[data-chart]");
+    const tooltip = $<HTMLDivElement>("[data-tooltip]");
+    const table = $<HTMLTableSectionElement>("[data-table]");
+    let rows: ReturnType<typeof calculateDepot>["rows"] = [];
+    let chartAge = 0;
+
+    const fieldInputs: Record<string, HTMLElement> = {
+      age: ageInput,
+      retirementAge: retirementInput,
+      monthlyContribution: monthlyInput,
+      startCapital: startInput,
+      inflationPct: inflationInput,
+    };
+
+    const syncChildren = () => {
+      const count = Number(childrenSelect.value);
+      const current = childrenBox.querySelectorAll("input").length;
+      for (let i = current; i < count; i++) {
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = `
+          <label for="avd-child-${i}" class="block text-sm font-medium text-ink-950">Kind ${i + 1}: verbleibende Förderjahre</label>
+          <input id="avd-child-${i}" data-child="${i}" type="number" inputmode="numeric" min="0" max="25" step="1" value="18" aria-describedby="avd-child-${i}-error"
+            class="mt-2 w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base tabular-nums text-ink-950 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 aria-[invalid=true]:border-danger-500 aria-[invalid=true]:ring-danger-500/20" />
+          <p id="avd-child-${i}-error" class="mt-1.5 min-h-5 text-sm text-danger-500" aria-live="polite"></p>`;
+        childrenBox.append(wrapper);
+      }
+      for (let i = current; i > count; i--) childrenBox.lastElementChild?.remove();
+      childrenHint.hidden = count === 0;
+    };
+
+    const readInput = (): DepotInput => ({
+      age: ageInput.value === "" ? Number.NaN : Number(ageInput.value),
+      retirementAge: Number(retirementInput.value),
+      monthlyContribution: parseNumber(monthlyInput.value),
+      eligible: (form.elements.namedItem("eligible") as RadioNodeList).value === "yes",
+      childYears: [...childrenBox.querySelectorAll<HTMLInputElement>("input[data-child]")].map((input) =>
+        input.value === "" ? Number.NaN : Number(input.value),
+      ),
+      returnPct: Number(returnInput.value),
+      startCapital: startInput.value.trim() === "" ? 0 : parseNumber(startInput.value),
+      inflationPct: inflationInput.value.trim() === "" ? 0 : parseNumber(inflationInput.value),
+    });
+
+    const showErrors = (errors: FieldError[]) => {
+      const inputs = [...Object.values(fieldInputs), ...childrenBox.querySelectorAll<HTMLInputElement>("input[data-child]")];
+      for (const input of inputs) {
+        input.removeAttribute("aria-invalid");
+        const describedBy = input.getAttribute("aria-describedby")?.split(" ").find((id) => id.endsWith("-error"));
+        if (describedBy) document.getElementById(describedBy)!.textContent = "";
+      }
+      for (const error of errors) {
+        const input = error.field.startsWith("child-")
+          ? childrenBox.querySelector<HTMLInputElement>(`[data-child="${error.field.slice(6)}"]`)
+          : fieldInputs[error.field];
+        if (!input) continue;
+        input.setAttribute("aria-invalid", "true");
+        const describedBy = input.getAttribute("aria-describedby")?.split(" ").find((id) => id.endsWith("-error"));
+        if (describedBy) document.getElementById(describedBy)!.textContent = error.message;
+      }
+    };
+
+    const drawChart = () => {
+      if (!rows.length) return;
+      chart.innerHTML = renderDepotChart(rows, chartAge, Math.max(280, Math.round(chart.clientWidth)));
+    };
+
+    const update = () => {
+      const returnPct = Number(returnInput.value);
+      const returnText = formatPercent(returnPct).replace("-", "−");
+      returnOutput.textContent = returnText;
+      returnInput.setAttribute("aria-valuetext", `${returnText.replace(" %", "")} Prozent`);
+      root.querySelectorAll<HTMLButtonElement>("[data-scenario]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(Number(button.dataset.scenario) === returnPct));
+      });
+
+      const input = readInput();
+      const errors = validateInput(input);
+      showErrors(errors);
+
+      if (errors.length) {
+        for (const key of ["finalCapital", "annualContribution", "grundzulage", "kinderzulage", "totalAllowances", "totalOwn", "growth"]) out(key).textContent = "–";
+        out("realCapital").textContent = "";
+        out("message").textContent = "Sobald alle Angaben gültig sind, siehst du hier dein Ergebnis.";
+        return;
+      }
+
+      const result = calculateDepot(input);
+      out("retirementAge").textContent = String(input.retirementAge);
+      out("finalCapital").textContent = formatEuro(result.finalCapital);
+      out("realCapital").textContent =
+        result.realCapital === null
+          ? "Ohne Inflationsbereinigung gerechnet."
+          : `Entspricht in heutiger Kaufkraft etwa ${formatEuro(result.realCapital)} (bei ${formatPercent(input.inflationPct)} Inflation pro Jahr).`;
+      out("annualContribution").textContent = formatEuroCents(result.annualContribution);
+      out("grundzulage").textContent = formatEuroCents(result.grundzulage);
+      out("kinderzulage").textContent = formatEuroCents(result.kinderzulage);
+      out("starterBonus").textContent = formatEuroCents(result.starterBonus);
+      $<HTMLElement>('[data-row="starterBonus"]').hidden = result.starterBonus === 0;
+      out("totalAllowances").textContent = formatEuro(result.totalAllowances);
+      out("totalOwn").textContent = formatEuro(result.totalOwn);
+      out("startNote").textContent = result.startCapital > 0 ? " (inkl. Startkapital)" : "";
+      out("growth").textContent = formatSignedEuro(result.growth);
+
+      out("message").textContent = !input.eligible
+        ? "Ohne Förderberechtigung enthält das Szenario keine staatlichen Zulagen."
+        : result.belowMinimum
+          ? "Unter 120 € Eigenbeitrag im Jahr gibt es keine Zulagen."
+          : result.growth < 0
+            ? "In diesem Szenario liegt dein Kapital zum Rentenbeginn unter der Summe aus Einzahlungen und Zulagen."
+            : "";
+
+      rows = result.rows;
+      chartAge = input.age;
+      drawChart();
+      root.querySelector<HTMLElement>("[data-legend-value]")!.hidden = !rows.some((row) => row.growth < 0);
+      table.innerHTML = tableRows(rows)
+        .map(
+          (row) => `<tr>
+            <th scope="row" class="px-4 py-2 font-medium tabular-nums text-ink-950">${row.age}</th>
+            <td class="px-4 py-2 text-right tabular-nums">${formatEuro(row.own)}</td>
+            <td class="px-4 py-2 text-right tabular-nums">${formatEuro(row.allowances)}</td>
+            <td class="px-4 py-2 text-right tabular-nums">${formatSignedEuro(row.growth)}</td>
+            <td class="px-4 py-2 text-right font-medium tabular-nums text-ink-950">${formatEuro(row.value)}</td>
+          </tr>`,
+        )
+        .join("");
+    };
+
+    // Tooltip: one hit target per year inside the SVG.
+    const showTooltip = (event: PointerEvent) => {
+      const target = (event.target as Element).closest<SVGRectElement>("rect[data-i]");
+      if (!target) return hideTooltip();
+      const row = rows[Number(target.dataset.i)];
+      if (!row) return hideTooltip();
+      tooltip.innerHTML = `
+        <p class="font-semibold text-ink-950">Mit ${row.age} Jahren</p>
+        <dl class="mt-1.5 space-y-1 tabular-nums text-ink-700">
+          <div class="flex justify-between gap-3"><dt>Eigene Einzahlungen</dt><dd>${formatEuro(row.own)}</dd></div>
+          <div class="flex justify-between gap-3"><dt>Zulagen</dt><dd>${formatEuro(row.allowances)}</dd></div>
+          <div class="flex justify-between gap-3"><dt>Wertentwicklung</dt><dd>${formatSignedEuro(row.growth)}</dd></div>
+          <div class="flex justify-between gap-3 border-t border-black/10 pt-1 font-semibold text-ink-950"><dt>Depotwert</dt><dd>${formatEuro(row.value)}</dd></div>
+        </dl>`;
+      tooltip.hidden = false;
+      const box = chart.getBoundingClientRect();
+      const bar = target.getBoundingClientRect();
+      const x = bar.left - box.left + bar.width / 2;
+      const left = Math.min(Math.max(0, x - tooltip.offsetWidth / 2), box.width - tooltip.offsetWidth);
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${Math.max(0, event.clientY - box.top - tooltip.offsetHeight - 16)}px`;
+    };
+    const hideTooltip = () => {
+      tooltip.hidden = true;
+    };
+    chart.addEventListener("pointermove", showTooltip);
+    chart.addEventListener("pointerdown", showTooltip);
+    chart.addEventListener("pointerleave", hideTooltip);
+    new ResizeObserver(() => drawChart()).observe(chart);
+
+    let reported = false;
+    const reportInteraction = () => {
+      if (reported) return;
+      reported = true;
+      // Only the fact that the calculator was used – never ages, amounts or other entered values.
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "altersvorsorgedepot_calculator_interaction" });
+    };
+
+    form.addEventListener("input", (event) => {
+      if (event.target === childrenSelect) syncChildren();
+      update();
+      reportInteraction();
+    });
+    form.addEventListener("change", (event) => {
+      if (event.target === childrenSelect) {
+        syncChildren();
+        update();
+      }
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-scenario]").forEach((button) => {
+      button.addEventListener("click", () => {
+        returnInput.value = button.dataset.scenario!;
+        update();
+        reportInteraction();
+      });
+    });
+    form.addEventListener("submit", (event) => event.preventDefault());
+
+    syncChildren();
+    update();
+  }
+</script>

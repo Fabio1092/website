@@ -13,6 +13,8 @@ const RULES: RegExp[] = [
   /(?<=\bRisiko)(?=lebens)/gu,
   /(?<=\bJahres)(?=arbeits)/gu,
   /(?<=\b[Pp]rivat)(?=versich)/gu,
+  /(?<=\bAlters)(?=vorsorge)/gu,
+  /(?<=vorsorge)(?=depot)/gu,
 ];
 
 export function softHyphenate(text: string): string {
