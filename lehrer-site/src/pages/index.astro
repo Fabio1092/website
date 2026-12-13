@@ -21,9 +21,12 @@ import LegalNote from "@/components/sections/LegalNote.astro";
 import StickyCta from "@/components/StickyCta.astro";
 import { faqs } from "@/lib/faq";
 
-const pageTitle = "PKV für Referendare & Lehrer: Kostenloser Klarheitscheck";
+const pageTitle = "PKV für Lehrer & Referendare | Kostenloser Klarheitscheck";
 const pageDescription =
-  "PKV fürs Referendariat oder die Verbeamtung? Beihilfe, Gesundheitsfragen und Tarife verständlich eingeordnet – im kostenlosen Klarheitscheck ohne Verkaufsdruck.";
+  "Kostenloser PKV-Klarheitscheck für Referendare, Lehramtsanwärter und Lehrer. Verstehe PKV, Beihilfe, Gesundheitsfragen und Lehrerabsicherung — verständlich, unabhängig und ohne Verkaufsdruck.";
+const ogTitle = "PKV-Klarheitscheck für Lehrer & Referendare";
+const ogDescription =
+  "Verstehe PKV, Beihilfe und Gesundheitsfragen, bevor du dich entscheidest. Kostenlos, unverbindlich und spezialisiert auf Lehrer und angehende Beamte.";
 const canonicalUrl = new URL("/", Astro.site).toString();
 
 const structuredData = {
@@ -52,7 +55,7 @@ const structuredData = {
 };
 ---
 
-<Layout title={pageTitle} description={pageDescription} fullTitle>
+<Layout title={pageTitle} description={pageDescription} ogTitle={ogTitle} ogDescription={ogDescription} fullTitle>
   <Hero />
   <TrustBar />
   <Problem />

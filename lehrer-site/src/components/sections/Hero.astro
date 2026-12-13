@@ -6,13 +6,7 @@ import { leadHref } from "@/lib/site";
 import classroom from "@/assets/images/klassenzimmer.jpg";
 import portrait from "@/assets/images/fabio-portrait.jpg";
 
-const trust = [
-  "Für Referendare, Lehramtsanwärter und Lehrer",
-  "PKV, Beihilfe & Gesundheitsfragen verständlich erklärt",
-  "Unabhängige Beratung durch freien Versicherungs­makler",
-  "Online oder telefonisch möglich",
-  "Ohne Verkaufsdruck",
-];
+const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen", "Online oder telefonisch", "Ohne Verkaufsdruck"];
 ---
 
 <section id="hero" class="on-dark inset-panel relative mt-[var(--section-inset)] overflow-hidden bg-brand-900 text-white" aria-labelledby="hero-title">
@@ -34,7 +28,7 @@ const trust = [
       <div class="mb-7 flex items-center gap-4 lg:hidden">
         <Image
           src={portrait}
-          alt="Fabio Rumpf, freier Versicherungsmakler"
+          alt="Fabio Rumpf – Beratung zur PKV für Referendare und Lehrer"
           widths={[112, 224]}
           sizes="112px"
           loading="eager"
@@ -50,19 +44,19 @@ const trust = [
       <p class="eyebrow">PKV-Klarheitscheck für Lehrer</p>
       <h1 id="hero-title" class="mt-5 text-white">
         <span class="t-h1 block !text-white">Finde die passende PKV für dein Referendariat oder deine Verbeamtung</span>
-        <span class="t-h3 mt-4 block !font-medium !text-brand-200">– ohne Tarifdschungel, Verkaufsdruck oder teure Fehlentscheidung.</span>
+        <span class="t-h3 mt-4 block !font-medium !text-brand-200">— ohne Tarifdschungel, Verkaufsdruck oder teure Fehlentscheidung.</span>
       </h1>
-      <p class="t-lead mt-7 max-w-2xl text-white">Du startest bald ins Referendariat, bist Lehramtsanwärter oder stehst kurz vor deiner Verbeamtung?</p>
+      <p class="t-lead mt-7 max-w-2xl text-white">
+        Du bist Lehramtsstudent, Referendar, Lehramtsanwärter oder stehst kurz vor deiner Verbeamtung? Dann helfe ich dir, PKV,
+        Beihilfe, Gesundheitsfragen und Lehrerabsicherung verständlich einzuordnen — damit du eine Entscheidung triffst, die
+        wirklich zu deiner Situation passt.
+      </p>
       <div class="mt-8 flex flex-col items-start gap-4">
         <Button href={leadHref} label="Kostenlosen PKV-Klarheitscheck sichern" variant="light" cta="hero" class="w-full [text-shadow:none] sm:w-auto" />
         <p class="microcopy text-white/85">Kostenlos &amp; unverbindlich. Erst Klarheit, dann Entscheidung.</p>
       </div>
       <div class="t-lead mt-10 max-w-2xl space-y-4 text-white/90">
-        <p>Dann ist die private Krankenversicherung eine der wichtigsten Entscheidungen deiner Beamtenlaufbahn.</p>
-        <p>
-          Ich helfe dir dabei, PKV, Beihilfe, Gesundheitsfragen und Lehrerabsicherung verständlich einzuordnen — damit du nicht
-          einfach irgendeinen Tarif wählst, sondern eine Entscheidung triffst, die wirklich zu deiner Situation passt.
-        </p>
+        <p>Die private Krankenversicherung ist eine der wichtigsten Entscheidungen deiner Beamtenlaufbahn.</p>
       </div>
 
       <ul class="mt-10 grid gap-x-6 gap-y-3 border-t border-white/20 pt-8 sm:grid-cols-2" aria-label="Was dich im Klarheitscheck erwartet">
@@ -85,7 +79,7 @@ const trust = [
         <div class="overflow-hidden rounded-b-2xl rounded-t-[12.5rem] bg-white">
           <Image
             src={portrait}
-            alt="Fabio Rumpf, freier Versicherungsmakler für Referendare und Lehrer"
+            alt="Fabio Rumpf – Beratung zur PKV für Referendare und Lehrer"
             widths={[480, 720, 960]}
             sizes="28rem"
             loading="eager"
