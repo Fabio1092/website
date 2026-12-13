@@ -15,8 +15,9 @@ import Button from "@/components/ui/Button.astro";
       </div>
     </div>
     <div class="border-t border-black/20 lg:col-span-8">
+      {/* The five most asked questions are visible; the rest sit behind one more click to keep the page calm. */}
       {
-        faqs.map((faq, index) => (
+        faqs.slice(0, 5).map((faq, index) => (
           <details class="group border-b border-black/20" data-faq={index + 1}>
             <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 sm:px-2 [&::-webkit-details-marker]:hidden">
               <h3 class="t-h4 !text-[19px] sm:!text-[21px]">{faq.question}</h3>
@@ -28,6 +29,31 @@ import Button from "@/components/ui/Button.astro";
           </details>
         ))
       }
+      <details class="group/more">
+        <summary class="flex min-h-14 cursor-pointer list-none items-center gap-2 py-5 text-[15px] font-semibold text-brand-600 sm:px-2 [&::-webkit-details-marker]:hidden">
+          <span class="group-open/more:hidden">Alle {faqs.length} Fragen anzeigen</span>
+          <span class="hidden group-open/more:inline">Weniger Fragen anzeigen</span>
+          <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform group-open/more:rotate-180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div class="border-t border-black/20">
+          {
+            faqs.slice(5).map((faq, offset) => {
+              const index = offset + 5;
+              return (
+                <details class="group border-b border-black/20" data-faq={index + 1}>
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 sm:px-2 [&::-webkit-details-marker]:hidden">
+              <h3 class="t-h4 !text-[19px] sm:!text-[21px]">{faq.question}</h3>
+              <span class="faq-icon" aria-hidden="true" />
+            </summary>
+            <div class="prose-stack max-w-3xl pb-7 sm:px-2">
+              {faq.answer.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </details>
+              );
+            })
+          }
+        </div>
+      </details>
     </div>
   </div>
 </section>

@@ -1,0 +1,51 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+---
+
+<section id="beihilfe" class="section" aria-labelledby="beihilfe-title">
+  <div class="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+    <div class="lg:col-span-5">
+      <p class="eyebrow">Beihilfe kurz erklärt</p>
+      <h2 id="beihilfe-title" class="t-h2 mt-5">Zwei Partner teilen sich deine Gesundheitskosten</h2>
+      <p class="t-lead mt-6">
+        Einen Teil übernimmt dein Dienstherr über die Beihilfe, den Rest sicherst du über deinen eigenen PKV-Tarif ab.
+      </p>
+    </div>
+
+    {/* Explainer graphic: one bill, split into two shares. Deliberately without percentages – they differ individually. */}
+    <figure class="rounded-2xl border border-black/10 bg-white p-6 sm:p-8 lg:col-span-7" aria-labelledby="beihilfe-caption">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-700"><Icon name="file" class="h-5 w-5" /></span>
+        <p class="font-semibold text-ink-950">Deine Arzt- oder Klinikrechnung</p>
+      </div>
+
+      <div class="mt-6 flex h-14 overflow-hidden rounded-lg" aria-hidden="true">
+        <div class="flex flex-[1.1] items-center justify-center bg-brand-800 px-3 text-[14px] font-semibold text-white">Beihilfe</div>
+        <div class="w-0.5 bg-white"></div>
+        <div class="flex flex-1 items-center justify-center bg-gold-500 px-3 text-[14px] font-semibold text-ink-950">PKV</div>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl bg-brand-50 p-5">
+          <div class="flex items-center gap-2.5">
+            <span class="h-3 w-3 rounded-sm bg-brand-800" aria-hidden="true"></span>
+            <p class="font-semibold text-ink-950">Beihilfe / Dienstherr</p>
+          </div>
+          <p class="mt-2 text-[15px] leading-relaxed">Dein Dienstherr erstattet einen Teil deiner Krankheitskosten.</p>
+        </div>
+        <div class="rounded-xl bg-gold-50 p-5">
+          <div class="flex items-center gap-2.5">
+            <span class="h-3 w-3 rounded-sm bg-gold-500" aria-hidden="true"></span>
+            <p class="font-semibold text-ink-950">PKV / eigener Tarif</p>
+          </div>
+          <p class="mt-2 text-[15px] leading-relaxed">Dein Tarif sichert den Rest ab – ergänzt bei Bedarf um eine Beihilfeergänzung.</p>
+        </div>
+      </div>
+
+      <figcaption id="beihilfe-caption" class="mt-6 flex items-start gap-3 border-t border-black/10 pt-5 text-[15px] leading-relaxed">
+        <Icon name="alert" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+        <span>Wie hoch dein Beihilfeanteil ist, hängt von deinem Status, deinem Bundesland und deiner persönlichen Situation ab.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,10 +1,24 @@
 ---
 import Button from "@/components/ui/Button.astro";
+import Disclosure from "@/components/ui/Disclosure.astro";
 import Icon from "@/components/ui/Icon.astro";
 import { leadHref } from "@/lib/site";
 
-const shows = ["Monatsbeiträge", "Tarifnamen", "einzelne Leistungsmerkmale", "oberflächliche Vergleiche", "scheinbar günstige Optionen"];
-const needs = [
+const compared = ["Monatsbeitrag", "Tarifname", "schnelle Empfehlung"];
+const counts = ["Leistungen", "Gesundheits\u00adfragen", "Beihilfe\u00adergänzung", "Bedingungen", "langfristige Entwicklung", "persönliche Passung"];
+const factors = [
+  "deinem Beamtenstatus",
+  "deinem Bundesland",
+  "deiner Beihilfe",
+  "deiner Gesundheitshistorie",
+  "deinem Eintrittszeitpunkt",
+  "deiner langfristigen Laufbahn",
+  "deiner Familienplanung",
+  "deinem Sicherheitsbedürfnis",
+  "deiner finanziellen Strategie",
+];
+const calculatorShows = ["Monatsbeiträge", "Tarifnamen", "einzelne Leistungsmerkmale", "oberflächliche Vergleiche", "scheinbar günstige Optionen"];
+const mustKnow = [
   "Passt der Tarif zu deinem Beamtenstatus?",
   "Wie werden Gesundheitsangaben bewertet?",
   "Welche Leistungen fehlen im Detail?",
@@ -15,24 +29,22 @@ const needs = [
 ];
 ---
 
-<section id="vergleichsrechner" class="section bg-brand-50" aria-labelledby="vergleich-title">
+<section id="vergleich" class="section" aria-labelledby="vergleich-title">
   <div class="container-x">
-    <div class="mx-auto max-w-[44rem] text-center">
-      <p class="eyebrow">Vergleichsrechner</p>
-      <h2 id="vergleich-title" class="t-h2 mt-5">Warum ein Vergleichsrechner allein nicht reicht</h2>
-      <p class="t-lead mt-6">
-        Ein Vergleichsrechner kann dir Beiträge anzeigen. Aber er beantwortet dir nicht die wirklich wichtigen Fragen hinter
-        deiner Entscheidung.
-      </p>
+    <div class="mx-auto max-w-[46rem] text-center">
+      <p class="eyebrow">Tarife richtig einordnen</p>
+      <h2 id="vergleich-title" class="t-h2 mt-5">Nicht der billigste Tarif zählt. <span class="text-brand-600">Sondern der passende.</span></h2>
+      <p class="t-lead mt-6">Ein Vergleichsrechner zeigt dir Beiträge – die wirklich wichtigen Fragen beantwortet er nicht.</p>
     </div>
 
-    <div class="mt-14 grid gap-4 lg:grid-cols-12">
-      <div class="rounded-2xl bg-white p-7 sm:p-10 lg:col-span-5">
-        <h3 class="t-h4">Was ein Rechner dir zeigt</h3>
-        <ul class="mt-6 border-t border-black/20">
+    {/* Comparison graphic: what people compare vs. what decides. */}
+    <div class="mt-12 grid gap-4 md:grid-cols-[0.8fr_1.2fr]">
+      <div class="rounded-2xl border border-black/10 p-6 sm:p-8">
+        <p class="text-[13px] font-semibold uppercase tracking-[1.6px] text-[var(--text-secondary)]">Was viele vergleichen</p>
+        <ul class="mt-5 space-y-3">
           {
-            shows.map((item) => (
-              <li class="flex items-center gap-3 border-b border-black/20 py-4">
+            compared.map((item) => (
+              <li class="flex items-center gap-3 rounded-lg bg-muted px-4 py-3 text-ink-950/70">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-black/30" aria-hidden="true" />
                 {item}
               </li>
@@ -40,13 +52,13 @@ const needs = [
           }
         </ul>
       </div>
-      <div class="on-dark rounded-2xl bg-brand-800 p-7 text-white sm:p-10 lg:col-span-7">
-        <h3 class="t-h4 !text-white">Was du wirklich wissen musst</h3>
-        <ul class="mt-6 border-t border-white/20">
+      <div class="on-dark rounded-2xl bg-brand-800 p-6 sm:p-8">
+        <p class="text-[13px] font-semibold uppercase tracking-[1.6px] text-gold-300">Was wirklich zählt</p>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
           {
-            needs.map((item) => (
-              <li class="flex items-start gap-3 border-b border-white/20 py-4">
-                <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-gold-300" strokeWidth={2} />
+            counts.map((item) => (
+              <li class="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 text-white">
+                <Icon name="check" class="h-4 w-4 shrink-0 text-gold-300" strokeWidth={2.5} />
                 {item}
               </li>
             ))
@@ -55,10 +67,38 @@ const needs = [
       </div>
     </div>
 
-    <div class="mx-auto mt-14 max-w-3xl text-center">
-      <p class="t-h3">Der günstigste Tarif kann langfristig teuer werden, wenn er an der falschen Stelle spart.</p>
-      <p class="mt-5">Deshalb bekommst du bei mir keine reine Beitragsliste, sondern eine verständliche Einordnung.</p>
-      <Button href={leadHref} label="Tarife richtig einordnen lassen" cta="vergleichsrechner" class="mt-8 w-full sm:w-auto" />
+    <div class="mt-10">
+      <p class="text-[15px] font-semibold text-ink-950">Deine Entscheidung hängt ab von:</p>
+      <ul class="mt-4 flex flex-wrap gap-2.5" aria-label="Faktoren deiner Entscheidung">
+        {factors.map((factor) => <li class="tag !text-[14px]">{factor}</li>)}
+      </ul>
+    </div>
+
+    <div class="mt-10 grid gap-x-10 lg:grid-cols-2">
+      <Disclosure summary="Warum ein Vergleichsrechner allein nicht reicht">
+        <p class="font-semibold text-ink-950">Was ein Rechner dir zeigt:</p>
+        <ul class="list-disc space-y-1 pl-5">{calculatorShows.map((item) => <li>{item}</li>)}</ul>
+        <p class="font-semibold text-ink-950">Was du wirklich wissen musst:</p>
+        <ul class="list-disc space-y-1 pl-5">{mustKnow.map((item) => <li>{item}</li>)}</ul>
+        <p>
+          Der günstigste Tarif kann langfristig teuer werden, wenn er an der falschen Stelle spart. Deshalb bekommst du bei mir
+          keine reine Beitragsliste, sondern eine verständliche Einordnung.
+        </p>
+      </Disclosure>
+      <Disclosure summary="Warum Lehrer und Referendare besondere Beratung brauchen" class="max-lg:border-t-0">
+        <p>
+          Die PKV für Lehrer ist kein Standardthema. Ein Tarif, der für eine Person passt, kann für eine andere völlig
+          unpassend sein. Deshalb reicht es nicht, einfach Beiträge zu vergleichen.
+        </p>
+        <p>
+          Der günstigste Beitrag wirkt am Anfang attraktiv. Aber langfristig zählt, ob Leistungen, Bedingungen,
+          Gesundheitsprüfung und Beitragsentwicklung zu deiner Situation passen. Genau darum geht es im Klarheitscheck.
+        </p>
+      </Disclosure>
+    </div>
+
+    <div class="mt-10 text-center">
+      <Button href={leadHref} label="Tarife richtig einordnen lassen" cta="vergleich" class="w-full sm:w-auto" />
     </div>
   </div>
 </section>

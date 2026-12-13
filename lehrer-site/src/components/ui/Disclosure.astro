@@ -1,0 +1,20 @@
+---
+// Accordion block for details that would otherwise make a section text-heavy. Native <details>: keyboard and screen-reader friendly.
+interface Props {
+  summary: string;
+  tone?: "light" | "dark";
+  class?: string;
+}
+
+const { summary, tone = "light", class: className = "" } = Astro.props;
+---
+
+<details class:list={["group border-y", tone === "dark" ? "border-white/20" : "border-black/20", className]}>
+  <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
+    <span class:list={["text-[16px] font-semibold", tone === "dark" ? "text-white" : "text-ink-950"]}>{summary}</span>
+    <span class="faq-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="prose-stack pb-6">
+    <slot />
+  </div>
+</details>
