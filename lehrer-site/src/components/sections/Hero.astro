@@ -22,12 +22,14 @@ const trust = [
     widths={[640, 960, 1440, 2000, 2400]}
     sizes="100vw"
     loading="eager"
-    class="absolute inset-0 h-full w-full object-cover object-[60%_50%]"
+    class="absolute inset-0 h-full w-full scale-105 object-cover object-[60%_50%] blur-[3px]"
   />
-  <div class="absolute inset-0 bg-brand-950/80 lg:bg-brand-950/65" aria-hidden="true"></div>
+  {/* Legibility: soft-focus photo, a petrol tint and a stronger tint behind the text column. */}
+  <div class="absolute inset-0 bg-brand-950/85 lg:bg-brand-950/60" aria-hidden="true"></div>
+  <div class="absolute inset-0 hidden bg-gradient-to-r from-brand-950/90 via-brand-950/60 to-brand-950/10 lg:block" aria-hidden="true"></div>
 
   <div class="container-x relative grid gap-12 pb-14 pt-28 sm:pb-20 sm:pt-32 lg:min-h-[calc(100svh-24px)] lg:grid-cols-12 lg:items-start lg:gap-10 lg:pb-20 lg:pt-36">
-    <div class="lg:col-span-7">
+    <div class="lg:col-span-7 [text-shadow:0_1px_18px_rgb(0_18_19/0.55)]">
       {/* Phones and tablets: the advisor's face sits right at the top, above the headline. */}
       <div class="mb-7 flex items-center gap-4 lg:hidden">
         <Image
@@ -41,21 +43,21 @@ const trust = [
         />
         <div>
           <p class="font-serif text-xl font-semibold text-white">Fabio Rumpf</p>
-          <p class="text-[15px] leading-snug text-white/75">Freier Versicherungsmakler und dein Ansprechpartner für den Klarheitscheck</p>
+          <p class="text-[15px] leading-snug text-white/85">Freier Versicherungsmakler und dein Ansprechpartner für den Klarheitscheck</p>
         </div>
       </div>
 
       <p class="eyebrow">PKV-Klarheitscheck für Lehrer</p>
       <h1 id="hero-title" class="mt-5 text-white">
         <span class="t-h1 block !text-white">Finde die passende PKV für dein Referendariat oder deine Verbeamtung</span>
-        <span class="t-h3 mt-4 block !font-medium !text-brand-100">– ohne Tarifdschungel, Verkaufsdruck oder teure Fehlentscheidung.</span>
+        <span class="t-h3 mt-4 block !font-medium !text-brand-200">– ohne Tarifdschungel, Verkaufsdruck oder teure Fehlentscheidung.</span>
       </h1>
       <p class="t-lead mt-7 max-w-2xl text-white">Du startest bald ins Referendariat, bist Lehramtsanwärter oder stehst kurz vor deiner Verbeamtung?</p>
       <div class="mt-8 flex flex-col items-start gap-4">
-        <Button href={leadHref} label="Kostenlosen PKV-Klarheitscheck sichern" variant="light" cta="hero" class="w-full sm:w-auto" />
-        <p class="microcopy text-white/70">Kostenlos &amp; unverbindlich. Erst Klarheit, dann Entscheidung.</p>
+        <Button href={leadHref} label="Kostenlosen PKV-Klarheitscheck sichern" variant="light" cta="hero" class="w-full [text-shadow:none] sm:w-auto" />
+        <p class="microcopy text-white/85">Kostenlos &amp; unverbindlich. Erst Klarheit, dann Entscheidung.</p>
       </div>
-      <div class="t-lead mt-10 max-w-2xl space-y-4 text-white/75">
+      <div class="t-lead mt-10 max-w-2xl space-y-4 text-white/90">
         <p>Dann ist die private Krankenversicherung eine der wichtigsten Entscheidungen deiner Beamtenlaufbahn.</p>
         <p>
           Ich helfe dir dabei, PKV, Beihilfe, Gesundheitsfragen und Lehrerabsicherung verständlich einzuordnen — damit du nicht
