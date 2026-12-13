@@ -1,21 +1,35 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
 
-// Real customer reviews (Google), also shown on fr-makler.de – quoted unchanged, never invented.
-// Rating and count: Trustindex profile, Stand Dezember 2026 (45 reviews, 5.0) – phrased as "über 40" to stay true as it grows.
+// Google reviews selected by Fabio (reviewers are teachers/Anwärter), quoted in the German original as
+// published on Google/Trustindex – unchanged, never invented or edited.
+// Rating and count: 5.0 from 45 reviews on Trustindex (Dezember 2026) – phrased as "über 40" to stay true as it grows.
 const reviewsUrl = "https://www.trustindex.io/reviews/www.fr-makler.de";
 const reviews = [
   {
+    name: "Nele Westhof",
+    context: "Start ins Referendariat · Oktober 2026",
+    text: "Ich bin mit der Beratung von Fabio sehr zufrieden! Für meinen Start ins Referendariat hat er mir bei der PKV, der BU und der Haftpflicht geholfen. Er hat sich Zeit genommen, mir alles verständlich zu erklären, und mich beim Abschluss der Verträge unterstützt. Vielen Dank dafür – ich kann ihn nur weiterempfehlen!",
+  },
+  {
+    name: "Alicia",
+    context: "Als Beamtin in die PKV · Oktober 2026",
+    text: "Sehr kompetente und unabhängige Beratung beim Wechsel als Beamtin von der GKV in die PKV. Eine anonyme Risikovoranfrage wurde vorab durchgeführt. Es wurde sich außerdem viel Zeit für Fragen genommen und alles verständlich erklärt. Ich habe mich sehr gut aufgehoben gefühlt und kann Herrn Fabio Rumpf als Versicherungsmakler uneingeschränkt weiterempfehlen.",
+  },
+  {
+    name: "Judith Wennesz",
+    context: "PKV-Abschluss · September 2026",
+    text: "Ich habe mich zum Abschluss einer PKV an Herrn Rumpf gewendet. Ich habe mich stets gut aufgehoben und informiert gefühlt. Er ist flexibel auf meine Situation eingegangen und bearbeitet alles professionell. Es wird kein unangenehmer Druck ausgeübt, wie ich es aus anderen Beratungen kenne.",
+  },
+  {
+    name: "Laura M.",
+    context: "Weg in die PKV · September 2026",
+    text: "Super nett, nimmt sich viel Zeit für alle Anliegen die man hat. Man kann jederzeit alle Fragen stellen und sie werden beantwortet. Ich wurde rundum hervorragend beraten und auf dem Weg in meine private Krankenversicherung toll begleitet. Sehr weiterzuempfehlen!",
+  },
+  {
     name: "Jacqueline Neudert",
-    text: "Empfehlenswert! Ich habe meine PKV und BU hier abgeschlossen und bin begeistert. Besonders hervorzuheben: Alles läuft komplett digital ab! Man spart sich das Hin- und Hergeschicke von Post oder die Fahrerei zu Terminen für Unterschriften. Er erklärt alles sehr verständlich und hat immer ein offenes Ohr für jegliche Fragen.",
-  },
-  {
-    name: "Enrico Volkmann",
-    text: "Fabio konnte mich beim Thema Berufsunfähigkeitsversicherung super beraten und hat mir geholfen, eine passende Versicherung zu finden. Während der Beratung fühlte ich mich gut aufgehoben und zu keiner Zeit unter Druck gesetzt, etwas abschließen zu müssen. Ich bin sehr zufrieden mit dem Ergebnis der Beratung und kann seine Arbeit daher nur weiterempfehlen.",
-  },
-  {
-    name: "Hannah Mackenrodt",
-    text: "Bei unserem Gespräch ging es um eine Berufsunfähigkeitsversicherung, sowie eine Altersvorsorge. Ich habe mich bei dem Gespräch sehr wohl gefühlt und viele Informationen sammeln können. Letztendlich haben wir ein gutes Ergebnis erzielen können, mit dem ich sehr zufrieden bin.",
+    context: "PKV und BU · Mai 2026",
+    text: "Empfehlenswert! Ich habe meine PKV und BU hier abgeschlossen und bin begeistert. Besonders hervorzuheben: Alles läuft komplett digital ab! Man spart sich das Hin- und Hergeschicke von Post oder die Fahrerei zu Terminen für Unterschriften. Er erklärt alles sehr verständlich und hat immer ein offenes Ohr für jegliche Fragen. Außerdem hat er meine bestehenden Versicherungen super optimiert und macht den Prozess einfach stressfrei. Top Beratung auf modernem Niveau!",
   },
 ];
 const stars = Array.from({ length: 5 });
@@ -26,7 +40,7 @@ const stars = Array.from({ length: 5 });
     <div class="grid gap-8 border-t border-black/20 pt-16 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-20">
       <div class="lg:col-span-7">
         <p class="eyebrow">Kundenbewertungen</p>
-        <h2 id="bewertungen-title" class="t-h2 mt-5">Das sagen Kunden über meine Beratung</h2>
+        <h2 id="bewertungen-title" class="t-h2 mt-5">Das sagen Referendare und Lehrer über meine Beratung</h2>
       </div>
       <div class="lg:col-span-5">
         <div class="flex items-center gap-1 text-gold-500" aria-hidden="true">
@@ -39,10 +53,10 @@ const stars = Array.from({ length: 5 });
       </div>
     </div>
 
-    <ul class="mt-12 grid gap-4 md:grid-cols-3">
+    <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
       {
         reviews.map((review, index) => (
-          <li data-reveal style={`transition-delay:${index * 80}ms`}>
+          <li data-reveal style={`transition-delay:${(index % 3) * 80}ms`} class:list={[index < 3 ? "lg:col-span-2" : "lg:col-span-3", index === 4 && "md:col-span-2 lg:col-span-3"]}>
             <figure class="flex h-full flex-col rounded-xl bg-brand-50 p-7 sm:p-8">
               <div class="flex items-center gap-1 text-gold-500" role="img" aria-label="5 von 5 Sternen">
                 {stars.map(() => <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" /></svg>)}
@@ -50,7 +64,7 @@ const stars = Array.from({ length: 5 });
               <blockquote class="mt-5 flex-1 text-ink-950">„{review.text}“</blockquote>
               <figcaption class="mt-6 border-t border-black/20 pt-5">
                 <span class="block font-serif text-lg font-semibold text-ink-950">{review.name}</span>
-                <span class="text-[14px]">Google-Bewertung</span>
+                <span class="text-[14px]">Google-Bewertung · {review.context}</span>
               </figcaption>
             </figure>
           </li>
