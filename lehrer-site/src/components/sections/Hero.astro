@@ -4,6 +4,7 @@ import Button from "@/components/ui/Button.astro";
 import Icon from "@/components/ui/Icon.astro";
 import { leadHref } from "@/lib/site";
 import classroom from "@/assets/images/klassenzimmer.jpg";
+import portrait from "@/assets/images/fabio-portrait.jpg";
 
 const trust = [
   "Für Referendare, Lehramtsanwärter und Lehrer",
@@ -12,7 +13,6 @@ const trust = [
   "Online oder telefonisch möglich",
   "Ohne Verkaufsdruck",
 ];
-const steps = ["Fragen", "Gespräch", "Einordnung", "Entscheidung"];
 ---
 
 <section id="hero" class="on-dark inset-panel relative mt-[var(--section-inset)] overflow-hidden bg-brand-900 text-white" aria-labelledby="hero-title">
@@ -22,64 +22,83 @@ const steps = ["Fragen", "Gespräch", "Einordnung", "Entscheidung"];
     widths={[640, 960, 1440, 2000, 2400]}
     sizes="100vw"
     loading="eager"
-    fetchpriority="high"
     class="absolute inset-0 h-full w-full object-cover object-[60%_50%]"
   />
-  <div class="absolute inset-0 bg-brand-950/75 lg:bg-brand-950/60" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-brand-950/80 lg:bg-brand-950/65" aria-hidden="true"></div>
 
-  <div class="container-x relative grid gap-12 pb-14 pt-32 sm:pb-20 sm:pt-36 lg:min-h-[calc(100svh-24px)] lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-24 lg:pt-44">
-    <div class="lg:col-span-8">
+  <div class="container-x relative grid gap-12 pb-14 pt-28 sm:pb-20 sm:pt-32 lg:min-h-[calc(100svh-24px)] lg:grid-cols-12 lg:items-start lg:gap-10 lg:pb-20 lg:pt-36">
+    <div class="lg:col-span-7">
+      {/* Phones and tablets: the advisor's face sits right at the top, above the headline. */}
+      <div class="mb-7 flex items-center gap-4 lg:hidden">
+        <Image
+          src={portrait}
+          alt="Fabio Rumpf, freier Versicherungsmakler"
+          widths={[112, 224]}
+          sizes="112px"
+          loading="eager"
+          fetchpriority="high"
+          class="h-24 w-24 shrink-0 rounded-full border-2 border-white/80 bg-white object-cover object-[50%_18%] sm:h-28 sm:w-28"
+        />
+        <div>
+          <p class="font-serif text-xl font-semibold text-white">Fabio Rumpf</p>
+          <p class="text-[15px] leading-snug text-white/75">Freier Versicherungsmakler und dein Ansprechpartner für den Klarheitscheck</p>
+        </div>
+      </div>
+
       <p class="eyebrow">PKV-Klarheitscheck für Lehrer</p>
       <h1 id="hero-title" class="mt-5 text-white">
         <span class="t-h1 block !text-white">Finde die passende PKV für dein Referendariat oder deine Verbeamtung</span>
         <span class="t-h3 mt-4 block !font-medium !text-brand-100">– ohne Tarifdschungel, Verkaufsdruck oder teure Fehlentscheidung.</span>
       </h1>
-      <div class="t-lead mt-7 max-w-2xl space-y-4 text-white/75">
-        <p class="text-white">Du startest bald ins Referendariat, bist Lehramtsanwärter oder stehst kurz vor deiner Verbeamtung?</p>
+      <p class="t-lead mt-7 max-w-2xl text-white">Du startest bald ins Referendariat, bist Lehramtsanwärter oder stehst kurz vor deiner Verbeamtung?</p>
+      <div class="mt-8 flex flex-col items-start gap-4">
+        <Button href={leadHref} label="Kostenlosen PKV-Klarheitscheck sichern" variant="light" cta="hero" class="w-full sm:w-auto" />
+        <p class="microcopy text-white/70">Kostenlos &amp; unverbindlich. Erst Klarheit, dann Entscheidung.</p>
+      </div>
+      <div class="t-lead mt-10 max-w-2xl space-y-4 text-white/75">
         <p>Dann ist die private Krankenversicherung eine der wichtigsten Entscheidungen deiner Beamtenlaufbahn.</p>
         <p>
           Ich helfe dir dabei, PKV, Beihilfe, Gesundheitsfragen und Lehrerabsicherung verständlich einzuordnen — damit du nicht
           einfach irgendeinen Tarif wählst, sondern eine Entscheidung triffst, die wirklich zu deiner Situation passt.
         </p>
       </div>
-      <div class="mt-9 flex flex-col items-start gap-4">
-        <Button href={leadHref} label="Kostenlosen PKV-Klarheitscheck sichern" variant="light" cta="hero" class="w-full sm:w-auto" />
-        <p class="microcopy text-white/70">Kostenlos &amp; unverbindlich. Erst Klarheit, dann Entscheidung.</p>
-      </div>
-    </div>
 
-    <aside
-      class="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-[16px] sm:p-8 lg:col-span-4 lg:ml-auto lg:max-w-sm"
-      aria-label="Was dich im Klarheitscheck erwartet"
-    >
-      <p class="eyebrow">Dein Klarheitscheck</p>
-      <ul class="mt-5 space-y-3.5">
+      <ul class="mt-10 grid gap-x-6 gap-y-3 border-t border-white/20 pt-8 sm:grid-cols-2" aria-label="Was dich im Klarheitscheck erwartet">
         {
           trust.map((item) => (
-            <li class="flex items-start gap-3 text-white">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/30">
-                <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2} />
+            <li class="flex items-start gap-3 text-[15px] text-white">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/40">
+                <Icon name="check" class="h-3 w-3" strokeWidth={2.5} />
               </span>
               <span>{item}</span>
             </li>
           ))
         }
       </ul>
-      <div class="mt-8 border-t border-white/20 pt-6">
-        <p class="text-sm text-white/70">So einfach geht's</p>
-        <ol class="mt-3 grid grid-cols-2 gap-x-3 gap-y-4" aria-label="Ablauf in vier Schritten">
-          {
-            steps.map((step, index) => (
-              <li class="min-w-0">
-                <span class:list={["block h-1 rounded-full", index === 0 ? "bg-gold-500" : "bg-white/25"]} aria-hidden="true" />
-                <span class="mt-2 block text-[13px] text-white/80">
-                  <span class="font-semibold text-white">{index + 1}</span> {step}
-                </span>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </aside>
+    </div>
+
+    {/* Desktop: large arched portrait – the face of the page, visible without scrolling. */}
+    <div class="hidden lg:col-span-5 lg:block lg:pt-2">
+      <figure class="relative ml-auto w-full max-w-[28rem]">
+        <div class="overflow-hidden rounded-b-2xl rounded-t-[12.5rem] bg-white">
+          <Image
+            src={portrait}
+            alt="Fabio Rumpf, freier Versicherungsmakler für Referendare und Lehrer"
+            widths={[480, 720, 960]}
+            sizes="28rem"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[4/5] max-h-[calc(100svh-15rem)] w-full object-cover object-[50%_12%]"
+          />
+        </div>
+        <figcaption class="absolute inset-x-4 bottom-4 rounded-xl border border-white/25 bg-brand-900/75 p-5 backdrop-blur-[16px]">
+          <p class="font-serif text-xl font-semibold text-white">Fabio Rumpf</p>
+          <p class="mt-1 text-[15px] leading-snug text-white/80">Freier Versicherungsmakler und dein persönlicher Ansprechpartner für PKV, Beihilfe &amp; Lehrerabsicherung</p>
+          <p class="mt-3 flex items-center gap-2 text-[14px] text-gold-300">
+            <Icon name="phone" class="h-4 w-4" />Online oder telefonisch
+          </p>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
