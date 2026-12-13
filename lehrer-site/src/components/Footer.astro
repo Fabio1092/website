@@ -1,37 +1,62 @@
 ---
-import { siteConfig } from "@/lib/site";
+import { navLinks, siteConfig } from "@/lib/site";
+import Icon from "@/components/ui/Icon.astro";
 
 const year = new Date().getFullYear();
+const legal = [
+  { label: "Impressum", href: `${siteConfig.mainSiteUrl}/impressum/` },
+  { label: "Datenschutz", href: `${siteConfig.mainSiteUrl}/datenschutz/` },
+  { label: "Erstinformation", href: `${siteConfig.mainSiteUrl}/erstinformation/` },
+];
 ---
 
-<footer class="relative overflow-hidden border-t border-white/10 bg-ink-950 text-white">
-  <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/50 to-transparent" aria-hidden="true"></div>
-
-  <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-      <a href="/" class="flex items-center gap-3" aria-label="PKV für Lehrer – Startseite">
-        <img src="/images/Logo.png" alt="FR Makler Logo" class="h-10 w-10 rounded-lg" width="40" height="40" />
-        <span class="flex flex-col leading-tight">
-          <span class="font-serif text-lg font-semibold">Fabio Rumpf</span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">PKV für Lehrer &amp; Referendare</span>
-        </span>
-      </a>
-
-      <div class="flex flex-col items-center gap-2 text-sm text-white/70 sm:items-end">
-        <div class="flex items-center gap-4">
-          <a href={siteConfig.phoneHref} class="hover:text-white">{siteConfig.phone}</a>
-          <a href={siteConfig.emailHref} class="hover:text-white">{siteConfig.email}</a>
-        </div>
-        <div class="flex items-center gap-4 text-xs text-white/50">
-          <a href={siteConfig.mainSiteUrl} class="hover:text-white">fr-makler.de</a>
-          <a href={`${siteConfig.mainSiteUrl}/impressum/`} class="hover:text-white">Impressum</a>
-          <a href={`${siteConfig.mainSiteUrl}/datenschutz/`} class="hover:text-white">Datenschutz</a>
+<footer class="on-dark inset-panel mb-[var(--section-inset)] bg-brand-800 text-[var(--text-quaternary)]">
+  <div class="container-x">
+    <div class="grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr] md:py-20 lg:py-24">
+      <div class="max-w-md">
+        <a href="#top" class="flex items-center gap-3 text-white">
+          <img src="/images/Logo.png" alt="" width="40" height="40" class="h-10 w-10 rounded-md" loading="lazy" />
+          <span class="font-serif text-2xl font-semibold">{siteConfig.brand}</span>
+        </a>
+        <p class="mt-6">
+          Spezialisierte Beratung für Referendare, Lehramtsanwärter und Lehrer rund um PKV, Beihilfe, Dienstunfähigkeit,
+          Amtshaftpflicht und langfristige Planung.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 text-white">
+          <a href={siteConfig.phoneHref} class="inline-flex items-center gap-3 hover:opacity-70">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"><Icon name="phone" class="h-4 w-4" /></span>
+            {siteConfig.phone}
+          </a>
+          <a href={siteConfig.emailHref} class="inline-flex items-center gap-3 hover:opacity-70">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"><Icon name="mail" class="h-4 w-4" /></span>
+            {siteConfig.email}
+          </a>
         </div>
       </div>
+
+      <nav aria-labelledby="footer-nav">
+        <p id="footer-nav" class="eyebrow">Navigation</p>
+        <ul class="mt-5 space-y-1">
+          {navLinks.map((link) => <li><a href={link.href} class="inline-flex min-h-10 items-center text-white hover:opacity-70">{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-legal">
+        <p id="footer-legal" class="eyebrow">Rechtliches</p>
+        <ul class="mt-5 space-y-1">
+          {legal.map((link) => <li><a href={link.href} class="inline-flex min-h-10 items-center text-white hover:opacity-70">{link.label}</a></li>)}
+          <li>
+            <button type="button" onclick="window.openCookieSettings && window.openCookieSettings()" class="inline-flex min-h-10 items-center text-white hover:opacity-70">
+              Cookie-Einstellungen
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
 
-    <p class="mt-8 border-t border-white/10 pt-6 text-center text-xs text-white/40">
-      © {year} Fabio Rumpf Versicherungsmakler. Alle Rechte vorbehalten.
-    </p>
+    <div class="flex flex-col gap-4 border-t border-white/20 py-9 text-[15px] md:flex-row md:items-center md:justify-between">
+      <p><span class="text-white">Hinweis:</span> Alle Inhalte dienen der ersten Orientierung und ersetzen keine individuelle Beratung.</p>
+      <p class="shrink-0">© {year} Fabio Rumpf Versicherungsmakler</p>
+    </div>
   </div>
 </footer>

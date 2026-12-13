@@ -1,0 +1,191 @@
+/* FR Makler – generiert aus tokens.json. Farben und Schriften: fr-makler.de; Maße: Zeneth. */
+:root {
+  /* Farben */
+  --brand-50: #e6fbfb;
+  --brand-100: #ccf6f7;
+  --brand-200: #99edef;
+  --brand-300: #5fdfe2;
+  --brand-400: #2bc9cd;
+  --brand-500: #01a6aa;
+  --brand-600: #017b7f;
+  --brand-700: #016467;
+  --brand-800: #014345;
+  --brand-900: #012324;
+  --brand-950: #001213;
+  --gold-50: #fbf6e7;
+  --gold-100: #f6edce;
+  --gold-200: #eddb9e;
+  --gold-300: #e1c36a;
+  --gold-400: #d4ac42;
+  --gold-500: #c9a227;
+  --gold-600: #a3811c;
+  --gold-700: #7d6216;
+  --gold-800: #57440f;
+  --gold-900: #332708;
+  --ink-950: #0a0a0a;
+  --ink-900: #121212;
+  --ink-800: #1c1c1c;
+  --ink-700: #2b2b2b;
+  --white: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --border: #e5e5e5;
+  --success-500: #16a34a;
+  --success-50: #f0fdf4;
+  --danger-500: #dc2626;
+  --danger-50: #fef2f2;
+  --white-a10: rgba(255, 255, 255, 0.1);
+  --white-a20: rgba(255, 255, 255, 0.2);
+  --white-a30: rgba(255, 255, 255, 0.3);
+  --white-a40: rgba(255, 255, 255, 0.4);
+  --white-a80: rgba(255, 255, 255, 0.8);
+  --black-a10: rgba(0, 0, 0, 0.1);
+  --black-a20: rgba(0, 0, 0, 0.2);
+  --black-a30: rgba(0, 0, 0, 0.3);
+  --black-a40: rgba(0, 0, 0, 0.4);
+  --black-a50: rgba(0, 0, 0, 0.5);
+  --black-a60: rgba(0, 0, 0, 0.6);
+  --bg-primary: var(--gold-200);
+  --bg-secondary: var(--brand-800);
+  --bg-tertiary: var(--brand-700);
+  --bg-quaternary: var(--white);
+  --bg-quinary: var(--brand-50);
+  --bg-senary: var(--gold-50);
+  --bg-septenary: var(--brand-100);
+  --bg-octonary: var(--ink-950);
+  --bg-nonary: var(--gold-500);
+  --text-primary: var(--ink-950);
+  --text-secondary: var(--muted-foreground);
+  --text-tertiary: var(--white);
+  --text-quaternary: rgba(255, 255, 255, 0.7);
+  --text-quinary: var(--brand-50);
+  --text-senary: var(--border);
+  --text-septenary: var(--gold-300);
+  --text-octonary: var(--brand-200);
+  --text-nonary: var(--gold-50);
+  --text-link: var(--brand-600);
+  --border-primary: rgba(0, 0, 0, 0.2);
+  --border-secondary: rgba(255, 255, 255, 0.2);
+  --border-tertiary: var(--brand-800);
+  --border-quaternary: var(--gold-200);
+  --border-senary: var(--brand-50);
+  --focus-ring: var(--brand-500);
+  /* spacing */
+  --spacing-1: 0.0625rem;
+  --spacing-2: 0.25rem;
+  --spacing-3: 0.5rem;
+  --spacing-4: 0.75rem;
+  --spacing-5: 1rem;
+  --spacing-6: 1.25rem;
+  --spacing-7: 1.5rem;
+  --spacing-8: 1.75rem;
+  --spacing-9: 2rem;
+  --spacing-10: 2.25rem;
+  --spacing-11: 2.5rem;
+  --spacing-12: 2.75rem;
+  --spacing-13: 3rem;
+  --spacing-14: 3.25rem;
+  --spacing-15: 3.5rem;
+  --spacing-16: 3.75rem;
+  --spacing-17: 4rem;
+  --spacing-18: 4.25rem;
+  --spacing-19: 4.5rem;
+  --spacing-20: 4.75rem;
+  --spacing-21: 5rem;
+  --spacing-22: 5.25rem;
+  --spacing-23: 5.5rem;
+  --spacing-24: 5.75rem;
+  --spacing-25: 6rem;
+  --spacing-26: 6.25rem;
+  --spacing-27: 6.5rem;
+  --spacing-28: 6.75rem;
+  --spacing-29: 7rem;
+  --spacing-30: 7.25rem;
+  --spacing-31: 7.5rem;
+  --spacing-32: 7.75rem;
+  --spacing-33: 8rem;
+  --spacing-34: 8.25rem;
+  --spacing-35: 8.5rem;
+  --spacing-36: 8.75rem;
+  --spacing-37: 9rem;
+  --spacing-38: 9.25rem;
+  --spacing-39: 9.5rem;
+  --spacing-40: 9.75rem;
+  --spacing-41: 10rem;
+  --spacing-42: 10.25rem;
+  --spacing-43: 10.5rem;
+  --spacing-44: 10.75rem;
+  --spacing-45: 11rem;
+  --spacing-46: 11.25rem;
+  --spacing-47: 11.5rem;
+  --spacing-48: 11.75rem;
+  --spacing-49: 12rem;
+  --spacing-50: 12.5rem;
+  --spacing-51: 15rem;
+  --spacing-52: 18rem;
+  --spacing-53: 20rem;
+  --spacing-54: 22.5rem;
+  --spacing-55: 23rem;
+  --spacing-56: 26rem;
+  --spacing-57: 28rem;
+  --spacing-58: 29rem;
+  --spacing-59: 30.5rem;
+  --spacing-60: 33rem;
+  /* radius */
+  --radius-xxs: 0.25rem;
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 100%;
+  --radius-xxl: 6.25rem;
+  --radius-xxxl: 12.5rem;
+  /* layout */
+  --container-sm: 80rem;
+  --container-md: 95rem;
+  --container-lg: 113.75rem;
+  --container-gutter: 2.5rem;
+  --gap-xs: 1rem;
+  --gap-sm: 1.75rem;
+  --gap-md: 2.5rem;
+  --gap-lg: 3.5rem;
+  --gap-xl: 5rem;
+  --gap-xxl: 8.75rem;
+  --section-inset: 12px;
+  --grid-column-1: 6.125rem;
+  --grid-column-2: 13.75rem;
+  --grid-column-3: 21.375rem;
+  --grid-column-4: 29rem;
+  --grid-column-5: 36.625rem;
+  --grid-column-6: 44.25rem;
+  --grid-column-7: 51.875rem;
+  --grid-column-8: 59.5rem;
+  --grid-column-9: 67.125rem;
+  --grid-column-10: 74.75rem;
+  --grid-column-11: 82.375rem;
+  --grid-column-12: 90rem;
+  /* border */
+  --border-size-primary: 1px;
+  --border-size-secondary: 0.125rem;
+  /* effect */
+  --blur-overlay: blur(16px);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* Schriftfamilien */
+  --font-display: "Fraunces Variable", Fraunces, Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+}
+
+/* Textstile */
+.text-display-1 { font-family: var(--font-display); font-size: 200px; line-height: 1; letter-spacing: -4px; font-weight: 600; }
+.text-display-2 { font-family: var(--font-display); font-size: 160px; line-height: 1; letter-spacing: -4px; font-weight: 600; }
+.text-number { font-family: var(--font-display); font-size: 100px; line-height: 1; letter-spacing: -2px; font-weight: 600; }
+.text-h1 { font-family: var(--font-display); font-size: 70px; line-height: 1.1; letter-spacing: -1px; font-weight: 600; }
+.text-h2 { font-family: var(--font-display); font-size: 46px; line-height: 1.15; letter-spacing: -0.6px; font-weight: 600; }
+.text-h3 { font-family: var(--font-display); font-size: 30px; line-height: 1.15; letter-spacing: -0.4px; font-weight: 600; }
+.text-h4 { font-family: var(--font-display); font-size: 23px; line-height: 1.25; letter-spacing: 0.6px; font-weight: 600; }
+.text-h5 { font-family: var(--font-display); font-size: 20px; line-height: 1.3; letter-spacing: 0.8px; font-weight: 600; }
+.text-h6 { font-family: var(--font-display); font-size: 18px; line-height: 1.25; letter-spacing: 0.8px; font-weight: 600; }
+.text-body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; letter-spacing: 0.4px; font-weight: 400; }
+.text-button-text { font-family: var(--font-sans); font-size: 15px; line-height: 1; letter-spacing: 0.4px; font-weight: 600; }
+.text-sub-text { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; }
+.text-menu-text { font-family: var(--font-sans); font-size: 16px; line-height: 1; letter-spacing: 0px; font-weight: 400; }

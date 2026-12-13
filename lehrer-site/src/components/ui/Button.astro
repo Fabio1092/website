@@ -1,0 +1,31 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: "dark" | "light" | "outline" | "outline-light";
+  /** Sent as cta_id with the global cta_click event. */
+  cta?: string;
+  external?: boolean;
+  icon?: "arrow" | "calendar" | "up" | "play" | "none";
+  class?: string;
+}
+
+const { href, label, variant = "dark", cta, external = false, icon = "arrow", class: className = "" } = Astro.props;
+---
+
+<a
+  href={href}
+  data-cta={cta}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  class:list={["btn", `btn-${variant}`, className]}
+>
+  {/* Text roll on hover: the visible copy is the first span; the second is decorative. */}
+  <span class="btn-roll">
+    <span>{label}</span>
+    <span aria-hidden="true">{label}</span>
+  </span>
+  {icon !== "none" && <Icon name={icon} />}
+</a>

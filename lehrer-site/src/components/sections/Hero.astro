@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
+import classroom from "@/assets/images/klassenzimmer.jpg";
+
+const trust = [
+  "Für Referendare, Lehramtsanwärter und Lehrer",
+  "PKV, Beihilfe & Gesundheitsfragen verständlich erklärt",
+  "Unabhängige Beratung durch freien Versicherungs­makler",
+  "Online oder telefonisch möglich",
+  "Ohne Verkaufsdruck",
+];
+const steps = ["Fragen", "Gespräch", "Einordnung", "Entscheidung"];
+---
+
+<section id="hero" class="on-dark inset-panel relative mt-[var(--section-inset)] overflow-hidden bg-brand-900 text-white" aria-labelledby="hero-title">
+  <Image
+    src={classroom}
+    alt=""
+    widths={[640, 960, 1440, 2000, 2400]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 h-full w-full object-cover object-[60%_50%]"
+  />
+  <div class="absolute inset-0 bg-brand-950/75 lg:bg-brand-950/60" aria-hidden="true"></div>
+
+  <div class="container-x relative grid gap-12 pb-14 pt-32 sm:pb-20 sm:pt-36 lg:min-h-[calc(100svh-24px)] lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-24 lg:pt-44">
+    <div class="lg:col-span-8">
+      <p class="eyebrow">PKV-Klarheitscheck für Lehrer</p>
+      <h1 id="hero-title" class="mt-5 text-white">
+        <span class="t-h1 block !text-white">Finde die passende PKV für dein Referendariat oder deine Verbeamtung</span>
+        <span class="t-h3 mt-4 block !font-medium !text-brand-100">– ohne Tarifdschungel, Verkaufsdruck oder teure Fehlentscheidung.</span>
+      </h1>
+      <div class="t-lead mt-7 max-w-2xl space-y-4 text-white/75">
+        <p class="text-white">Du startest bald ins Referendariat, bist Lehramtsanwärter oder stehst kurz vor deiner Verbeamtung?</p>
+        <p>Dann ist die private Krankenversicherung eine der wichtigsten Entscheidungen deiner Beamtenlaufbahn.</p>
+        <p>
+          Ich helfe dir dabei, PKV, Beihilfe, Gesundheitsfragen und Lehrerabsicherung verständlich einzuordnen — damit du nicht
+          einfach irgendeinen Tarif wählst, sondern eine Entscheidung triffst, die wirklich zu deiner Situation passt.
+        </p>
+      </div>
+      <div class="mt-9 flex flex-col items-start gap-4">
+        <Button href={leadHref} label="Kostenlosen PKV-Klarheitscheck sichern" variant="light" cta="hero" class="w-full sm:w-auto" />
+        <p class="microcopy text-white/70">Kostenlos &amp; unverbindlich. Erst Klarheit, dann Entscheidung.</p>
+      </div>
+    </div>
+
+    <aside
+      class="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-[16px] sm:p-8 lg:col-span-4 lg:ml-auto lg:max-w-sm"
+      aria-label="Was dich im Klarheitscheck erwartet"
+    >
+      <p class="eyebrow">Dein Klarheitscheck</p>
+      <ul class="mt-5 space-y-3.5">
+        {
+          trust.map((item) => (
+            <li class="flex items-start gap-3 text-white">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/30">
+                <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2} />
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8 border-t border-white/20 pt-6">
+        <p class="text-sm text-white/70">So einfach geht's</p>
+        <ol class="mt-3 grid grid-cols-2 gap-x-3 gap-y-4" aria-label="Ablauf in vier Schritten">
+          {
+            steps.map((step, index) => (
+              <li class="min-w-0">
+                <span class:list={["block h-1 rounded-full", index === 0 ? "bg-gold-500" : "bg-white/25"]} aria-hidden="true" />
+                <span class="mt-2 block text-[13px] text-white/80">
+                  <span class="font-semibold text-white">{index + 1}</span> {step}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </aside>
+  </div>
+</section>

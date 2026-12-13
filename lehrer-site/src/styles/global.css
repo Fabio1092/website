@@ -3,17 +3,16 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/fraunces";
 
+/* FR Makler Designsystem (design-system/README.md): Petrol-, Gold- und Ink-Skala, Fraunces + Inter,
+   Maße der Zeneth-Vorlage. Schriften kommen lokal über Fontsource – kein Google-Fonts-Abruf. */
 :root {
-  --radius: 0.75rem;
-
-  /* Brand: FR Makler — teal (from logo), near-black, financial gold */
   --brand-50: #e6fbfb;
   --brand-100: #ccf6f7;
   --brand-200: #99edef;
   --brand-300: #5fdfe2;
   --brand-400: #2bc9cd;
   --brand-500: #01a6aa;
-  --brand-600: #018589;
+  --brand-600: #017b7f;
   --brand-700: #016467;
   --brand-800: #014345;
   --brand-900: #012324;
@@ -27,55 +26,40 @@
   --gold-500: #c9a227;
   --gold-600: #a3811c;
   --gold-700: #7d6216;
-  --gold-800: #57440f;
-  --gold-900: #332708;
 
   --ink-950: #0a0a0a;
   --ink-900: #121212;
   --ink-800: #1c1c1c;
   --ink-700: #2b2b2b;
 
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --border: #e5e5e5;
   --success-500: #16a34a;
   --success-50: #f0fdf4;
   --danger-500: #dc2626;
   --danger-50: #fef2f2;
 
-  --background: #ffffff;
-  --foreground: var(--ink-950);
-  --card: #ffffff;
-  --card-foreground: var(--ink-950);
-  --primary: var(--ink-950);
-  --primary-foreground: #ffffff;
-  --secondary: var(--brand-50);
-  --secondary-foreground: var(--brand-800);
-  --muted: #f5f5f5;
-  --muted-foreground: #6b6b6b;
-  --accent: var(--brand-500);
-  --accent-foreground: #ffffff;
-  --gold: var(--gold-500);
-  --gold-foreground: var(--ink-950);
-  --border: #e5e5e5;
-  --ring: var(--brand-500);
+  /* Rollen */
+  --bg-secondary: var(--brand-800);
+  --bg-tertiary: var(--brand-700);
+  --bg-quinary: var(--brand-50);
+  --bg-senary: var(--gold-50);
+  --text-primary: var(--ink-950);
+  --text-secondary: var(--muted-foreground);
+  --text-quaternary: rgba(255, 255, 255, 0.7);
+  --text-septenary: var(--gold-300);
+  --text-link: var(--brand-600);
+  --border-primary: rgba(0, 0, 0, 0.2);
+  --border-secondary: rgba(255, 255, 255, 0.2);
+  --focus-ring: var(--brand-500);
+
+  --section-inset: 12px;
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --blur-overlay: blur(16px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-gold: var(--gold);
-  --color-gold-foreground: var(--gold-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
   --color-brand-200: var(--brand-200);
@@ -87,7 +71,6 @@
   --color-brand-800: var(--brand-800);
   --color-brand-900: var(--brand-900);
   --color-brand-950: var(--brand-950);
-
   --color-gold-50: var(--gold-50);
   --color-gold-100: var(--gold-100);
   --color-gold-200: var(--gold-200);
@@ -96,40 +79,24 @@
   --color-gold-500: var(--gold-500);
   --color-gold-600: var(--gold-600);
   --color-gold-700: var(--gold-700);
-  --color-gold-800: var(--gold-800);
-  --color-gold-900: var(--gold-900);
-
   --color-ink-950: var(--ink-950);
   --color-ink-900: var(--ink-900);
   --color-ink-800: var(--ink-800);
   --color-ink-700: var(--ink-700);
-
-  --color-success-50: var(--success-50);
-  --color-success-500: var(--success-500);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
   --color-danger-50: var(--danger-50);
   --color-danger-500: var(--danger-500);
+  --color-success-50: var(--success-50);
+  --color-success-500: var(--success-500);
 
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Fraunces, Georgia, serif;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --animate-marquee: marquee 48s linear infinite;
 
-  --animate-fade-up: fade-up 0.6s ease-out forwards;
-  --animate-marquee: marquee 40s linear infinite;
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -146,81 +113,58 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--background);
-    color: var(--foreground);
+    background: #ffffff;
+    color: var(--text-secondary);
     font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+  /* Grid and flex children may shrink below their longest word instead of widening the page. */
+  .container-x > *,
+  .container-x [class*="grid"] > * {
+    min-width: 0;
   }
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5 {
     font-family: var(--font-serif);
+    font-weight: 600;
+    color: var(--text-primary);
   }
-
-  /* Browser surfaces carry the design too — theme what we didn't hand-draw */
   ::selection {
     background: var(--brand-500);
     color: #ffffff;
   }
-
   :focus-visible {
-    outline: 2px solid var(--brand-500);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--background);
-  }
-  ::-webkit-scrollbar-thumb {
-    background-color: var(--ink-950);
-    opacity: 0.15;
-    border-radius: 999px;
-    border: 3px solid var(--background);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--brand-600);
-  }
-  html {
-    scrollbar-color: var(--ink-700) var(--background);
-    scrollbar-width: thin;
-  }
-
-  [data-tabular] {
-    font-variant-numeric: tabular-nums;
   }
 
   [data-reveal] {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
     transition:
-      opacity 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98),
-      transform 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+      opacity 0.7s var(--ease-standard),
+      transform 0.7s var(--ease-standard);
   }
   [data-reveal].is-visible {
     opacity: 1;
-    transform: translateY(0);
-  }
-  [data-reveal-scale] {
-    opacity: 0;
-    transform: scale(0.96);
-    transition:
-      opacity 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98),
-      transform 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98);
-  }
-  [data-reveal-scale].is-visible {
-    opacity: 1;
-    transform: scale(1);
+    transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-reveal],
-    [data-reveal-scale] {
+    html {
+      scroll-behavior: auto;
+    }
+    [data-reveal] {
       opacity: 1;
       transform: none;
       transition: none;
@@ -228,35 +172,267 @@
   }
 }
 
-@layer utilities {
-  /* Layered, tinted shadows — real depth, not a flat drop-shadow */
-  .shadow-soft {
-    box-shadow:
-      0 1px 2px -1px rgba(10, 10, 10, 0.06),
-      0 8px 24px -8px rgba(10, 10, 10, 0.1);
+@layer components {
+  /* Layout */
+  .container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1.25rem;
   }
-  .shadow-lift {
-    box-shadow:
-      0 2px 4px -2px rgba(10, 10, 10, 0.08),
-      0 20px 40px -12px rgba(1, 133, 137, 0.18);
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
   }
-  .shadow-lift-lg {
-    box-shadow:
-      0 4px 8px -4px rgba(10, 10, 10, 0.12),
-      0 32px 64px -16px rgba(1, 133, 137, 0.22);
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+  .section {
+    padding-block: 5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 7rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .section {
+      padding-block: 8.75rem;
+    }
+  }
+  /* Eingerückte dunkle Fläche – das „Karte im Fenster“-Motiv */
+  .inset-panel {
+    margin-inline: var(--section-inset);
+    border-radius: 1rem;
   }
 
-  /* Faint grain to keep large flat-color sections from feeling like a template fill */
-  .bg-grain {
-    position: relative;
+  /* Typografie (Zeneth-Maße, responsiv) */
+  .t-h1 {
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 1.35rem + 3.6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -1px;
+    text-wrap: balance;
   }
-  .bg-grain::before {
+  .t-h2 {
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.6px;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+  }
+  .t-h4 {
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);
+    line-height: 1.25;
+    letter-spacing: 0.3px;
+  }
+  .t-statement {
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+    text-wrap: balance;
+  }
+  .t-body {
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    color: var(--text-secondary);
+  }
+  .t-lead {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    line-height: 1.55;
+    letter-spacing: 0.3px;
+  }
+  .eyebrow {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brand-600);
+  }
+  .on-dark .eyebrow {
+    color: var(--text-septenary);
+  }
+  .on-dark :is(.t-h1, .t-h2, .t-h3, .t-h4, .t-statement) {
+    color: #ffffff;
+  }
+  .microcopy {
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+  }
+  .prose-stack > * + * {
+    margin-top: 1.25rem;
+  }
+
+  /* Button: 4px Radius, Text-Roll beim Hover, Pfeil */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0.25rem;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.4px;
+    text-align: center;
+    transition:
+      background-color 0.35s var(--ease-standard),
+      color 0.35s var(--ease-standard);
+  }
+  .btn-dark {
+    background: var(--bg-secondary);
+    color: #ffffff;
+  }
+  .btn-dark:hover {
+    background: var(--bg-tertiary);
+  }
+  .btn-light {
+    background: #ffffff;
+    color: var(--text-primary);
+  }
+  .btn-light:hover {
+    background: var(--bg-senary);
+  }
+  .btn-outline-light {
+    border: 1px solid var(--border-secondary);
+    color: #ffffff;
+  }
+  .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .btn-outline {
+    border: 1px solid var(--bg-secondary);
+    color: var(--text-primary);
+  }
+  .btn-outline:hover {
+    background: var(--bg-senary);
+  }
+  /* Text roll only where labels fit on one line and a pointer can hover; on phones labels may wrap. */
+  .btn-roll {
+    display: block;
+    line-height: 1.3;
+  }
+  .btn-roll > span + span {
+    display: none;
+  }
+  @media (min-width: 640px) and (hover: hover) {
+    .btn-roll {
+      overflow: hidden;
+      height: 1.3em;
+      white-space: nowrap;
+    }
+    .btn-roll > span + span {
+      display: block;
+    }
+  }
+  .btn-roll > span {
+    display: block;
+    transition: transform 0.4s var(--ease-standard);
+  }
+  .btn:hover .btn-roll > span {
+    transform: translateY(-100%);
+  }
+  .btn svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    transition: transform 0.35s var(--ease-standard);
+  }
+  .btn:hover svg {
+    transform: translateX(2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-roll > span,
+    .btn svg {
+      transition: none;
+    }
+    .btn:hover .btn-roll > span {
+      transform: none;
+    }
+  }
+
+  /* Karten */
+  .card-line {
+    border-top: 1px solid var(--border-primary);
+    padding-top: 2.25rem;
+  }
+  .on-dark .card-line {
+    border-top-color: var(--border-secondary);
+  }
+  .card-surface {
+    border-radius: 0.75rem;
+    background: var(--bg-quinary);
+  }
+
+  /* Tag: umrandet, nie gefüllt */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--gold-200);
+    border-radius: 0.5rem;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+  .on-dark .tag {
+    border-color: var(--border-secondary);
+    color: #ffffff;
+  }
+
+  /* FAQ: Plus/Minus aus zwei 1px-Linien */
+  .faq-icon {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
     content: "";
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.4;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    left: 0;
+    top: 7.5px;
+    width: 16px;
+    height: 1px;
+    background: var(--bg-secondary);
+    transition: transform 0.35s var(--ease-standard);
+  }
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  details[open] > summary .faq-icon::after {
+    transform: rotate(0deg);
+  }
+  .on-dark .faq-icon::before,
+  .on-dark .faq-icon::after {
+    background: #ffffff;
   }
 }

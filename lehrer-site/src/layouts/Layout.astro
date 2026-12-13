@@ -10,9 +10,10 @@ interface Props {
   title: string;
   description: string;
   fullTitle?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description, fullTitle = false } = Astro.props;
+const { title, description, fullTitle = false, noindex = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = fullTitle ? title : `${title} · Fabio Rumpf`;
 const ogImageUrl = new URL("/images/og-image.jpg", Astro.site);
@@ -27,6 +28,8 @@ const ogImageUrl = new URL("/images/og-image.jpg", Astro.site);
     <link rel="icon" type="image/png" href="/images/Logo.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#014345" />
     <AnalyticsDataLayer />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -43,7 +46,7 @@ const ogImageUrl = new URL("/images/og-image.jpg", Astro.site);
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body class="min-h-screen bg-background text-foreground antialiased">
+  <body id="top" class="min-h-screen antialiased">
     <Header />
     <main>
       <slot />

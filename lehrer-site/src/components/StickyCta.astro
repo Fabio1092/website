@@ -1,0 +1,41 @@
+---
+import { leadHref } from "@/lib/site";
+---
+
+<div
+  id="sticky-cta"
+  hidden
+  class="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 lg:hidden"
+>
+  <a href={leadHref} data-cta="sticky" class="btn btn-dark w-full">Kostenlosen Klarheitscheck sichern</a>
+</div>
+
+<script>
+  // Shown after the hero; hidden while the quiz, the final CTA, the footer or the cookie banner is visible.
+  const bar = document.getElementById("sticky-cta");
+  const hero = document.getElementById("hero");
+  const banner = document.getElementById("cookie-consent");
+  if (bar && hero) {
+    let pastHero = false;
+    const blocking = new Set<Element>();
+    const update = () => {
+      const bannerOpen = banner !== null && !banner.classList.contains("hidden");
+      bar.hidden = !pastHero || blocking.size > 0 || bannerOpen;
+    };
+    new IntersectionObserver(([entry]) => {
+      pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      update();
+    }).observe(hero);
+    const blocker = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.isIntersecting ? blocking.add(entry.target) : blocking.delete(entry.target);
+      update();
+    });
+    ["anfrage", "final-cta"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) blocker.observe(el);
+    });
+    const footer = document.querySelector("footer");
+    if (footer) blocker.observe(footer);
+    if (banner) new MutationObserver(update).observe(banner, { attributes: true, attributeFilter: ["class"] });
+  }
+</script>

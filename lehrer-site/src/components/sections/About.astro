@@ -1,0 +1,75 @@
+---
+import { Image } from "astro:assets";
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
+import portrait from "@/assets/images/fabio-1-48.jpg";
+
+const promises = [
+  "Freier Versicherungsmakler",
+  "Spezialisiert auf Lehrer & angehende Beamte",
+  "PKV, Dienstunfähigkeit, Amtshaftpflicht & Pension",
+  "Beratung online oder telefonisch möglich",
+  "Verständlich, strukturiert und ohne Verkaufsdruck",
+];
+---
+
+<section id="ueber-mich" class="section" aria-labelledby="about-title">
+  <div class="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-5">
+      <div class="mx-auto max-w-sm overflow-hidden rounded-b-2xl rounded-t-[12.5rem] bg-brand-50 lg:sticky lg:top-28 lg:max-w-none">
+        <Image
+          src={portrait}
+          alt="Fabio Rumpf, freier Versicherungsmakler, mit Tablet"
+          widths={[360, 540, 720, 1000]}
+          sizes="(min-width: 1024px) 36vw, 24rem"
+          class="aspect-[4/5] w-full object-cover object-top"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <p class="eyebrow">Über mich</p>
+      <h2 id="about-title" class="t-h2 mt-5">Ich bin freier Versicherungsmakler – und auf deiner Seite.</h2>
+      <div class="prose-stack t-lead mt-8">
+        <p class="text-ink-950">
+          Ich begleite angehende Referendare, Lehramtsanwärter und Lehrer dabei, ihre private Krankenversicherung und weitere
+          Lehrerabsicherungen verständlich, sauber und langfristig sinnvoll aufzubauen.
+        </p>
+        <p>
+          Als freier Versicherungsmakler bin ich nicht an eine einzelne Gesellschaft gebunden. Das bedeutet: Ich kann
+          verschiedene Anbieter, Tarife und Bedingungen für dich einordnen und dir transparent zeigen, worauf du achten
+          solltest.
+        </p>
+        <p>
+          Mein Ziel ist nicht, dass du schnell irgendetwas unterschreibst. Mein Ziel ist, dass du verstehst, welche
+          Entscheidung du triffst — und dich damit langfristig wohlfühlst.
+        </p>
+      </div>
+
+      <figure class="mt-12 rounded-xl bg-brand-50 p-7 sm:p-9">
+        <Icon name="quote" class="h-7 w-7 text-brand-600" />
+        <p class="eyebrow mt-5">Mein Anspruch</p>
+        <blockquote class="t-h4 mt-4">
+          Gerade bei Referendaren und angehenden Beamten sehe ich immer wieder, dass viel zu schnell über Beiträge gesprochen
+          wird — und viel zu spät über Gesundheitsfragen, Leistungen und langfristige Planung.
+        </blockquote>
+        <figcaption class="mt-5 text-ink-950">Genau das möchte ich ändern. — Fabio Rumpf</figcaption>
+      </figure>
+
+      <h3 class="t-h4 mt-12">Darauf kannst du dich verlassen:</h3>
+      <ul class="mt-5 border-t border-black/20">
+        {
+          promises.map((item) => (
+            <li class="flex items-center gap-3 border-b border-black/20 py-4 text-ink-950">
+              <Icon name="check" class="h-5 w-5 shrink-0 text-brand-600" strokeWidth={2} />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={leadHref} label="Kostenlosen Klarheitscheck sichern" cta="ueber-mich" class="mt-10 w-full sm:w-auto" />
+    </div>
+  </div>
+</section>

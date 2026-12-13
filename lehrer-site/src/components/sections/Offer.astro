@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
+import desk from "@/assets/images/schreibtisch.jpg";
+
+const topics = [
+  "deinen aktuellen beruflichen Status",
+  "dein Bundesland und deine Beihilfe-Situation",
+  "deine zeitliche Planung bis Referendariat oder Verbeamtung",
+  "bestehende PKV-Angebote, falls vorhanden",
+  "mögliche gesundheitliche Themen",
+  "Unterschiede zwischen Tarifen und Gesellschaften",
+  "sinnvolle nächste Schritte",
+  "weitere Absicherungsthemen für Lehrer",
+];
+const outcomes = [
+  "Du triffst keine Entscheidung aus Unsicherheit.",
+  "Du verstehst die wichtigsten Zusammenhänge.",
+  "Du weißt, worauf du achten musst.",
+  "Und du bekommst einen Ansprechpartner, der deine Situation als angehender Lehrer kennt.",
+];
+---
+
+<section id="klarheitscheck" class="on-dark inset-panel bg-brand-800 text-[var(--text-quaternary)]" aria-labelledby="offer-title">
+  <div class="container-x section grid gap-14 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-7">
+      <p class="eyebrow">Das Angebot</p>
+      <h2 id="offer-title" class="t-h2 mt-5 !text-white">Der kostenlose PKV-Klarheitscheck für Referendare und angehende Lehrer</h2>
+      <div class="prose-stack t-lead mt-8">
+        <p>
+          Der Klarheitscheck ist für dich gemacht, wenn du vor einer PKV-Entscheidung stehst und keine Lust hast, dich allein
+          durch Tarifbedingungen, Beihilfe-Regelungen und Gesundheitsfragen zu kämpfen.
+        </p>
+        <p class="text-white">Im Gespräch geht es nicht darum, dir schnell irgendetwas zu verkaufen.</p>
+        <p>Es geht darum, deine Situation sauber zu verstehen und dir eine klare Orientierung zu geben.</p>
+      </div>
+
+      <h3 class="t-h4 mt-12 !text-white">Im Klarheitscheck sprechen wir über:</h3>
+      <ul class="mt-6 grid gap-x-8 border-t border-white/20 sm:grid-cols-2">
+        {
+          topics.map((topic) => (
+            <li class="flex items-start gap-3 border-b border-white/20 py-4 text-white">
+              <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-gold-300" strokeWidth={2} />
+              <span>{topic}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-12 flex flex-col items-start gap-3">
+        <Button href={leadHref} label="Kostenlosen PKV-Klarheitscheck sichern" variant="light" cta="angebot" class="w-full sm:w-auto" />
+        <p class="microcopy">Kostenlos &amp; unverbindlich. Online oder telefonisch möglich.</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div class="overflow-hidden rounded-b-2xl rounded-t-[12.5rem]">
+        <Image
+          src={desk}
+          alt="Aufgeräumter Schreibtisch mit Notizbuch, Füller und Unterlagen im Morgenlicht"
+          widths={[400, 640, 900]}
+          sizes="(min-width: 1024px) 34vw, 100vw"
+          class="aspect-[4/5] w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+      <div class="mt-8 rounded-xl border border-white/20 p-6 sm:p-7">
+        <p class="eyebrow">Für dich bedeutet das</p>
+        <ul class="mt-4 space-y-3">
+          {outcomes.map((item) => <li class="text-white">{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+
+const objections = [
+  {
+    quote: "Ich will nichts verkauft bekommen.",
+    answer: [
+      "Verständlich. Genau deshalb ist der Klarheitscheck erstmal ein Orientierungsgespräch.",
+      "Es geht nicht darum, dich zu einer Entscheidung zu drängen. Es geht darum, dass du verstehst, welche Möglichkeiten du hast und worauf du achten solltest.",
+    ],
+  },
+  {
+    quote: "Ich kenne mich mit PKV noch gar nicht aus.",
+    answer: [
+      "Das ist völlig normal. Viele Referendare beschäftigen sich zum ersten Mal mit PKV, Beihilfe und Gesundheitsfragen.",
+      "Du musst kein Vorwissen mitbringen. Ich erkläre dir die wichtigsten Punkte verständlich und Schritt für Schritt.",
+    ],
+  },
+  {
+    quote: "Ich habe schon ein Angebot bekommen.",
+    answer: [
+      "Sehr gut. Dann können wir gemeinsam schauen, was darin gut ist, welche Punkte du hinterfragen solltest und ob es wirklich zu deiner Situation passt.",
+      "Ein Angebot allein ist noch keine Entscheidung. Wichtig ist, dass du verstehst, was du unterschreibst.",
+    ],
+  },
+  {
+    quote: "Ich bin unsicher wegen meiner Gesundheitshistorie.",
+    answer: [
+      "Dann solltest du erst recht nicht vorschnell irgendeinen Antrag stellen. Gesundheitsfragen sind kein Nebenthema.",
+      "Wir besprechen, wie du sauber und strategisch vorgehen kannst.",
+    ],
+  },
+  {
+    quote: "Ich habe Angst, etwas falsch zu machen.",
+    answer: [
+      "Genau dafür ist der Klarheitscheck da. Du musst diese Entscheidung nicht allein treffen.",
+      "Wir bringen Struktur in das Thema und schauen gemeinsam, welche nächsten Schritte für dich sinnvoll sind.",
+    ],
+  },
+];
+---
+
+<section id="einwaende" class="section bg-brand-50" aria-labelledby="einwaende-title">
+  <div class="container-x">
+    <div class="max-w-[44rem]">
+      <p class="eyebrow">Ehrliche Antworten</p>
+      <h2 id="einwaende-title" class="t-h2 mt-5">Vielleicht fragst du dich gerade …</h2>
+    </div>
+    <ul class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+      {
+        objections.map((item, index) => (
+          <li
+            data-reveal
+            style={`transition-delay:${(index % 3) * 80}ms`}
+            class:list={["flex flex-col rounded-xl bg-white p-7 sm:p-9", index < 3 ? "lg:col-span-2" : "lg:col-span-3"]}
+          >
+            <Icon name="quote" class="h-7 w-7 text-gold-500" />
+            <h3 class="t-h4 mt-6">„{item.quote}“</h3>
+            <div class="prose-stack mt-4">{item.answer.map((paragraph) => <p>{paragraph}</p>)}</div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

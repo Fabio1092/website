@@ -1,0 +1,33 @@
+---
+import { faqs } from "@/lib/faq";
+import { leadHref } from "@/lib/site";
+import Button from "@/components/ui/Button.astro";
+---
+
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title" class="t-h2 mt-5">Häufige Fragen zur PKV für Referendare und Lehrer</h2>
+        <p class="mt-6">Deine Frage ist nicht dabei? Stell sie mir einfach im Klarheitscheck.</p>
+        <Button href={leadHref} label="Klarheitscheck anfragen" variant="outline" cta="faq" class="mt-8 w-full sm:w-auto" />
+      </div>
+    </div>
+    <div class="border-t border-black/20 lg:col-span-8">
+      {
+        faqs.map((faq, index) => (
+          <details class="group border-b border-black/20" data-faq={index + 1}>
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 sm:px-2 [&::-webkit-details-marker]:hidden">
+              <h3 class="t-h4 !text-[19px] sm:!text-[21px]">{faq.question}</h3>
+              <span class="faq-icon" aria-hidden="true" />
+            </summary>
+            <div class="prose-stack max-w-3xl pb-7 sm:px-2">
+              {faq.answer.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

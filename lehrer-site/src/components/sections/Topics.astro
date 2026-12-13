@@ -1,0 +1,65 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Icon, { type IconName } from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
+
+const topics: { icon: IconName; title: string; text: string }[] = [
+  { icon: "heart", title: "Private Kranken­versicherung", text: "Für Referendariat, Beihilfe, Verbeamtung auf Probe und langfristige Absicherung als Lehrer." },
+  { icon: "shield", title: "Dienst­unfähigkeits­absicherung", text: "Damit du weißt, wie du dein Einkommen absichern kannst, falls du deinen Dienst aus gesundheitlichen Gründen nicht mehr ausüben kannst." },
+  { icon: "scale", title: "Amtshaftpflicht", text: "Damit du verstehst, welche Haftungsrisiken im Lehrerberuf relevant sein können und wie du dich sinnvoll schützt." },
+  { icon: "route", title: "Langfristige Planung", text: "Von der ersten Verbeamtung bis zur Wunschpension: Ich helfe dir, deine Absicherung und finanzielle Strategie sauber aufzubauen." },
+];
+---
+
+<section id="themen" class="section" aria-labelledby="themen-title">
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">Themen</p>
+        <h2 id="themen-title" class="t-h2 mt-5">Berätst du nur zur PKV – oder auch zu anderen Themen?</h2>
+      </div>
+      <div class="prose-stack lg:col-span-6">
+        <p>
+          Die PKV ist für viele Referendare und angehende Beamte der erste große Berührungspunkt. Aber sie ist oft nur ein
+          Teil der gesamten Lehrerabsicherung.
+        </p>
+        <p>
+          Ich bin nicht nur auf die private Krankenversicherung für Referendare und Lehrer spezialisiert, sondern begleite
+          dich auch bei weiteren beamten-, lehramts- und lehrerspezifischen Absicherungsthemen.
+        </p>
+        <p class="text-ink-950">
+          Wenn du möchtest, kannst du bei mir alle relevanten Fragen rund um deine Absicherung, deinen Beamtenstatus und
+          deine langfristige finanzielle Planung klären — angefangen bei der Dienst­unfähigkeits­absicherung bis hin zum
+          Erreichen deiner Wunschpension.
+        </p>
+      </div>
+    </div>
+
+    <ul class="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        topics.map((topic, index) => (
+          <li data-reveal style={`transition-delay:${index * 80}ms`} class="card-line">
+            <Icon name={topic.icon} class="h-7 w-7 text-brand-600" />
+            <h3 class="t-h4 mt-6">{topic.title}</h3>
+            <p class="mt-3">{topic.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-16 grid gap-8 rounded-2xl bg-brand-50 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14">
+      <div class="lg:col-span-7">
+        <h3 class="t-h3">Ein Ansprechpartner für deine Lehrer-Laufbahn</h3>
+        <p class="mt-5">Du musst dir nicht für jedes Thema eine neue Anlaufstelle suchen.</p>
+        <p class="mt-3">
+          Mein Ziel ist, dass du deine Entscheidungen verstehst, sauber vorbereitet bist und langfristig einen
+          Ansprechpartner hast, der deine Situation als Lehrer kennt.
+        </p>
+      </div>
+      <div class="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end lg:text-right">
+        <Button href={leadHref} label="Meine Lehrerabsicherung prüfen lassen" cta="themen" class="w-full sm:w-auto" />
+        <p class="microcopy max-w-sm">Starte mit dem PKV-Klarheitscheck – und entscheide danach, welche Themen für dich zusätzlich relevant sind.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,50 +1,77 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Hero from "@/components/Hero.astro";
-import TrustBar from "@/components/TrustBar.astro";
-import StatusSelector from "@/components/StatusSelector.astro";
-import BeforeAfterSection from "@/components/BeforeAfterSection.astro";
-import RechnerSection from "@/components/RechnerSection.astro";
-import BenefitsSection from "@/components/BenefitsSection.astro";
-import ProcessSection from "@/components/ProcessSection.astro";
-import AdvisorSection from "@/components/AdvisorSection.astro";
-import FaqSection from "@/components/FaqSection.astro";
-import FinalCtaSection from "@/components/FinalCtaSection.astro";
+import Hero from "@/components/sections/Hero.astro";
+import TrustBar from "@/components/sections/TrustBar.astro";
+import Problem from "@/components/sections/Problem.astro";
+import Results from "@/components/sections/Results.astro";
+import Offer from "@/components/sections/Offer.astro";
+import Process from "@/components/sections/Process.astro";
+import Audience from "@/components/sections/Audience.astro";
+import Specialization from "@/components/sections/Specialization.astro";
+import Comparison from "@/components/sections/Comparison.astro";
+import Topics from "@/components/sections/Topics.astro";
+import Risks from "@/components/sections/Risks.astro";
+import About from "@/components/sections/About.astro";
+import LeadForm from "@/components/sections/LeadForm.astro";
+import Faq from "@/components/sections/Faq.astro";
+import Objections from "@/components/sections/Objections.astro";
+import Video from "@/components/sections/Video.astro";
+import FinalCta from "@/components/sections/FinalCta.astro";
+import LegalNote from "@/components/sections/LegalNote.astro";
+import StickyCta from "@/components/StickyCta.astro";
+import { faqs } from "@/lib/faq";
 
-const pageTitle = "PKV für Lehrer & Referendare – Beratung mit Klarheit";
+const pageTitle = "PKV für Referendare & Lehrer: Kostenloser Klarheitscheck";
 const pageDescription =
-  "PKV für Lehrer, Referendare und Lehramtsanwärter: Verstehe Beihilfe, Tarife und Gesundheitsfragen. Persönliche Beratung ohne Verkaufsdruck.";
+  "PKV fürs Referendariat oder die Verbeamtung? Beihilfe, Gesundheitsfragen und Tarife verständlich eingeordnet – im kostenlosen Klarheitscheck ohne Verkaufsdruck.";
 const canonicalUrl = new URL("/", Astro.site).toString();
 
-const webPageSchema = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Die passende PKV fürs Lehramt. Weniger Recherche. Mehr Klarheit.",
-  description: pageDescription,
-  inLanguage: "de-DE",
-  url: canonicalUrl,
-  isPartOf: { "@type": "WebSite", name: "PKV für Lehrer – Fabio Rumpf", url: canonicalUrl },
-};
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [{ "@type": "ListItem", position: 1, name: "Startseite", item: canonicalUrl }],
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: "de-DE",
+      isPartOf: { "@type": "WebSite", name: "PKV-Kompass Lehrer", url: canonicalUrl },
+      author: { "@type": "Person", name: "Fabio Rumpf", jobTitle: "Versicherungsmakler", url: "https://fr-makler.de/ueber-mich/" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer.join(" ").replace(/\u00ad/g, "") },
+      })),
+    },
+  ],
 };
 ---
 
 <Layout title={pageTitle} description={pageDescription} fullTitle>
   <Hero />
   <TrustBar />
-  <StatusSelector />
-  <BeforeAfterSection />
-  <RechnerSection />
-  <BenefitsSection />
-  <ProcessSection />
-  <AdvisorSection />
-  <FaqSection />
-  <FinalCtaSection />
+  <Problem />
+  <Results />
+  <Offer />
+  <Process />
+  <Audience />
+  <Specialization />
+  <Comparison />
+  <Topics />
+  <Risks />
+  <About />
+  <LeadForm />
+  <Faq />
+  <Objections />
+  <Video />
+  <FinalCta />
+  <LegalNote />
+  <StickyCta />
 </Layout>
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(webPageSchema)} />
-<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />

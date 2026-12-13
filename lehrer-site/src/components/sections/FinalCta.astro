@@ -1,0 +1,26 @@
+---
+import Button from "@/components/ui/Button.astro";
+import { leadHref } from "@/lib/site";
+---
+
+<section id="final-cta" class="on-dark inset-panel bg-brand-800 text-[var(--text-quaternary)]" aria-labelledby="final-title">
+  <div class="container-x section text-center">
+    <div class="mx-auto max-w-[48.5rem]">
+      <p class="eyebrow">Erst Klarheit, dann Entscheidung</p>
+      <h2 id="final-title" class="t-h2 mt-5 !text-white">Triff deine PKV-Entscheidung nicht aus Unsicherheit.</h2>
+      <div class="t-lead prose-stack mx-auto mt-8 max-w-2xl">
+        <p>
+          Die private Krankenversicherung ist eine wichtige Entscheidung für deine Beamtenlaufbahn. Du musst sie nicht
+          überstürzt treffen.
+        </p>
+        <p>Und du musst dich auch nicht allein durch Tarife, Beihilfe-Regelungen und Gesundheitsfragen kämpfen.</p>
+        <p class="text-white">Wenn du Klarheit möchtest, lass uns deine Situation gemeinsam anschauen.</p>
+      </div>
+      <p class="mt-10 font-serif text-2xl font-semibold text-white">Kostenlos. Unverbindlich. Verständlich.</p>
+      <div class="mt-8 flex flex-col items-center gap-3">
+        <Button href={leadHref} label="Kostenlosen PKV-Klarheitscheck sichern" variant="light" cta="final" class="w-full sm:w-auto" />
+        <p class="microcopy">Erst Klarheit, dann Entscheidung.</p>
+      </div>
+    </div>
+  </div>
+</section>

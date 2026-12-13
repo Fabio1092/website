@@ -1,0 +1,64 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
+
+const shows = ["Monatsbeiträge", "Tarifnamen", "einzelne Leistungsmerkmale", "oberflächliche Vergleiche", "scheinbar günstige Optionen"];
+const needs = [
+  "Passt der Tarif zu deinem Beamtenstatus?",
+  "Wie werden Gesundheitsangaben bewertet?",
+  "Welche Leistungen fehlen im Detail?",
+  "Welche Rolle spielt Beihilfeergänzung?",
+  "Was passiert bei Angestelltenverhältnis und späterer Verbeamtung?",
+  "Wie sieht eine langfristige Beitragsstrategie aus?",
+  "Welche Gesellschaft passt zu deiner Gesundheitshistorie?",
+];
+---
+
+<section id="vergleichsrechner" class="section bg-brand-50" aria-labelledby="vergleich-title">
+  <div class="container-x">
+    <div class="mx-auto max-w-[44rem] text-center">
+      <p class="eyebrow">Vergleichsrechner</p>
+      <h2 id="vergleich-title" class="t-h2 mt-5">Warum ein Vergleichsrechner allein nicht reicht</h2>
+      <p class="t-lead mt-6">
+        Ein Vergleichsrechner kann dir Beiträge anzeigen. Aber er beantwortet dir nicht die wirklich wichtigen Fragen hinter
+        deiner Entscheidung.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-4 lg:grid-cols-12">
+      <div class="rounded-2xl bg-white p-7 sm:p-10 lg:col-span-5">
+        <h3 class="t-h4">Was ein Rechner dir zeigt</h3>
+        <ul class="mt-6 border-t border-black/20">
+          {
+            shows.map((item) => (
+              <li class="flex items-center gap-3 border-b border-black/20 py-4">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-black/30" aria-hidden="true" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="on-dark rounded-2xl bg-brand-800 p-7 text-white sm:p-10 lg:col-span-7">
+        <h3 class="t-h4 !text-white">Was du wirklich wissen musst</h3>
+        <ul class="mt-6 border-t border-white/20">
+          {
+            needs.map((item) => (
+              <li class="flex items-start gap-3 border-b border-white/20 py-4">
+                <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-gold-300" strokeWidth={2} />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-3xl text-center">
+      <p class="t-h3">Der günstigste Tarif kann langfristig teuer werden, wenn er an der falschen Stelle spart.</p>
+      <p class="mt-5">Deshalb bekommst du bei mir keine reine Beitragsliste, sondern eine verständliche Einordnung.</p>
+      <Button href={leadHref} label="Tarife richtig einordnen lassen" cta="vergleichsrechner" class="mt-8 w-full sm:w-auto" />
+    </div>
+  </div>
+</section>
