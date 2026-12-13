@@ -148,6 +148,11 @@
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
   }
+  /* brand-500 is too close to the petrol surfaces – use gold there so keyboard focus stays visible. */
+  .on-dark :focus-visible,
+  #site-header[data-scrolled="false"] :focus-visible {
+    outline-color: var(--gold-300);
+  }
 
   [data-reveal] {
     opacity: 0;

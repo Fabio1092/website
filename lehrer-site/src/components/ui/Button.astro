@@ -30,4 +30,5 @@ const external = Astro.props.external ?? /^https?:\/\//.test(href);
     <span aria-hidden="true">{label}</span>
   </span>
   {icon !== "none" && <Icon name={icon} />}
+  {external && <span class="sr-only">(öffnet in neuem Tab)</span>}
 </a>
