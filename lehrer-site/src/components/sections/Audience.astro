@@ -4,12 +4,11 @@ import Icon, { type IconName } from "@/components/ui/Icon.astro";
 import { leadHref } from "@/lib/site";
 
 const groups: { icon: IconName; title: string; text: string }[] = [
-  { icon: "graduation", title: "Du studierst noch Lehramt", text: "Du möchtest frühzeitig verstehen, wann die PKV für dich relevant wird und wie du dich vorbereiten kannst." },
-  { icon: "route", title: "Du startest bald ins Referendariat", text: "Du brauchst Orientierung, weil jetzt plötzlich PKV, Beihilfe und Gesundheitsfragen konkret werden." },
-  { icon: "search", title: "Du bist bereits im Referendariat", text: "Du möchtest prüfen, ob deine aktuelle Lösung wirklich zu dir passt oder ob du Angebote besser einordnen solltest." },
-  { icon: "briefcase", title: "Du bist angestellter Lehrer", text: "Du möchtest wissen, was bei einer späteren Verbeamtung wichtig wird und wie du dich sinnvoll vorbereitest." },
-  { icon: "clock", title: "Du stehst kurz vor der Verbeamtung", text: "Du willst keine übereilte Entscheidung treffen und deine Absicherung langfristig sauber aufstellen." },
-  { icon: "shield", title: "Du bist bereits verbeamtet", text: "Du möchtest deine bestehende Absicherung prüfen lassen oder weitere Themen wie Dienstunfähigkeit, Amtshaftpflicht oder Pension strukturieren." },
+  { icon: "graduation", title: "Lehramtsstudenten", text: "Wenn du dich frühzeitig auf Referendariat, Beihilfe und mögliche PKV-Fragen vorbereiten möchtest." },
+  { icon: "route", title: "Referendare und Lehramtsanwärter", text: "Wenn du vor der Entscheidung stehst, welche private Krankenversicherung zu deiner Situation passt." },
+  { icon: "clock", title: "Angehende Beamte", text: "Wenn deine Verbeamtung bevorsteht und du deine Absicherung sauber planen möchtest." },
+  { icon: "briefcase", title: "Angestellte Lehrer", text: "Wenn du prüfen möchtest, welche Möglichkeiten langfristig für dich relevant sein können." },
+  { icon: "shield", title: "Verbeamtete Lehrer", text: "Wenn du bestehende Absicherung, Beihilfe und PKV-Angebote einordnen möchtest." },
 ];
 ---
 
@@ -18,27 +17,29 @@ const groups: { icon: IconName; title: string; text: string }[] = [
     <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
       <div class="lg:col-span-7">
         <p class="eyebrow">Für wen</p>
-        <h2 id="zielgruppen-title" class="t-h2 mt-5">Für wen ist die Beratung geeignet?</h2>
+        <h2 id="zielgruppen-title" class="t-h2 mt-5">Für wen ist die PKV-Erstanalyse geeignet?</h2>
       </div>
-      <p class="lg:col-span-5">Die PKV-Erstanalyse ist besonders geeignet, wenn du dich in einer dieser Situationen wiederfindest:</p>
+      <p class="t-lead lg:col-span-5">Für jede Station deiner Lehrer-Laufbahn – vom Studium bis zur Verbeamtung auf Lebenszeit.</p>
     </div>
 
-    <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       {
         groups.map((group, index) => (
-          <li data-reveal style={`transition-delay:${(index % 3) * 80}ms`} class="flex flex-col rounded-xl bg-white p-7 sm:p-8">
-            <span class="flex h-12 w-12 items-center justify-center rounded-full border border-brand-800/20 text-brand-700">
+          <li data-reveal style={`transition-delay:${index * 70}ms`} class="flex items-start gap-4 rounded-xl bg-white p-5 sm:flex-col sm:gap-0 sm:p-6">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand-800/20 text-brand-700 sm:h-12 sm:w-12">
               <Icon name={group.icon} class="h-6 w-6" />
             </span>
-            <h3 class="t-h4 mt-8">{group.title}</h3>
-            <p class="mt-3">{group.text}</p>
+            <div class="min-w-0">
+              <h3 class="t-h4 hyphens-auto !text-[19px] sm:mt-5">{group.title}</h3>
+              <p class="mt-1.5 text-[15px] leading-relaxed sm:mt-2">{group.text}</p>
+            </div>
           </li>
         ))
       }
     </ul>
 
     <div class="mt-12">
-      <Button href={leadHref} label="Meine Situation prüfen lassen" cta="zielgruppen" class="w-full sm:w-auto" />
+      <Button href={leadHref} label="Meine PKV-Situation prüfen lassen" variant="outline" cta="zielgruppen" class="w-full sm:w-auto" />
     </div>
   </div>
 </section>

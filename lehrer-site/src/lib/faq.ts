@@ -17,44 +17,53 @@ export const faqs: Faq[] = [
     question: "Für wen ist die PKV-Erstanalyse geeignet?",
     answer: [
       "Die PKV-Erstanalyse ist geeignet für Lehramtsstudenten, Referendare, Lehramtsanwärter, angestellte Lehrer, angehende Beamte und bereits verbeamtete Lehrer.",
-      "Besonders sinnvoll ist er, wenn du vor dem Referendariat, vor der Verbeamtung oder vor einer PKV-Entscheidung stehst.",
+      "Besonders sinnvoll ist sie, wenn du vor dem Referendariat, vor der Verbeamtung oder vor einer PKV-Entscheidung stehst.",
     ],
   },
   {
     question: "Muss ich schon ein PKV-Angebot haben?",
     answer: [
       "Nein.",
-      "Du kannst die PKV-Erstanalyse nutzen, wenn du ganz am Anfang stehst und erstmal verstehen möchtest, worauf es ankommt. Wenn du bereits ein oder mehrere Angebote hast, können wir diese gemeinsam einordnen.",
+      "Du kannst die PKV-Erstanalyse nutzen, wenn du ganz am Anfang stehst und erst einmal verstehen möchtest, worauf es ankommt.",
+      "Wenn du bereits ein oder mehrere Angebote hast, können wir diese gemeinsam einordnen.",
     ],
   },
   {
     question: "Geht es im Gespräch nur um den günstigsten Tarif?",
     answer: [
       "Nein.",
-      "Der Beitrag ist wichtig, aber nicht der einzige entscheidende Punkt. Wir schauen auch auf Leistungen, Gesundheitsfragen, Beihilfe, Bedingungen, langfristige Entwicklung und deine persönliche Situation.",
-      "Nicht der billigste Tarif zählt. Sondern der passende.",
+      "Der Beitrag ist wichtig, aber nicht der einzige entscheidende Punkt.",
+      "Wir schauen auch auf Leistungen, Gesundheitsfragen, Beihilfe, Bedingungen, langfristige Entwicklung und deine persönliche Situation.",
+      "Nicht der billigste Tarif zählt, sondern eine passende Lösung.",
     ],
   },
   {
     question: "Was passiert, wenn ich gesundheitliche Themen habe?",
     answer: [
       "Dann ist es besonders wichtig, sauber vorzugehen.",
-      "Je nach Situation kann eine anonyme Risikovoranfrage sinnvoll sein, bevor du einen offiziellen Antrag stellst. In der PKV-Erstanalyse besprechen wir, worauf du achten solltest und welcher nächste Schritt sinnvoll sein kann.",
+      "Je nach Situation kann eine anonyme Risikovoranfrage sinnvoll sein, bevor du einen offiziellen Antrag stellst.",
+      "In der PKV-Erstanalyse besprechen wir, worauf du achten solltest und welcher nächste Schritt sinnvoll sein kann.",
     ],
   },
   {
     question: "Was ist eine anonyme Risikovoranfrage?",
     answer: [
       "Bei einer anonymen Risikovoranfrage wird vorab geprüft, wie Versicherer bestimmte gesundheitliche Angaben einschätzen könnten — ohne direkt einen verbindlichen Antrag zu stellen.",
-      "Das kann helfen, Risiken besser einzuschätzen und unnötige Fehler zu vermeiden. Ob das in deinem Fall sinnvoll ist, hängt von deiner persönlichen Situation ab.",
+      "Das kann helfen, Risiken besser einzuschätzen und unnötige Fehler zu vermeiden.",
+      "Ob das in deinem Fall sinnvoll ist, hängt von deiner persönlichen Situation ab.",
     ],
   },
   {
     question: "Was ist Beihilfe?",
     answer: [
       "Beihilfe ist die finanzielle Unterstützung deines Dienstherrn zu bestimmten Krankheitskosten.",
-      "Als Beamter oder Beamtenanwärter versicherst du in der privaten Krankenversicherung meist nur den Teil, der nicht über die Beihilfe abgedeckt ist. Wie hoch dein Beihilfeanspruch ist und worauf du achten solltest, hängt unter anderem von deinem Bundesland und deinem Status ab.",
+      "Als Beamter oder Beamtenanwärter versicherst du in der privaten Krankenversicherung meist nur den Teil, der nicht über die Beihilfe abgedeckt ist.",
+      "Wie hoch dein Beihilfeanspruch ist und worauf du achten solltest, hängt unter anderem von deinem Bundesland und deinem Status ab.",
     ],
+  },
+  {
+    question: "Muss ich mich in der PKV-Erstanalyse entscheiden?",
+    answer: ["Nein.", "Die PKV-Erstanalyse soll dir eine fachliche Orientierung geben.", "Du entscheidest danach in Ruhe, ob und wie du weitermachen möchtest."],
   },
   {
     question: "Brauche ich als Referendar eine private Krankenversicherung?",
@@ -104,9 +113,5 @@ export const faqs: Faq[] = [
       "Ja.",
       "Die PKV-Erstanalyse kann online oder telefonisch stattfinden. Du brauchst dafür nur einen ruhigen Moment und deine wichtigsten Fragen.",
     ],
-  },
-  {
-    question: "Muss ich mich im Gespräch entscheiden?",
-    answer: ["Nein.", "Die PKV-Erstanalyse soll dir Orientierung geben. Du entscheidest danach in Ruhe, ob und wie du weitermachen möchtest."],
   },
 ];

@@ -8,10 +8,11 @@ import portrait from "@/assets/images/fabio-1-48.jpg";
 
 const badges: { icon: IconName; label: string }[] = [
   { icon: "scale", label: "Freier Versicherungsmakler" },
-  { icon: "graduation", label: "Spezialisiert auf Lehrer & angehende Beamte" },
-  { icon: "shield", label: "PKV, Beihilfe, Dienstunfähigkeit & Amtshaftpflicht" },
-  { icon: "phone", label: "Online oder telefonisch" },
-  { icon: "heart", label: "Ohne Verkaufsdruck" },
+  { icon: "graduation", label: "Spezialisiert auf Lehrer & Referendare" },
+  { icon: "shield", label: "PKV, Beihilfe & Gesundheitsfragen" },
+  { icon: "phone", label: "Online oder telefonisch möglich" },
+  { icon: "chat", label: "Kostenloses Erstgespräch" },
+  { icon: "heart", label: "Keine Tarifentscheidung im Erstgespräch" },
 ];
 ---
 
@@ -43,13 +44,22 @@ const badges: { icon: IconName; label: string }[] = [
 
     <div class="lg:col-span-6 lg:col-start-7">
       <p class="eyebrow">Über mich</p>
-      <h2 id="about-title" class="t-h2 mt-5">Ich bin freier Versicherungsmakler — und auf deiner Seite.</h2>
+      <h2 id="about-title" class="t-h2 mt-5">Spezialisierte Beratung für Lehrer, Referendare und angehende Beamte</h2>
       <p class="t-lead mt-6 text-ink-950">
-        Ich begleite angehende Referendare, Lehramtsanwärter und Lehrer dabei, ihre private Krankenversicherung und weitere
-        Lehrerabsicherungen verständlich, sauber und langfristig sinnvoll aufzubauen.
+        Als freier Versicherungsmakler unterstütze ich Lehrer, Referendare und angehende Beamte dabei, ihre private
+        Krankenversicherung und weitere Absicherungsthemen fachlich einzuordnen.
       </p>
+      <p class="mt-4">
+        Dabei geht es nicht um eine schnelle Tarifentscheidung, sondern um eine saubere Prüfung deiner persönlichen Situation.
+      </p>
+      <a href="#bewertungen" class="mt-6 inline-flex min-h-11 items-center gap-3 text-ink-950">
+        <span class="flex items-center gap-0.5 text-gold-500" aria-hidden="true">
+          {Array.from({ length: 5 }).map(() => <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" /></svg>)}
+        </span>
+        <span class="text-[15px]"><span class="font-semibold">5,0</span> aus über 40 Google-Bewertungen</span>
+      </a>
 
-      <ul class="mt-8 flex flex-wrap gap-2.5" aria-label="Darauf kannst du dich verlassen">
+      <ul class="mt-6 flex flex-wrap gap-2.5" aria-label="Darauf kannst du dich verlassen">
         {
           badges.map((badge) => (
             <li class="inline-flex items-center gap-2.5 rounded-full border border-brand-800/15 bg-brand-50 px-4 py-2 text-[15px] font-medium text-ink-950">
@@ -61,6 +71,10 @@ const badges: { icon: IconName; label: string }[] = [
       </ul>
 
       <Disclosure summary="Mehr über meinen Ansatz" class="mt-8">
+        <p>
+          Ich begleite angehende Referendare, Lehramtsanwärter und Lehrer dabei, ihre private Krankenversicherung und weitere
+          Lehrerabsicherungen verständlich, sauber und langfristig sinnvoll aufzubauen.
+        </p>
         <p>
           Als freier Versicherungsmakler bin ich nicht an eine einzelne Gesellschaft gebunden. Das bedeutet: Ich kann
           verschiedene Anbieter, Tarife und Bedingungen für dich einordnen und dir transparent zeigen, worauf du achten

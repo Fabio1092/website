@@ -10,24 +10,24 @@ const lights: { tone: string; dot: string; icon: IconName; label: string; title:
     dot: "bg-success-500",
     icon: "check",
     label: "Grün",
-    title: "Unauffällig",
-    text: "Keine relevanten Themen bekannt – die Angaben trotzdem sorgfältig und vollständig machen.",
+    title: "Unauffällige Gesundheitshistorie",
+    text: "Normale Prüfung möglich – die Angaben trotzdem sorgfältig und vollständig machen.",
   },
   {
     tone: "border-gold-500",
     dot: "bg-gold-500",
-    icon: "search",
+    icon: "file",
     label: "Gelb",
     title: "Klärungsbedarf",
-    text: "Einzelne Behandlungen oder offene Fragen – Unterlagen sichten und Gesundheitsfragen genau lesen.",
+    text: "Unterlagen und Angaben sollten sauber vorbereitet werden, etwa bei einzelnen Behandlungen oder offenen Fragen.",
   },
   {
     tone: "border-danger-500",
     dot: "bg-danger-500",
-    icon: "alert",
+    icon: "search",
     label: "Rot",
-    title: "Vorerkrankungen / Unsicherheit",
-    text: "Vor einem Antrag kann eine anonyme Risikovoranfrage sinnvoll sein.",
+    title: "Vorerkrankungen oder Unsicherheit",
+    text: "Eine anonyme Risikovoranfrage kann sinnvoll sein – bevor du einen offiziellen Antrag stellst.",
   },
 ];
 ---
@@ -35,9 +35,12 @@ const lights: { tone: string; dot: string; icon: IconName; label: string; title:
 <section id="gesundheitsfragen" class="section bg-brand-50" aria-labelledby="gesundheit-title">
   <div class="container-x">
     <div class="max-w-3xl">
-      <p class="eyebrow">Gesundheitsfragen</p>
-      <h2 id="gesundheit-title" class="t-h2 mt-5">Wo stehst du bei den Gesundheitsfragen?</h2>
-      <p class="t-lead mt-6">Gesundheitsangaben gehören zu den wichtigsten Punkten deines PKV-Antrags.</p>
+      <p class="eyebrow">Gesundheit</p>
+      <h2 id="gesundheit-title" class="t-h2 mt-5">Gesundheitsfragen sauber vorbereiten</h2>
+      <p class="t-lead mt-6">
+        Gesundheitliche Themen bedeuten nicht automatisch, dass eine PKV nicht möglich ist. Wichtig ist aber, dass Angaben
+        sorgfältig vorbereitet und mögliche Risiken vorab eingeordnet werden.
+      </p>
     </div>
 
     <ul class="mt-12 grid gap-4 md:grid-cols-3">
@@ -61,8 +64,9 @@ const lights: { tone: string; dot: string; icon: IconName; label: string; title:
       <p class="t-h4 !text-white xl:col-span-7">
         Wichtig ist nicht, ob es Gesundheitsthemen gibt. Wichtig ist, dass du sauber und strategisch damit umgehst.
       </p>
-      <div class="xl:col-span-5 xl:text-right">
-        <Button href={leadHref} label="Gesundheitsfragen sauber vorbereiten" variant="light" cta="gesundheitsfragen" class="w-full sm:w-auto" />
+      <div class="flex flex-col gap-3 xl:col-span-5 xl:items-end xl:text-right">
+        <Button href={leadHref} label="Gesundheitsfragen vorbereiten lassen" variant="light" cta="gesundheitsfragen" class="w-full sm:w-auto" />
+        <p class="microcopy">Bitte stelle keinen offiziellen Antrag, bevor unklare Gesundheitsthemen geprüft wurden.</p>
       </div>
     </div>
   </div>

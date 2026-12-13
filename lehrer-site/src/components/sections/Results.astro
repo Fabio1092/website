@@ -4,28 +4,24 @@ import { leadHref } from "@/lib/site";
 
 const results = [
   {
-    title: "Deinen aktuellen Status",
-    text: "Wir schauen, ob du noch studierst, bald ins Referendariat startest, bereits im Referendariat bist, angestellt arbeitest oder vor der Verbeamtung stehst.",
+    title: "Deinen Status",
+    text: "Ob Studium, Referendariat, Angestelltenverhältnis oder Verbeamtung — wir ordnen ein, was für deine Situation relevant ist.",
   },
   {
-    title: "PKV und Beihilfe",
-    text: "Du verstehst, wie Beihilfe und private Krankenversicherung zusammenspielen und worauf du je nach Bundesland achten solltest.",
+    title: "Deine Beihilfe",
+    text: "Du verstehst, welche Rolle Bundesland, Beamtenstatus und Beihilfeanspruch spielen.",
   },
   {
-    title: "Gesundheitsfragen",
-    text: "Wir besprechen, warum saubere Gesundheitsangaben wichtig sind und wann eine anonyme Risikovoranfrage sinnvoll sein kann.",
+    title: "Deine Gesundheits\u00adfragen",
+    text: "Du weißt, ob gesundheitliche Themen vorbereitet werden sollten und ob eine anonyme Risikovoranfrage sinnvoll sein kann.",
   },
   {
-    title: "Tarifvergleich",
-    text: "Du lernst, warum nicht nur der Beitrag zählt, sondern auch Leistungen, Bedingungen, Beitragsentwicklung und langfristige Passung.",
-  },
-  {
-    title: "Lehrerabsicherung insgesamt",
-    text: "Wir schauen, ob neben der PKV auch Themen wie Dienstunfähigkeit, Amtshaftpflicht oder langfristige Planung für dich relevant sind.",
+    title: "Deine PKV-Angebote",
+    text: "Falls du bereits Angebote hast, kannst du sie besser einordnen und gezielter vergleichen.",
   },
   {
     title: "Deinen nächsten Schritt",
-    text: "Am Ende weißt du, ob du bereits handeln solltest oder ob es sinnvoll ist, erst weitere Informationen zu sammeln.",
+    text: "Du bekommst eine fachliche Einschätzung, was als Nächstes sinnvoll ist — ohne Entscheidungsdruck.",
   },
 ];
 ---
@@ -35,29 +31,28 @@ const results = [
     <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
       <div class="lg:col-span-7">
         <p class="eyebrow">Dein Ergebnis</p>
-        <h2 id="ergebnis-title" class="t-h2 mt-5">Was du nach der PKV-Erstanalyse besser verstehst</h2>
+        <h2 id="ergebnis-title" class="t-h2 mt-5">Was du nach der PKV-Erstanalyse besser einordnen kannst</h2>
       </div>
       <p class="t-lead lg:col-span-5">
-        Keine unübersichtliche Tarifliste, sondern ein klarer Überblick: worauf es bei deiner PKV wirklich ankommt — und welche
-        nächsten Schritte für dich sinnvoll sind.
+        Keine unübersichtliche Tarifliste, sondern eine verständliche Orientierung: worauf es bei deiner PKV ankommt — und
+        welcher nächste Schritt für dich sinnvoll ist.
       </p>
     </div>
 
-    <h3 class="eyebrow mt-16 !font-sans !text-ink-950">Du bekommst einen Überblick über:</h3>
-    <ul class="mt-8 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
       {
         results.map((result, index) => (
-          <li data-reveal style={`transition-delay:${(index % 3) * 80}ms`} class="card-line">
+          <li data-reveal style={`transition-delay:${index * 70}ms`} class="card-line">
             <span class="font-serif text-[15px] font-semibold tabular-nums text-brand-600">{String(index + 1).padStart(2, "0")}</span>
-            <h4 class="t-h4 mt-3">{result.title}</h4>
-            <p class="mt-3">{result.text}</p>
+            <h3 class="t-h4 mt-3">{result.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed">{result.text}</p>
           </li>
         ))
       }
     </ul>
 
     <div class="mt-14">
-      <Button href={leadHref} label="PKV-Erstanalyse anfragen" cta="ergebnis" class="w-full sm:w-auto" />
+      <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" cta="ergebnis" class="w-full sm:w-auto" />
     </div>
   </div>
 </section>

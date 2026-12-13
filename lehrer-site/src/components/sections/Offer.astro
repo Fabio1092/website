@@ -15,6 +15,12 @@ const topics = [
   "sinnvolle nächste Schritte",
   "weitere Absicherungsthemen für Lehrer",
 ];
+const facts = [
+  "Kein Verkaufsgespräch mit Entscheidungsdruck",
+  "Nicht nur der günstigste Tarif",
+  "Status, Beihilfe, Gesundheit, Tariflogik & Planung",
+  "Konkrete Empfehlung erst nach individueller Prüfung",
+];
 const outcomes = [
   "Du triffst keine Entscheidung aus Unsicherheit.",
   "Du verstehst die wichtigsten Zusammenhänge.",
@@ -28,14 +34,23 @@ const outcomes = [
     <div class="lg:col-span-7">
       <p class="eyebrow">Das Angebot</p>
       <h2 id="offer-title" class="t-h2 mt-5 !text-white">Die kostenlose PKV-Erstanalyse für Referendare und Lehrer</h2>
-      <p class="t-lead mt-6">
-        Die PKV-Erstanalyse ist für dich geeignet, wenn du vor einer PKV-Entscheidung stehst oder bestehende Angebote besser
-        einordnen möchtest.
+      <p class="t-lead mt-6 text-white">
+        Die PKV-Erstanalyse ist ein kostenloses und unverbindliches Erstgespräch, in dem deine persönliche Ausgangssituation
+        fachlich eingeordnet wird.
       </p>
-      <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[15px] text-white">
-        <svg viewBox="0 0 24 24" class="h-4 w-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-        Kein vorschneller Tarifverkauf – sondern deine Situation verstehen und eine fachliche Ersteinschätzung.
+      <p class="mt-4">
+        Sie ist für dich geeignet, wenn du vor einer PKV-Entscheidung stehst oder bestehende Angebote besser einordnen möchtest.
       </p>
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label="Was die PKV-Erstanalyse ausmacht">
+        {
+          facts.map((fact) => (
+            <li class="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 text-[14px] text-white">
+              <Icon name="check" class="h-3.5 w-3.5 text-gold-300" strokeWidth={2.5} />
+              {fact}
+            </li>
+          ))
+        }
+      </ul>
 
       <h3 class="t-h4 mt-12 !text-white">Im Gespräch schauen wir auf:</h3>
       <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
@@ -56,7 +71,7 @@ const outcomes = [
     </div>
 
     <div class="lg:col-span-5">
-      <div class="overflow-hidden rounded-b-2xl rounded-t-[12.5rem]">
+      <div class="hidden overflow-hidden rounded-b-2xl rounded-t-[12.5rem] lg:block">
         <Image
           src={desk}
           alt="Schreibtisch mit Notizbuch und Unterlagen – Vorbereitung auf die PKV-Erstanalyse"
@@ -66,7 +81,7 @@ const outcomes = [
           loading="lazy"
         />
       </div>
-      <div class="mt-8 rounded-xl border border-white/20 p-6 sm:p-7">
+      <div class="rounded-xl border border-white/20 p-6 sm:p-7 lg:mt-8">
         <p class="eyebrow">Für dich bedeutet das</p>
         <ul class="mt-4 space-y-3">
           {outcomes.map((item) => <li class="text-white">{item}</li>)}

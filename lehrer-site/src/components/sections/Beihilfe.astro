@@ -7,19 +7,23 @@ import { leadHref } from "@/lib/site";
 <section id="beihilfe" class="section" aria-labelledby="beihilfe-title">
   <div class="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
     <div class="lg:col-span-5">
-      <p class="eyebrow">Beihilfe kurz erklärt</p>
-      <h2 id="beihilfe-title" class="t-h2 mt-5">Zwei Partner teilen sich deine Gesundheitskosten</h2>
+      <p class="eyebrow">Beihilfe</p>
+      <h2 id="beihilfe-title" class="t-h2 mt-5">Beihilfe einfach erklärt</h2>
       <p class="t-lead mt-6">
-        Einen Teil übernimmt dein Dienstherr über die Beihilfe, den Rest sicherst du über deinen eigenen PKV-Tarif ab.
+        Als Beamter oder Beamtenanwärter übernimmt dein Dienstherr über die Beihilfe einen Teil bestimmter Krankheitskosten.
+        Die private Krankenversicherung sichert in der Regel den verbleibenden Teil ab.
       </p>
-      <Button href={leadHref} label="Beihilfe verständlich erklärt bekommen" variant="outline" cta="beihilfe" class="mt-8 w-full sm:w-auto" />
+      <div class="mt-8 flex flex-col items-start gap-3">
+        <Button href={leadHref} label="Beihilfe-Situation einordnen lassen" variant="outline" cta="beihilfe" class="w-full sm:w-auto" />
+        <p class="microcopy">Dein Anspruch hängt unter anderem von Bundesland, Status und persönlicher Situation ab.</p>
+      </div>
     </div>
 
     {/* Explainer graphic: one bill, split into two shares. Deliberately without percentages – they differ individually. */}
     <figure class="rounded-2xl border border-black/10 bg-white p-6 sm:p-8 lg:col-span-7" aria-labelledby="beihilfe-caption">
       <div class="flex items-center gap-3">
         <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-700"><Icon name="file" class="h-5 w-5" /></span>
-        <p class="font-semibold text-ink-950">Deine Arzt- oder Klinikrechnung</p>
+        <p class="font-semibold text-ink-950">Deine Gesundheitskosten</p>
       </div>
 
       <div class="mt-6 flex h-14 overflow-hidden rounded-lg" aria-hidden="true">
@@ -46,8 +50,8 @@ import { leadHref } from "@/lib/site";
       </div>
 
       <figcaption id="beihilfe-caption" class="mt-6 flex items-start gap-3 border-t border-black/10 pt-5 text-[15px] leading-relaxed">
-        <Icon name="alert" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
-        <span>Wie hoch dein Beihilfeanteil ist, hängt von deinem Status, deinem Bundesland und deiner persönlichen Situation ab.</span>
+        <Icon name="info" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+        <span>Wie hoch dein Beihilfeanspruch ist, hängt unter anderem von deinem Bundesland, deinem Beamtenstatus und deiner persönlichen Situation ab.</span>
       </figcaption>
     </figure>
   </div>

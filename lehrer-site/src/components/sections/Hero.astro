@@ -7,6 +7,7 @@ import { leadHref } from "@/lib/site";
 import classroom from "@/assets/images/klassenzimmer.jpg";
 import portrait from "@/assets/images/fabio-portrait.jpg";
 
+const stars = Array.from({ length: 5 });
 const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen", "Freier Versicherungsmakler", "Ohne Verkaufsdruck"];
 ---
 
@@ -52,14 +53,23 @@ const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen",
         deinem Status, deiner Beihilfe, deinen Gesundheitsangaben und deiner langfristigen Planung passt.
       </p>
       <div class="mt-5 flex flex-col items-start gap-3 sm:mt-8 sm:gap-4">
-        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-          <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" variant="light" cta="hero" class="w-full [text-shadow:none] sm:w-auto" />
-          <Button href="#problem" label="Erst informieren, dann entscheiden" variant="outline-light" icon="none" cta="hero-info" class="w-full [text-shadow:none] sm:w-auto" />
-        </div>
+        <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" variant="light" cta="hero" class="w-full [text-shadow:none] sm:w-auto" />
         <p class="microcopy text-white/85">Kostenlos &amp; unverbindlich. Online oder telefonisch möglich.</p>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <a href="#bewertungen" class="inline-flex min-h-11 items-center gap-2.5 text-[15px] text-white">
+            <span class="flex items-center gap-0.5 text-gold-300" aria-hidden="true">
+              {stars.map(() => <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" /></svg>)}
+            </span>
+            <span><span class="font-semibold">5,0</span> aus über 40 Google-Bewertungen</span>
+          </a>
+          <a href="#problem" data-cta="hero-info" class="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            Erst informieren, dann entscheiden
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg>
+          </a>
+        </div>
       </div>
 
-      <ul class="mt-8 flex flex-wrap gap-2" aria-label="Was dich erwartet">
+      <ul class="mt-5 flex flex-wrap gap-2" aria-label="Was dich erwartet">
         {
           trust.map((item) => (
             <li class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-3 py-1.5 text-[14px] text-white">

@@ -4,10 +4,9 @@ import Icon, { type IconName } from "@/components/ui/Icon.astro";
 import { leadHref } from "@/lib/site";
 
 const steps: { icon: IconName; title: string; text: string }[] = [
-  { icon: "calendar", title: "Kurze Anfrage", text: "Du buchst deinen Termin und beantwortest vorab ein paar kurze Fragen zu Status, Bundesland, Zeitraum und Themen." },
-  { icon: "chat", title: "Persönliches Gespräch", text: "Wir schauen gemeinsam auf deine Ausgangslage – du kannst alle Fragen stellen, die dich beschäftigen." },
-  { icon: "compass", title: "Klare Einordnung", text: "Du erfährst, worauf du achten solltest, welche Fehler du vermeidest und was als Nächstes sinnvoll ist." },
-  { icon: "flag", title: "In Ruhe entscheiden", text: "Nach dem Gespräch entscheidest du selbst, ob und wie du weitermachen möchtest." },
+  { icon: "calendar", title: "Anfrage senden", text: "Du wählst einen Termin und beantwortest ein paar kurze Fragen zu deiner Situation." },
+  { icon: "chat", title: "Situation besprechen", text: "Wir schauen gemeinsam auf Status, Beihilfe, Gesundheit und mögliche Angebote." },
+  { icon: "flag", title: "Nächsten Schritt kennen", text: "Du bekommst eine fachliche Einordnung und weißt, was sinnvoll ist. Danach entscheidest du in Ruhe." },
 ];
 ---
 
@@ -18,8 +17,8 @@ const steps: { icon: IconName; title: string; text: string }[] = [
       <h2 id="ablauf-title" class="t-h2 mt-5">So läuft die PKV-Erstanalyse ab</h2>
     </div>
 
-    <ol class="relative mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
-      <span class="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-brand-800/25 lg:block" aria-hidden="true"></span>
+    <ol class="relative mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-8">
+      <span class="absolute left-[16.67%] right-[16.67%] top-8 hidden h-px bg-brand-800/25 lg:block" aria-hidden="true"></span>
       {
         steps.map((step, index) => (
           <li data-reveal style={`transition-delay:${index * 90}ms`} class="relative rounded-xl bg-brand-50 p-6 text-left lg:bg-transparent lg:p-0 lg:text-center">
@@ -40,7 +39,7 @@ const steps: { icon: IconName; title: string; text: string }[] = [
 
     <div class="mt-14 flex flex-col items-center gap-5 text-center">
       <p class="t-h4">Kein Druck. Keine Verpflichtung. Erst verstehen, dann entscheiden.</p>
-      <Button href={leadHref} label="Kostenloses Erstgespräch anfragen" cta="ablauf" class="w-full sm:w-auto" />
+      <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" cta="ablauf" class="w-full sm:w-auto" />
     </div>
   </div>
 </section>

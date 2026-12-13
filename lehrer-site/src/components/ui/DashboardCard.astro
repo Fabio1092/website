@@ -7,11 +7,11 @@ interface Props {
 const { class: className = "" } = Astro.props;
 
 const rows: { icon: IconName; label: string; note: string }[] = [
-  { icon: "user", label: "Status prüfen", note: "Studium, Referendariat, Angestelltenverhältnis oder Verbeamtung" },
-  { icon: "landmark", label: "Beihilfe einordnen", note: "Bundesland, Anspruch und Absicherungsbedarf verstehen" },
-  { icon: "heart", label: "Gesundheit sauber vorbereiten", note: "Gesundheitsfragen und mögliche Risikovoranfrage klären" },
-  { icon: "scale", label: "PKV sinnvoll auswählen", note: "Tarife nicht nur nach Beitrag bewerten" },
-  { icon: "route", label: "Nächsten Schritt festlegen", note: "Du weißt, was jetzt sinnvoll ist — ohne Entscheidungsdruck" },
+  { icon: "user", label: "Status", note: "Studium, Referendariat, Angestelltenverhältnis oder Verbeamtung" },
+  { icon: "landmark", label: "Beihilfe", note: "Bundesland, Anspruch und Absicherungsbedarf verstehen" },
+  { icon: "heart", label: "Gesundheit", note: "Gesundheitsfragen und mögliche Risikovoranfrage sauber vorbereiten" },
+  { icon: "scale", label: "Tariflogik", note: "Tarife nicht nur nach Beitrag bewerten" },
+  { icon: "route", label: "Nächster Schritt", note: "Du weißt, was jetzt sinnvoll ist — ohne Entscheidungsdruck" },
 ];
 ---
 
@@ -22,7 +22,7 @@ const rows: { icon: IconName; label: string; note: string }[] = [
     <span class="rounded-full bg-brand-50 px-3 py-1 text-[12px] font-semibold text-brand-700">Kostenlos</span>
   </div>
   <p class="mt-2 text-[14px] leading-snug text-[var(--text-secondary)]">
-    Für eine der wichtigsten Entscheidungen deiner Beamtenlaufbahn.
+    Fünf Prüfpunkte für eine der wichtigsten Entscheidungen deiner Beamtenlaufbahn.
   </p>
   <div class="mt-4 flex gap-1.5" aria-hidden="true">
     {rows.map((_, index) => <span class:list={["h-1 flex-1 rounded-full", index === 0 ? "bg-gold-500" : "bg-brand-100"]} />)}
