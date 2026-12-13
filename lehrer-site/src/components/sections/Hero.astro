@@ -2,12 +2,12 @@
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
 import Icon from "@/components/ui/Icon.astro";
-import DashboardCard from "@/components/ui/DashboardCard.astro";
 import { leadHref } from "@/lib/site";
 import classroom from "@/assets/images/klassenzimmer.jpg";
 import portrait from "@/assets/images/fabio-portrait.jpg";
 
 const stars = Array.from({ length: 5 });
+const starPath = "m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z";
 const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen", "Freier Versicherungsmakler", "Ohne Verkaufsdruck"];
 ---
 
@@ -24,52 +24,51 @@ const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen",
   <div class="absolute inset-0 bg-brand-950/85 lg:bg-brand-950/60" aria-hidden="true"></div>
   <div class="absolute inset-0 hidden bg-gradient-to-r from-brand-950/90 via-brand-950/60 to-brand-950/10 lg:block" aria-hidden="true"></div>
 
-  <div class="container-x relative grid gap-10 pb-14 pt-[5.25rem] sm:pb-20 sm:pt-32 lg:min-h-[calc(100svh-24px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-20 lg:pt-32">
+  <div class="container-x relative grid gap-10 pb-14 pt-24 sm:pb-20 sm:pt-32 lg:min-h-[calc(100svh-24px)] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-20 lg:pt-32">
     <div class="lg:col-span-7 [text-shadow:0_1px_18px_rgb(0_18_19/0.55)]">
-      {/* Phones and tablets: the advisor's face sits right at the top, above the headline. */}
-      <div class="mb-3 flex items-center gap-4 sm:mb-7 lg:hidden">
-        <Image
-          src={portrait}
-          alt="Fabio Rumpf – Beratung zur PKV für Referendare und Lehrer"
-          widths={[112, 224]}
-          sizes="112px"
-          loading="eager"
-          fetchpriority="high"
-          class="h-16 w-16 shrink-0 rounded-full border-2 border-white/80 bg-white object-cover object-[50%_18%] sm:h-28 sm:w-28"
-        />
-        <div>
-          <p class="font-serif text-xl font-semibold text-white">Fabio Rumpf</p>
-          <p class="text-[14px] leading-snug text-white/85 sm:text-[15px]">Freier Versicherungsmakler und dein Ansprechpartner für die PKV-Erstanalyse</p>
-        </div>
-      </div>
-
       <p class="eyebrow">Kostenlose PKV-Erstanalyse für Lehrer</p>
       <h1 id="hero-title" class="mt-4 text-white sm:mt-5">
-        <span class="t-h1 block !text-white max-sm:!text-[1.8rem]">Die passende PKV für dein Referendariat oder deine Verbeamtung finden</span>
-        <span class="t-h3 mt-2 block sm:mt-3 !font-medium !text-brand-200 max-sm:!text-[1.15rem]">— verständlich, unabhängig und ohne Verkaufsdruck.</span>
+        <span class="t-h1 block !text-white max-sm:!text-[1.9rem]">Die passende PKV für dein Referendariat oder deine Verbeamtung finden</span>
+        <span class="t-h3 mt-2 block sm:mt-3 !font-medium !text-brand-200 max-sm:!text-[1.2rem]">— verständlich, unabhängig und ohne Verkaufsdruck.</span>
       </h1>
-      <p class="t-lead mt-4 max-w-2xl text-white max-sm:!text-[15px] max-sm:leading-snug sm:mt-7">
+      <p class="t-lead mt-5 max-w-2xl text-white max-sm:!text-[16px] max-sm:leading-snug sm:mt-7">
         Du bist Lehramtsstudent, Referendar, Lehramtsanwärter oder Lehrer? Dann prüfen wir gemeinsam, welche PKV-Lösung zu
         deinem Status, deiner Beihilfe, deinen Gesundheitsangaben und deiner langfristigen Planung passt.
       </p>
-      <div class="mt-5 flex flex-col items-start gap-3 sm:mt-8 sm:gap-4">
+      <div class="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:gap-4">
         <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" variant="light" cta="hero" class="w-full [text-shadow:none] sm:w-auto" />
         <p class="microcopy text-white/85">Kostenlos &amp; unverbindlich. Online oder telefonisch möglich.</p>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-          <a href="#bewertungen" class="inline-flex min-h-11 items-center gap-2.5 text-[15px] text-white">
-            <span class="flex items-center gap-0.5 text-gold-300" aria-hidden="true">
-              {stars.map(() => <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" /></svg>)}
-            </span>
-            <span><span class="font-semibold">5,0</span> aus über 40 Google-Bewertungen</span>
-          </a>
-          <a href="#problem" data-cta="hero-info" class="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-            Erst informieren, dann entscheiden
-            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg>
-          </a>
-        </div>
+        <a href="#pruefpunkte" data-cta="hero-info" class="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+          Erst informieren, dann entscheiden
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg>
+        </a>
       </div>
 
-      <ul class="mt-5 flex flex-wrap gap-2" aria-label="Was dich erwartet">
+      {/* Phones and tablets: the advisor's portrait follows the call to action – nothing laid over it. */}
+      <figure class="mt-8 lg:hidden [text-shadow:none]">
+        <div class="overflow-hidden rounded-2xl bg-white">
+          <Image
+            src={portrait}
+            alt="Fabio Rumpf – Beratung zur PKV für Referendare und Lehrer"
+            widths={[480, 720, 960]}
+            sizes="(min-width: 640px) 36rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[5/4] w-full object-cover object-[50%_14%] sm:aspect-[16/10]"
+          />
+        </div>
+        <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span class="text-[15px] text-white"><span class="font-semibold">Fabio Rumpf</span> · Freier Versicherungsmakler</span>
+          <a href="#bewertungen" class="inline-flex min-h-11 items-center gap-2 text-[14px] text-white/85">
+            <span class="flex items-center gap-0.5 text-gold-300" aria-hidden="true">
+              {stars.map(() => <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor"><path d={starPath} /></svg>)}
+            </span>
+            5,0 aus über 40 Google-Bewertungen
+          </a>
+        </figcaption>
+      </figure>
+
+      <ul class="mt-6 flex flex-wrap gap-2 sm:mt-8" aria-label="Was dich erwartet">
         {
           trust.map((item) => (
             <li class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-3 py-1.5 text-[14px] text-white">
@@ -79,29 +78,33 @@ const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen",
           ))
         }
       </ul>
-
-      {/* Phones and tablets: the dashboard graphic follows the call to action. */}
-      <DashboardCard class="mt-10 [text-shadow:none] lg:hidden" />
     </div>
 
-    {/* Desktop: arched portrait with the dashboard graphic layered on top – the face of the page, above the fold. */}
-    <div class="hidden lg:col-span-5 lg:block">
-      <figure class="relative ml-auto w-full max-w-[25rem]">
-        <div class="ml-auto w-[19rem] overflow-hidden rounded-b-2xl rounded-t-[12.5rem] bg-white xl:w-[21rem]">
-          <Image
-            src={portrait}
-            alt="Fabio Rumpf – Beratung zur PKV für Referendare und Lehrer"
-            widths={[480, 720, 960]}
-            sizes="21rem"
-            loading="eager"
-            fetchpriority="high"
-            class="aspect-[4/5] w-full object-cover object-[50%_12%]"
-          />
-        </div>
-        <figcaption class="sr-only">Fabio Rumpf, freier Versicherungsmakler und dein persönlicher Ansprechpartner für PKV, Beihilfe und Lehrerabsicherung</figcaption>
-        {/* The card overlaps only the lower part of the portrait, so the face stays visible. */}
-        <DashboardCard class="relative -mt-36 w-full [text-shadow:none]" />
-      </figure>
-    </div>
+    {/* Desktop: the advisor's portrait is the visual of the hero – no card or graphic laid over it. */}
+    <figure class="hidden lg:col-span-5 lg:block">
+      <div class="ml-auto w-full max-w-[26rem] overflow-hidden rounded-b-2xl rounded-t-[13rem] bg-white">
+        <Image
+          src={portrait}
+          alt="Fabio Rumpf – Beratung zur PKV für Referendare und Lehrer"
+          widths={[480, 720, 960, 1200]}
+          sizes="26rem"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[4/5] max-h-[calc(100svh-15rem)] w-full object-cover object-[50%_12%]"
+        />
+      </div>
+      <figcaption class="ml-auto mt-4 flex w-full max-w-[26rem] flex-col items-start gap-2">
+        <span class="leading-tight">
+          <span class="block font-serif text-lg font-semibold text-white">Fabio Rumpf</span>
+          <span class="text-[14px] text-white/80">Spezialisiert auf PKV für Referendare &amp; Lehrer</span>
+        </span>
+        <a href="#bewertungen" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/25 px-3 text-[14px] text-white">
+          <span class="flex items-center gap-0.5 text-gold-300" aria-hidden="true">
+            {stars.map(() => <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor"><path d={starPath} /></svg>)}
+          </span>
+          <span><span class="font-semibold">5,0</span> · über 40 Google-Bewertungen</span>
+        </a>
+      </figcaption>
+    </figure>
   </div>
 </section>

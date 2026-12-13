@@ -1,0 +1,53 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Icon, { type IconName } from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
+
+// The five points of the free PKV-Erstanalyse – moved out of the hero so the advisor's portrait stays uncovered.
+const checks: { icon: IconName; title: string; text: string }[] = [
+  { icon: "user", title: "Status", text: "Studium, Referendariat, Angestelltenverhältnis oder Verbeamtung" },
+  { icon: "landmark", title: "Beihilfe", text: "Bundesland, Anspruch und Absicherungsbedarf verstehen" },
+  { icon: "heart", title: "Gesundheit", text: "Gesundheitsfragen und mögliche Risikovoranfrage vorbereiten" },
+  { icon: "scale", title: "PKV-Angebote", text: "Tarife nicht nur nach Beitrag, sondern nach Leistung und Bedingungen einordnen" },
+  { icon: "route", title: "Nächster Schritt", text: "Du weißt, was für deine Situation sinnvoll ist — ohne Entscheidungsdruck" },
+];
+---
+
+<section id="pruefpunkte" class="section bg-brand-50" aria-labelledby="pruefpunkte-title">
+  <div class="container-x">
+    <div class="mx-auto max-w-[46rem] text-center">
+      <p class="eyebrow">Deine PKV-Erstanalyse</p>
+      <h2 id="pruefpunkte-title" class="t-h2 mt-5">Was wir in deiner PKV-Erstanalyse prüfen</h2>
+      <p class="t-lead mt-6">
+        Damit du deine PKV-Entscheidung nicht nur nach dem Monatsbeitrag triffst, sondern deine Situation sauber einordnen
+        kannst.
+      </p>
+    </div>
+
+    <ol class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
+      {
+        checks.map((check, index) => (
+          <li
+            data-reveal
+            style={`transition-delay:${index * 70}ms`}
+            class:list={["flex items-start gap-4 rounded-xl bg-white p-5 xl:flex-col xl:gap-0 xl:p-6", index === 4 && "sm:col-span-2 lg:col-span-1"]}
+          >
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-800 text-white">
+              <Icon name={check.icon} class="h-5 w-5" />
+            </span>
+            <div class="min-w-0 xl:mt-5">
+              <p class="text-[13px] font-semibold uppercase tracking-[1.6px] text-brand-600">{String(index + 1).padStart(2, "0")}</p>
+              <h3 class="t-h4 mt-1 hyphens-auto !text-[19px]">{check.title}</h3>
+              <p class="mt-1.5 text-[15px] leading-relaxed">{check.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-10 flex flex-col items-center gap-3 text-center">
+      <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" cta="pruefpunkte" class="w-full sm:w-auto" />
+      <p class="microcopy">Kostenlos &amp; unverbindlich. Keine Tarifentscheidung im Erstgespräch.</p>
+    </div>
+  </div>
+</section>
