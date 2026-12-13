@@ -12,7 +12,9 @@ interface Props {
   class?: string;
 }
 
-const { href, label, variant = "dark", cta, external = false, icon = "arrow", class: className = "" } = Astro.props;
+const { href, label, variant = "dark", cta, icon = "arrow", class: className = "" } = Astro.props;
+// Links to other sites (Calendly) open in a new tab so the page stays open.
+const external = Astro.props.external ?? /^https?:\/\//.test(href);
 ---
 
 <a

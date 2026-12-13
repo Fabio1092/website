@@ -12,7 +12,7 @@ import Comparison from "@/components/sections/Comparison.astro";
 import Topics from "@/components/sections/Topics.astro";
 import Risks from "@/components/sections/Risks.astro";
 import About from "@/components/sections/About.astro";
-import LeadForm from "@/components/sections/LeadForm.astro";
+import Booking from "@/components/sections/Booking.astro";
 import Faq from "@/components/sections/Faq.astro";
 import Objections from "@/components/sections/Objections.astro";
 import Video from "@/components/sections/Video.astro";
@@ -65,7 +65,7 @@ const structuredData = {
   <Topics />
   <Risks />
   <About />
-  <LeadForm />
+  <Booking />
   <Faq />
   <Objections />
   <Video />
@@ -75,3 +75,13 @@ const structuredData = {
 </Layout>
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+<script>
+  // Every conversion opens Calendly. The event carries the button position only; a completed booking is tracked in Calendly.
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href*="calendly.com"]');
+    if (!link) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "calendly_click", cta_position: link.dataset.cta ?? "unbekannt" });
+  });
+</script>

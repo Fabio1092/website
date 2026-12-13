@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://lehrer.fr-makler.de",
-  integrations: [sitemap({ filter: (page) => !page.includes("/danke") })],
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

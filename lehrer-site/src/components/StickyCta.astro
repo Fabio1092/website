@@ -7,11 +7,11 @@ import { leadHref } from "@/lib/site";
   hidden
   class="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 lg:hidden"
 >
-  <a href={leadHref} data-cta="sticky" class="btn btn-dark w-full">Kostenlosen Klarheitscheck sichern</a>
+  <a href={leadHref} target="_blank" rel="noopener noreferrer" data-cta="sticky" class="btn btn-dark w-full">Kostenlosen Klarheitscheck sichern</a>
 </div>
 
 <script>
-  // Shown after the hero; hidden while the quiz, the final CTA, the footer or the cookie banner is visible.
+  // Shown after the hero; hidden while the booking section, the final CTA, the footer or the cookie banner is visible.
   const bar = document.getElementById("sticky-cta");
   const hero = document.getElementById("hero");
   const banner = document.getElementById("cookie-consent");
@@ -30,7 +30,7 @@ import { leadHref } from "@/lib/site";
       for (const entry of entries) entry.isIntersecting ? blocking.add(entry.target) : blocking.delete(entry.target);
       update();
     });
-    ["anfrage", "final-cta"].forEach((id) => {
+    ["termin", "final-cta"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) blocker.observe(el);
     });
