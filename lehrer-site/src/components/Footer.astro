@@ -1,5 +1,5 @@
 ---
-import { navLinks, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import Icon from "@/components/ui/Icon.astro";
 
 const year = new Date().getFullYear();
@@ -12,7 +12,7 @@ const legal = [
 
 <footer class="on-dark inset-panel mb-[var(--section-inset)] bg-brand-800 text-[var(--text-quaternary)]">
   <div class="container-x">
-    <div class="grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr] md:py-20 lg:py-24">
+    <div class="grid gap-12 py-16 md:grid-cols-[2fr_1fr] md:py-20 lg:py-24">
       <div class="max-w-md">
         <a href="#top" class="flex items-center gap-3 text-white">
           <img src="/images/Logo.png" alt="" width="40" height="40" class="h-10 w-10 rounded-md" loading="lazy" />
@@ -33,13 +33,6 @@ const legal = [
           </a>
         </div>
       </div>
-
-      <nav aria-labelledby="footer-nav">
-        <p id="footer-nav" class="eyebrow">Navigation</p>
-        <ul class="mt-5 space-y-1">
-          {navLinks.map((link) => <li><a href={link.href} class="inline-flex min-h-10 items-center text-white hover:opacity-70">{link.label}</a></li>)}
-        </ul>
-      </nav>
 
       <nav aria-labelledby="footer-legal">
         <p id="footer-legal" class="eyebrow">Rechtliches</p>

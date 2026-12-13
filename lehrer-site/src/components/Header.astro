@@ -1,87 +1,23 @@
 ---
-import { navLinks, leadHref, siteConfig } from "@/lib/site";
-import Icon from "@/components/ui/Icon.astro";
+import { leadHref, siteConfig } from "@/lib/site";
 ---
 
-<header id="site-header" data-scrolled="false" class="group fixed inset-x-0 top-0 z-50">
+{/* Landing page header: brand and one call to action – no section navigation that leads visitors away from the goal. */}
+<header id="site-header" data-scrolled="false" class="fixed inset-x-0 top-0 z-50">
   <div class="header-bar mx-[var(--section-inset)] mt-[var(--section-inset)] rounded-xl transition-[background-color,color,box-shadow,margin] duration-300">
-    <div class="flex h-16 items-center justify-between gap-6 px-4 sm:px-6 lg:h-[72px] lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
       <a href="#top" class="flex min-w-0 items-center gap-3" aria-label={`${siteConfig.brand} – zum Seitenanfang`}>
-        <img src="/images/Logo.png" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-md" />
+        <img src="/images/Logo.png" alt="" width="36" height="36" class="hidden h-9 w-9 shrink-0 rounded-md sm:block" />
         <span class="flex min-w-0 flex-col leading-none">
-          <span class="truncate font-serif text-[19px] font-semibold tracking-[-0.2px] sm:text-[21px]">{siteConfig.brand}</span>
-          <span class="header-sub mt-1 text-[11px] font-semibold uppercase tracking-[1.6px]">von Fabio Rumpf</span>
+          <span class="truncate font-serif text-[16px] font-semibold tracking-[-0.3px] sm:text-[21px] sm:tracking-[-0.2px]">{siteConfig.brand}</span>
+          <span class="header-sub mt-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[1.4px]">von Fabio Rumpf</span>
         </span>
       </a>
 
-      <nav aria-label="Hauptnavigation" class="hidden lg:block">
-        <ul class="flex items-center">
-          {
-            navLinks.map((link) => (
-              <li>
-                <a href={link.href} class="block px-4 py-5 text-[16px] tracking-normal transition-opacity duration-300 hover:opacity-70 xl:px-5">
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href={leadHref} data-cta="header" class="header-cta btn hidden !min-h-11 !px-5 !py-3 sm:inline-flex">
-          <span class="btn-roll"><span>Kostenlosen Klarheitscheck sichern</span><span aria-hidden="true">Kostenlosen Klarheitscheck sichern</span></span>
-        </a>
-        <button
-          type="button"
-          id="menu-open"
-          class="flex h-11 w-11 items-center justify-center rounded-md lg:hidden"
-          aria-label="Menü öffnen"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <Icon name="menu" class="h-6 w-6" />
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div
-    id="mobile-menu"
-    hidden
-    class="on-dark fixed inset-0 z-50 overflow-y-auto bg-brand-800/95 text-white backdrop-blur-[16px] lg:hidden"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Menü"
-  >
-    <div class="flex h-full flex-col px-6 pb-10 pt-6">
-      <div class="flex items-center justify-between">
-        <span class="font-serif text-xl font-semibold text-white">{siteConfig.brand}</span>
-        <button type="button" id="menu-close" class="flex h-11 w-11 items-center justify-center rounded-md" aria-label="Menü schließen">
-          <Icon name="x" class="h-6 w-6" />
-        </button>
-      </div>
-      <ul class="mt-10 divide-y divide-white/15 border-y border-white/15">
-        {
-          navLinks.map((link) => (
-            <li>
-              <a href={link.href} data-menu-link class="flex items-center justify-between py-5 font-serif text-2xl font-semibold text-white">
-                {link.label}
-                <Icon name="arrow" class="h-5 w-5 text-white/60" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <a href={leadHref} data-menu-link data-cta="menu" class="btn btn-light mt-10 w-full">
-        <span class="btn-roll"><span>Kostenlosen Klarheitscheck sichern</span><span aria-hidden="true">Kostenlosen Klarheitscheck sichern</span></span>
-        <Icon name="arrow" />
+      <a href={leadHref} data-cta="header" class="header-cta btn hidden shrink-0 !min-h-11 !gap-2 !px-3 !py-3 !text-[14px] min-[380px]:inline-flex sm:!px-5 sm:!text-[15px]">
+        <span class="btn-roll md:hidden"><span>Klarheitscheck</span></span>
+        <span class="btn-roll hidden md:block"><span>Kostenlosen Klarheitscheck sichern</span><span aria-hidden="true">Kostenlosen Klarheitscheck sichern</span></span>
       </a>
-      <p class="microcopy mt-4 text-center text-white/70">Kostenlos &amp; unverbindlich. Online oder telefonisch.</p>
-      <div class="mt-auto flex flex-col gap-2 pt-10 text-white/80">
-        <a href={siteConfig.phoneHref} class="flex items-center gap-3 py-2"><Icon name="phone" />{siteConfig.phone}</a>
-        <a href={siteConfig.emailHref} class="flex items-center gap-3 py-2"><Icon name="mail" />{siteConfig.email}</a>
-      </div>
     </div>
   </div>
 </header>
@@ -128,20 +64,4 @@ import Icon from "@/components/ui/Icon.astro";
   const update = () => header.setAttribute("data-scrolled", String(window.scrollY > 24));
   update();
   window.addEventListener("scroll", update, { passive: true });
-
-  const menu = document.getElementById("mobile-menu")!;
-  const openBtn = document.getElementById("menu-open")!;
-  const closeBtn = document.getElementById("menu-close")!;
-  const setOpen = (open: boolean) => {
-    menu.hidden = !open;
-    openBtn.setAttribute("aria-expanded", String(open));
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    (open ? closeBtn : openBtn).focus();
-  };
-  openBtn.addEventListener("click", () => setOpen(true));
-  closeBtn.addEventListener("click", () => setOpen(false));
-  menu.querySelectorAll("[data-menu-link]").forEach((link) => link.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !menu.hidden) setOpen(false);
-  });
 </script>

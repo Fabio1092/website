@@ -14,13 +14,5 @@ export const siteConfig = {
   videoSrc: "",
 };
 
-export const navLinks = [
-  { label: "Klarheitscheck", href: "#klarheitscheck" },
-  { label: "Ablauf", href: "#ablauf" },
-  { label: "Themen", href: "#themen" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Kontakt", href: "#anfrage" },
-];
-
 /** Target of every "Klarheitscheck" CTA: the lead quiz. */
 export const leadHref = "#anfrage";
