@@ -6,16 +6,17 @@ export interface Faq {
 
 export const faqs: Faq[] = [
   {
-    question: "Ist der PKV-Klarheitscheck wirklich kostenlos?",
+    question: "Ist die PKV-Erstanalyse wirklich kostenlos?",
     answer: [
-      "Ja. Der Klarheitscheck ist für dich kostenlos und unverbindlich.",
-      "Im ersten Schritt geht es darum, deine Situation zu verstehen und deine wichtigsten Fragen zu klären. Du musst im Gespräch keine Entscheidung treffen.",
+      "Ja. Die PKV-Erstanalyse ist für dich kostenlos und unverbindlich.",
+      "Im ersten Schritt geht es darum, deine Situation zu verstehen und deine wichtigsten Fragen einzuordnen.",
+      "Du musst im Gespräch keine Entscheidung treffen.",
     ],
   },
   {
-    question: "Für wen ist der Klarheitscheck geeignet?",
+    question: "Für wen ist die PKV-Erstanalyse geeignet?",
     answer: [
-      "Der Klarheitscheck ist geeignet für Lehramtsstudenten, Referendare, Lehramtsanwärter, angestellte Lehrer, angehende Beamte und bereits verbeamtete Lehrer.",
+      "Die PKV-Erstanalyse ist geeignet für Lehramtsstudenten, Referendare, Lehramtsanwärter, angestellte Lehrer, angehende Beamte und bereits verbeamtete Lehrer.",
       "Besonders sinnvoll ist er, wenn du vor dem Referendariat, vor der Verbeamtung oder vor einer PKV-Entscheidung stehst.",
     ],
   },
@@ -23,7 +24,7 @@ export const faqs: Faq[] = [
     question: "Muss ich schon ein PKV-Angebot haben?",
     answer: [
       "Nein.",
-      "Du kannst den Klarheitscheck nutzen, wenn du ganz am Anfang stehst und erstmal verstehen möchtest, worauf es ankommt. Wenn du bereits ein oder mehrere Angebote hast, können wir diese gemeinsam einordnen.",
+      "Du kannst die PKV-Erstanalyse nutzen, wenn du ganz am Anfang stehst und erstmal verstehen möchtest, worauf es ankommt. Wenn du bereits ein oder mehrere Angebote hast, können wir diese gemeinsam einordnen.",
     ],
   },
   {
@@ -38,7 +39,7 @@ export const faqs: Faq[] = [
     question: "Was passiert, wenn ich gesundheitliche Themen habe?",
     answer: [
       "Dann ist es besonders wichtig, sauber vorzugehen.",
-      "Je nach Situation kann eine anonyme Risikovoranfrage sinnvoll sein, bevor du einen offiziellen Antrag stellst. Im Klarheitscheck besprechen wir, worauf du achten solltest und welcher nächste Schritt sinnvoll sein kann.",
+      "Je nach Situation kann eine anonyme Risikovoranfrage sinnvoll sein, bevor du einen offiziellen Antrag stellst. In der PKV-Erstanalyse besprechen wir, worauf du achten solltest und welcher nächste Schritt sinnvoll sein kann.",
     ],
   },
   {
@@ -66,7 +67,7 @@ export const faqs: Faq[] = [
     question: "Was ist, wenn ich erst angestellt bin und später verbeamtet werde?",
     answer: [
       "Dann ist eine saubere Planung besonders wichtig. Denn dein Versicherungsstatus kann sich verändern, wenn du später verbeamtet wirst.",
-      "Im Klarheitscheck schauen wir, worauf du in dieser Übergangsphase achten solltest.",
+      "In der PKV-Erstanalyse schauen wir, worauf du in dieser Übergangsphase achten solltest.",
     ],
   },
   {
@@ -80,7 +81,7 @@ export const faqs: Faq[] = [
     question: "Berätst du auch zu Dienstunfähigkeit?",
     answer: [
       "Ja.",
-      "Gerade für Lehrer ist die Absicherung der eigenen Arbeitskraft ein wichtiges Thema. Im Klarheitscheck können wir einordnen, ob und wann eine Dienst­unfähigkeits­absicherung für dich relevant ist.",
+      "Gerade für Lehrer ist die Absicherung der eigenen Arbeitskraft ein wichtiges Thema. In der PKV-Erstanalyse können wir einordnen, ob und wann eine Dienst­unfähigkeits­absicherung für dich relevant ist.",
     ],
   },
   {
@@ -101,11 +102,11 @@ export const faqs: Faq[] = [
     question: "Findet die Beratung online statt?",
     answer: [
       "Ja.",
-      "Der Klarheitscheck kann online oder telefonisch stattfinden. Du brauchst dafür nur einen ruhigen Moment und deine wichtigsten Fragen.",
+      "Die PKV-Erstanalyse kann online oder telefonisch stattfinden. Du brauchst dafür nur einen ruhigen Moment und deine wichtigsten Fragen.",
     ],
   },
   {
     question: "Muss ich mich im Gespräch entscheiden?",
-    answer: ["Nein.", "Der Klarheitscheck soll dir Orientierung geben. Du entscheidest danach in Ruhe, ob und wie du weitermachen möchtest."],
+    answer: ["Nein.", "Die PKV-Erstanalyse soll dir Orientierung geben. Du entscheidest danach in Ruhe, ob und wie du weitermachen möchtest."],
   },
 ];

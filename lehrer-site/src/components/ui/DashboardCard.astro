@@ -7,17 +7,18 @@ interface Props {
 const { class: className = "" } = Astro.props;
 
 const rows: { icon: IconName; label: string; note: string }[] = [
-  { icon: "user", label: "Status klären", note: "Studium, Referendariat oder Verbeamtung" },
-  { icon: "landmark", label: "Beihilfe verstehen", note: "Was dein Dienstherr übernimmt" },
-  { icon: "heart", label: "Gesundheitsfragen prüfen", note: "Sauber und strategisch vorgehen" },
-  { icon: "route", label: "Nächste Schritte erhalten", note: "Klarer Fahrplan statt Tarifliste" },
+  { icon: "user", label: "Status prüfen", note: "Studium, Referendariat, Angestelltenverhältnis oder Verbeamtung" },
+  { icon: "landmark", label: "Beihilfe einordnen", note: "Bundesland, Anspruch und Absicherungsbedarf verstehen" },
+  { icon: "heart", label: "Gesundheit sauber vorbereiten", note: "Gesundheitsfragen und mögliche Risikovoranfrage klären" },
+  { icon: "scale", label: "PKV sinnvoll auswählen", note: "Tarife nicht nur nach Beitrag bewerten" },
+  { icon: "route", label: "Nächsten Schritt festlegen", note: "Du weißt, was jetzt sinnvoll ist — ohne Entscheidungsdruck" },
 ];
 ---
 
 {/* Hero graphic: a calm "dashboard" of what the free check covers – decorative layout, real content. */}
-<div class:list={["rounded-2xl bg-white p-5 text-ink-950 sm:p-6", className]} role="group" aria-label="Was der kostenlose Klarheitscheck abdeckt">
+<div class:list={["rounded-2xl bg-white p-5 text-ink-950 sm:p-6", className]} role="group" aria-label="Was die kostenlose PKV-Erstanalyse abdeckt">
   <div class="flex items-center justify-between gap-4">
-    <p class="text-[13px] font-semibold uppercase tracking-[1.6px] text-brand-600">Dein Klarheitscheck</p>
+    <p class="text-[13px] font-semibold uppercase tracking-[1.6px] text-brand-600">Deine PKV-Erstanalyse</p>
     <span class="rounded-full bg-brand-50 px-3 py-1 text-[12px] font-semibold text-brand-700">Kostenlos</span>
   </div>
   <p class="mt-2 text-[14px] leading-snug text-[var(--text-secondary)]">
@@ -26,16 +27,16 @@ const rows: { icon: IconName; label: string; note: string }[] = [
   <div class="mt-4 flex gap-1.5" aria-hidden="true">
     {rows.map((_, index) => <span class:list={["h-1 flex-1 rounded-full", index === 0 ? "bg-gold-500" : "bg-brand-100"]} />)}
   </div>
-  <ol class="mt-4 space-y-2">
+  <ol class="mt-4 space-y-1.5">
     {
       rows.map((row, index) => (
-        <li class="flex items-center gap-3 rounded-xl border border-black/10 px-3 py-2.5">
+        <li class="flex items-center gap-3 rounded-xl border border-black/10 px-3 py-2">
           <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-800 text-white">
             <Icon name={row.icon} class="h-4 w-4" />
           </span>
           <span class="min-w-0 flex-1">
             <span class="block text-[15px] font-semibold leading-tight">{row.label}</span>
-            <span class="block truncate text-[13px] text-[var(--text-secondary)]">{row.note}</span>
+            <span class="mt-0.5 block text-[13px] leading-snug text-[var(--text-secondary)]">{row.note}</span>
           </span>
           <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand-600/40 text-brand-600" aria-hidden="true">
             <span class="text-[11px] font-semibold">{index + 1}</span>

@@ -1,5 +1,7 @@
 ---
+import Button from "@/components/ui/Button.astro";
 import Icon from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
 ---
 
 <section id="beihilfe" class="section" aria-labelledby="beihilfe-title">
@@ -10,6 +12,7 @@ import Icon from "@/components/ui/Icon.astro";
       <p class="t-lead mt-6">
         Einen Teil übernimmt dein Dienstherr über die Beihilfe, den Rest sicherst du über deinen eigenen PKV-Tarif ab.
       </p>
+      <Button href={leadHref} label="Beihilfe verständlich erklärt bekommen" variant="outline" cta="beihilfe" class="mt-8 w-full sm:w-auto" />
     </div>
 
     {/* Explainer graphic: one bill, split into two shares. Deliberately without percentages – they differ individually. */}

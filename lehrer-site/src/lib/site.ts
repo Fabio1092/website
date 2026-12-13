@@ -12,5 +12,5 @@ export const siteConfig = {
   videoSrc: "",
 };
 
-/** Every conversion runs through the Calendly booking page for the free Klarheitscheck. */
+/** Every conversion runs through the Calendly booking page for the free PKV-Erstanalyse. */
 export const leadHref = siteConfig.calendlyPkvUrl;

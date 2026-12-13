@@ -18,16 +18,15 @@ import Reviews from "@/components/sections/Reviews.astro";
 import Booking from "@/components/sections/Booking.astro";
 import Faq from "@/components/sections/Faq.astro";
 import Objections from "@/components/sections/Objections.astro";
-import Video from "@/components/sections/Video.astro";
 import FinalCta from "@/components/sections/FinalCta.astro";
 import LegalNote from "@/components/sections/LegalNote.astro";
 import StickyCta from "@/components/StickyCta.astro";
 import { faqs } from "@/lib/faq";
 
-const pageTitle = "PKV für Lehrer & Referendare | Kostenloser Klarheitscheck";
+const pageTitle = "PKV für Lehrer & Referendare | Kostenlose PKV-Erstanalyse";
 const pageDescription =
-  "Kostenloser PKV-Klarheitscheck für Referendare, Lehramtsanwärter und Lehrer. Verstehe PKV, Beihilfe, Gesundheitsfragen und Lehrerabsicherung — verständlich, unabhängig und ohne Verkaufsdruck.";
-const ogTitle = "PKV-Klarheitscheck für Lehrer & Referendare";
+  "Kostenlose PKV-Erstanalyse für Referendare, Lehramtsanwärter und Lehrer. Verstehe PKV, Beihilfe, Gesundheitsfragen und Lehrerabsicherung — verständlich, unabhängig und ohne Verkaufsdruck.";
+const ogTitle = "Kostenlose PKV-Erstanalyse für Lehrer & Referendare";
 const ogDescription =
   "Verstehe PKV, Beihilfe und Gesundheitsfragen, bevor du dich entscheidest. Kostenlos, unverbindlich und spezialisiert auf Lehrer und angehende Beamte.";
 const canonicalUrl = new URL("/", Astro.site).toString();
@@ -77,7 +76,6 @@ const structuredData = {
   <Booking />
   <Faq />
   <Objections />
-  <Video />
   <FinalCta />
   <LegalNote />
   <StickyCta />
