@@ -1,6 +1,5 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
-import ReviewCard from "@/components/ui/ReviewCard.astro";
 
 // Google reviews selected by Fabio (reviewers are teachers/Anwärter), quoted in the German original as
 // published on Google/Trustindex – unchanged, never invented or edited.
@@ -34,6 +33,7 @@ const reviews = [
   },
 ];
 const stars = Array.from({ length: 5 });
+const starPath = "m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z";
 ---
 
 <section id="bewertungen" class="section" aria-labelledby="bewertungen-title">
@@ -54,18 +54,92 @@ const stars = Array.from({ length: 5 });
       </div>
     </div>
 
-    <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {reviews.slice(0, 3).map((review, index) => <ReviewCard review={review} index={index} class={index === 2 ? "md:col-span-2 lg:col-span-1" : ""} />)}
-    </ul>
+  </div>
 
-    <details class="group/more mt-4">
-      <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[15px] font-semibold text-brand-600 underline underline-offset-2 [&::-webkit-details-marker]:hidden">
-        <span class="group-open/more:hidden">Zwei weitere Bewertungen anzeigen</span>
-        <span class="hidden group-open/more:inline">Weitere Bewertungen ausblenden</span>
-      </summary>
-      <ul class="mt-4 grid gap-4 md:grid-cols-2">
-        {reviews.slice(3).map((review, index) => <ReviewCard review={review} index={index} />)}
+  {/* Endless loop of all reviews. Pauses on hover, keyboard focus and via the button; static scroll row with reduced motion. */}
+  <div class="review-marquee group/marquee relative mt-12" data-paused="false">
+    <div class="review-viewport overflow-hidden">
+      <ul class="review-track flex w-max gap-4 py-1" aria-label="Google-Bewertungen">
+        {
+          [...reviews, ...reviews].map((review, index) => (
+            <li class="review-item w-[19rem] shrink-0 sm:w-[24rem]" aria-hidden={index >= reviews.length ? "true" : undefined}>
+              <figure class="flex h-full flex-col rounded-xl bg-brand-50 p-6 sm:p-7">
+                <div class="flex items-center gap-1 text-gold-500" role="img" aria-label="5 von 5 Sternen">
+                  {stars.map(() => <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={starPath} /></svg>)}
+                </div>
+                <blockquote class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-950 sm:text-[16px]">„{review.text}“</blockquote>
+                <figcaption class="mt-5 border-t border-black/20 pt-4">
+                  <span class="block font-serif text-lg font-semibold text-ink-950">{review.name}</span>
+                  <span class="text-[14px]">Google-Bewertung · {review.context}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
       </ul>
-    </details>
+    </div>
+  </div>
+
+  <div class="container-x mt-4">
+    <button type="button" class="review-toggle inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-brand-600" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="icon-pause h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+      <svg viewBox="0 0 24 24" class="icon-play hidden h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+      <span class="label">Bewertungen anhalten</span>
+    </button>
   </div>
 </section>
+
+<style>
+  .review-viewport {
+    /* Soft fade at both edges so cards glide in and out. */
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+  .review-track {
+    animation: review-loop 70s linear infinite;
+  }
+  /* One gap is added so the second copy lines up exactly where the first started. */
+  @keyframes review-loop {
+    to {
+      transform: translateX(calc(-50% - 0.5rem));
+    }
+  }
+  .review-marquee:hover .review-track,
+  .review-marquee:focus-within .review-track,
+  .review-marquee[data-paused="true"] .review-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .review-track {
+      animation: none;
+    }
+    .review-viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      mask-image: none;
+      padding-inline: 1rem;
+    }
+    .review-item {
+      scroll-snap-align: start;
+    }
+    .review-item[aria-hidden="true"],
+    .review-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Pause button (WCAG 2.2.2): stops the loop for everyone who needs more time to read.
+  document.querySelectorAll<HTMLButtonElement>(".review-toggle").forEach((button) => {
+    const marquee = document.querySelector<HTMLElement>(".review-marquee");
+    if (!marquee) return;
+    button.addEventListener("click", () => {
+      const paused = marquee.dataset.paused !== "true";
+      marquee.dataset.paused = String(paused);
+      button.setAttribute("aria-pressed", String(paused));
+      button.querySelector(".label")!.textContent = paused ? "Bewertungen weiterlaufen lassen" : "Bewertungen anhalten";
+      button.querySelector(".icon-pause")!.classList.toggle("hidden", paused);
+      button.querySelector(".icon-play")!.classList.toggle("hidden", !paused);
+    });
+  });
+</script>
