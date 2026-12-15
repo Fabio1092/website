@@ -4,42 +4,73 @@ import Icon, { type IconName } from "@/components/ui/Icon.astro";
 import { leadHref } from "@/lib/site";
 
 const steps: { icon: IconName; title: string; text: string }[] = [
-  { icon: "calendar", title: "Anfrage senden", text: "Du wählst einen Termin und beantwortest ein paar kurze Fragen zu deiner Situation." },
-  { icon: "chat", title: "Situation besprechen", text: "Wir schauen gemeinsam auf Status, Beihilfe, Gesundheit und mögliche Angebote." },
-  { icon: "flag", title: "Nächsten Schritt kennen", text: "Du bekommst eine fachliche Einordnung und weißt, was sinnvoll ist. Danach entscheidest du in Ruhe." },
+  {
+    icon: "calendar",
+    title: "15-minütiges Erstgespräch buchen",
+    text: "Du buchst dir online ein kostenloses Erstgespräch. In 15 Minuten klären wir deine aktuelle Situation und schauen, ob und wie ich dich sinnvoll unterstützen kann.",
+  },
+  {
+    icon: "chat",
+    title: "Grundsituation klären",
+    text: "Im Gespräch besprechen wir deinen Status, deine offenen Fragen und die wichtigsten Themen rund um PKV, Beihilfe, Gesundheitsprüfung und Absicherung als Lehrer.",
+  },
+  {
+    icon: "file",
+    title: "Digitale Gesundheitsprüfung starten",
+    text: "Nach dem Erstgespräch erhältst du von mir einen digitalen Link zur Risikovoranfrage — inklusive umfangreicher Ausfüllhilfe mit Beispielen. Wenn Fragen auftauchen, kannst du dich jederzeit melden.",
+  },
+  {
+    icon: "shield",
+    title: "Anonyme Risikovoranfrage bei Gesellschaften",
+    text: "Ich bereite deine Angaben auf und frage anonym bei passenden Gesellschaften an. Ziel ist es, vorab zu erfahren, ob eine Annahme zu Normalbedingungen, mit Risikozuschlag, mit Leistungsausschluss oder nicht möglich wäre.",
+  },
+  {
+    icon: "flag",
+    title: "Beratungstermin & Entscheidung",
+    text: "Sobald die Rückmeldungen vorliegen, besprechen wir in einem ausführlichen Beratungstermin, was dir wichtig ist, welche Tarife fachlich passen und welche Gesellschaft für deine Situation die besten Bedingungen bietet. Danach kannst du eine informierte Entscheidung treffen.",
+  },
 ];
 ---
 
 <section id="ablauf" class="section" aria-labelledby="ablauf-title">
-  <div class="container-x">
-    <div class="mx-auto max-w-[44rem] text-center">
-      <p class="eyebrow">Ablauf</p>
-      <h2 id="ablauf-title" class="t-h2 mt-5">So läuft die PKV-Erstanalyse ab</h2>
+  <div class="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-28">
+        <p class="eyebrow">Ablauf</p>
+        <h2 id="ablauf-title" class="t-h2 mt-5">So läuft deine Beratung bei mir ab</h2>
+        <p class="t-lead mt-6">
+          Du bekommst keinen Tarifvergleich von der Stange, sondern einen klaren Prozess: erst verstehen, dann sauber vorprüfen,
+          dann entscheiden.
+        </p>
+        <div class="mt-8 hidden flex-col items-start gap-3 lg:flex">
+          <Button href={leadHref} label="Jetzt 15 Minuten Erstgespräch buchen" cta="ablauf" />
+          <p class="microcopy">Kostenlos &amp; unverbindlich. Online oder telefonisch.</p>
+        </div>
+      </div>
     </div>
 
-    <ol class="relative mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-8">
-      <span class="absolute left-[16.67%] right-[16.67%] top-8 hidden h-px bg-brand-800/25 lg:block" aria-hidden="true"></span>
-      {
-        steps.map((step, index) => (
-          <li data-reveal style={`transition-delay:${index * 90}ms`} class="relative rounded-xl bg-brand-50 p-6 text-left lg:bg-transparent lg:p-0 lg:text-center">
-            <div class="flex items-center gap-4 lg:flex-col lg:gap-0">
-              <span class="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-800 text-white ring-8 ring-white max-lg:ring-brand-50">
-                <Icon name={step.icon} class="h-6 w-6" />
+    <div class="lg:col-span-7">
+      <ol class="relative">
+        <span class="absolute bottom-8 left-6 top-8 w-px bg-brand-800/20" aria-hidden="true"></span>
+        {
+          steps.map((step, index) => (
+            <li data-reveal style={`transition-delay:${index * 70}ms`} class="relative flex gap-5 pb-8 last:pb-0 sm:gap-6">
+              <span class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-800 text-white ring-8 ring-white">
+                <Icon name={step.icon} class="h-5 w-5" />
               </span>
-              <div class="lg:mt-5">
+              <div class="min-w-0 pt-1">
                 <span class="text-[13px] font-semibold uppercase tracking-[1.6px] text-brand-600">Schritt {index + 1}</span>
                 <h3 class="t-h4 mt-1">{step.title}</h3>
+                <p class="mt-2 text-[15px] leading-relaxed sm:text-[16px]">{step.text}</p>
               </div>
-            </div>
-            <p class="mt-3 text-[15px] leading-relaxed lg:mx-auto lg:max-w-[16rem]">{step.text}</p>
-          </li>
-        ))
-      }
-    </ol>
-
-    <div class="mt-14 flex flex-col items-center gap-5 text-center">
-      <p class="t-h4">Kein Druck. Keine Verpflichtung. Erst verstehen, dann entscheiden.</p>
-      <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" cta="ablauf" class="w-full sm:w-auto" />
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-10 flex flex-col items-start gap-3 lg:hidden">
+        <Button href={leadHref} label="Jetzt 15 Minuten Erstgespräch buchen" cta="ablauf-mobil" class="w-full sm:w-auto" />
+        <p class="microcopy">Kostenlos &amp; unverbindlich. Online oder telefonisch.</p>
+      </div>
     </div>
   </div>
 </section>

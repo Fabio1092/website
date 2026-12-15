@@ -11,7 +11,7 @@ const badges: { icon: IconName; label: string }[] = [
   { icon: "graduation", label: "Spezialisiert auf Lehrer & Referendare" },
   { icon: "shield", label: "PKV, Beihilfe & Gesundheitsfragen" },
   { icon: "phone", label: "Online oder telefonisch möglich" },
-  { icon: "chat", label: "Kostenloses Erstgespräch" },
+  { icon: "chat", label: "Kostenloses 15-Minuten-Erstgespräch" },
   { icon: "heart", label: "Keine Tarifentscheidung im Erstgespräch" },
 ];
 ---
@@ -44,13 +44,15 @@ const badges: { icon: IconName; label: string }[] = [
 
     <div class="lg:col-span-6 lg:col-start-7">
       <p class="eyebrow">Über mich</p>
-      <h2 id="about-title" class="t-h2 mt-5">Spezialisierte Beratung für Lehrer, Referendare und angehende Beamte</h2>
+      <h2 id="about-title" class="t-h2 mt-5">Persönliche Beratung statt anonymer Tarifvergleich</h2>
       <p class="t-lead mt-6 text-ink-950">
-        Als freier Versicherungsmakler unterstütze ich Lehrer, Referendare und angehende Beamte dabei, ihre private
-        Krankenversicherung und weitere Absicherungsthemen fachlich einzuordnen.
+        Ich begleite dich persönlich durch den gesamten Prozess — vom ersten Gespräch über die Risikovoranfrage bis zur finalen
+        Tarifentscheidung. Du bekommst keinen anonymen Tarifvergleich, sondern eine strukturierte Beratung, bei der deine
+        Situation als Lehrer im Mittelpunkt steht.
       </p>
       <p class="mt-4">
-        Dabei geht es nicht um eine schnelle Tarifentscheidung, sondern um eine saubere Prüfung deiner persönlichen Situation.
+        Mir ist wichtig, dass du nicht einfach irgendeinen Tarif auswählst, sondern verstehst, welche Entscheidung langfristig zu
+        dir passt.
       </p>
       <a href="#bewertungen" class="mt-6 inline-flex min-h-11 items-center gap-3 text-ink-950">
         <span class="flex items-center gap-0.5 text-gold-500" aria-hidden="true">
@@ -72,8 +74,9 @@ const badges: { icon: IconName; label: string }[] = [
 
       <Disclosure summary="Mehr über meinen Ansatz" class="mt-8">
         <p>
-          Ich begleite angehende Referendare, Lehramtsanwärter und Lehrer dabei, ihre private Krankenversicherung und weitere
-          Lehrerabsicherungen verständlich, sauber und langfristig sinnvoll aufzubauen.
+          Als freier Versicherungsmakler unterstütze ich Lehrer, Referendare und Lehramtsanwärter dabei, ihre private
+          Krankenversicherung und weitere Absicherungsthemen fachlich einzuordnen – verständlich, sauber und langfristig
+          sinnvoll.
         </p>
         <p>
           Als freier Versicherungsmakler bin ich nicht an eine einzelne Gesellschaft gebunden. Das bedeutet: Ich kann
@@ -91,7 +94,7 @@ const badges: { icon: IconName; label: string }[] = [
         </p>
       </Disclosure>
 
-      <Button href={leadHref} label="Kostenloses Erstgespräch anfragen" cta="ueber-mich" class="mt-8 w-full sm:w-auto" />
+      <Button href={leadHref} label="Kostenloses Erstgespräch buchen" cta="ueber-mich" class="mt-8 w-full sm:w-auto" />
     </div>
   </div>
 </section>

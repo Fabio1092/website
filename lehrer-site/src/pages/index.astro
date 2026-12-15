@@ -4,11 +4,12 @@ import Hero from "@/components/sections/Hero.astro";
 import TrustBar from "@/components/sections/TrustBar.astro";
 import Checks from "@/components/sections/Checks.astro";
 import Problem from "@/components/sections/Problem.astro";
+import RiskInquiry from "@/components/sections/RiskInquiry.astro";
+import Comparison from "@/components/sections/Comparison.astro";
 import Career from "@/components/sections/Career.astro";
 import Beihilfe from "@/components/sections/Beihilfe.astro";
 import Health from "@/components/sections/Health.astro";
 import Results from "@/components/sections/Results.astro";
-import Offer from "@/components/sections/Offer.astro";
 import Process from "@/components/sections/Process.astro";
 import Audience from "@/components/sections/Audience.astro";
 import Topics from "@/components/sections/Topics.astro";
@@ -23,12 +24,12 @@ import LegalNote from "@/components/sections/LegalNote.astro";
 import StickyCta from "@/components/StickyCta.astro";
 import { faqs } from "@/lib/faq";
 
-const pageTitle = "PKV für Lehrer & Referendare | Kostenlose PKV-Erstanalyse";
+const pageTitle = "PKV & Lehrerabsicherung für Lehrer | Fabio Rumpf";
 const pageDescription =
-  "Du bist Referendar, Lehramtsanwärter oder Lehrer? Lass deine PKV-Situation kostenlos und unverbindlich einordnen – mit Blick auf Beihilfe, Gesundheitsfragen und langfristige Planung.";
-const ogTitle = "Kostenlose PKV-Erstanalyse für Lehrer & Referendare";
+  "Persönliche Beratung für Lehrer zu PKV, Beihilfe, Berufsunfähigkeit und anonymer Risikovoranfrage. Fabio Rumpf begleitet dich strukturiert bis zur passenden Entscheidung.";
+const ogTitle = "PKV für Lehrer – mit sauberer Risikovoranfrage | Fabio Rumpf";
 const ogDescription =
-  "Verstehe PKV, Beihilfe und Gesundheitsfragen, bevor du dich entscheidest. Kostenlos, unverbindlich und spezialisiert auf Lehrer und angehende Beamte.";
+  "Ich begleite dich persönlich vom kostenlosen Erstgespräch über die anonyme Risikovoranfrage bis zur passenden PKV-Entscheidung.";
 const canonicalUrl = new URL("/", Astro.site).toString();
 
 const structuredData = {
@@ -41,7 +42,7 @@ const structuredData = {
       name: pageTitle,
       description: pageDescription,
       inLanguage: "de-DE",
-      isPartOf: { "@type": "WebSite", name: "FR Makler – Spezialist für Lehrerabsicherung", url: canonicalUrl },
+      isPartOf: { "@type": "WebSite", name: "Fabio Rumpf – Spezialist für Lehrerabsicherung", url: canonicalUrl },
       author: { "@type": "Person", name: "Fabio Rumpf", jobTitle: "Versicherungsmakler", url: "https://fr-makler.de/ueber-mich/" },
     },
     {
@@ -60,16 +61,17 @@ const structuredData = {
 <Layout title={pageTitle} description={pageDescription} ogTitle={ogTitle} ogDescription={ogDescription} fullTitle>
   <Hero />
   <TrustBar />
-  <Checks />
   <Problem />
-  <Audience />
-  <Reviews />
+  <RiskInquiry />
+  <Process />
   <Results />
-  <Offer />
-  <Career />
+  <Reviews />
+  <Checks />
+  <Comparison />
+  <Audience />
   <Beihilfe />
   <Health />
-  <Process />
+  <Career />
   <Risks />
   <Topics />
   <About />

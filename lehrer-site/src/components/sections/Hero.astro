@@ -2,13 +2,13 @@
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
 import Icon from "@/components/ui/Icon.astro";
-import { leadHref } from "@/lib/site";
+import { leadHref, whatsappHref } from "@/lib/site";
 import classroom from "@/assets/images/klassenzimmer.jpg";
 import portrait from "@/assets/images/fabio-portrait.jpg";
 
 const stars = Array.from({ length: 5 });
 const starPath = "m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z";
-const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen", "Freier Versicherungsmakler", "Ohne Verkaufsdruck"];
+const trust = ["15 Minuten Erstgespräch", "Digitale Gesundheitsprüfung mit Ausfüllhilfe", "Anonyme Risikovoranfrage bei passenden Gesellschaften"];
 ---
 
 <section id="hero" class="on-dark inset-panel relative mt-[var(--section-inset)] overflow-hidden bg-brand-900 text-white" aria-labelledby="hero-title">
@@ -26,22 +26,31 @@ const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen",
 
   <div class="container-x relative grid gap-10 pb-14 pt-24 sm:pb-20 sm:pt-32 lg:min-h-[calc(100svh-24px)] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-20 lg:pt-32">
     <div class="lg:col-span-7 [text-shadow:0_1px_18px_rgb(0_18_19/0.55)]">
-      <p class="eyebrow">Kostenlose PKV-Erstanalyse für Lehrer</p>
+      <p class="eyebrow">Persönliche PKV-Beratung für Lehrer</p>
       <h1 id="hero-title" class="mt-4 text-white sm:mt-5">
-        <span class="t-h1 block !text-white max-sm:!text-[1.9rem]">Die passende PKV für dein Referendariat oder deine Verbeamtung finden</span>
-        <span class="t-h3 mt-2 block sm:mt-3 !font-medium !text-brand-200 max-sm:!text-[1.2rem]">— verständlich, unabhängig und ohne Verkaufsdruck.</span>
+        <span class="t-h1 block !text-white max-sm:!text-[1.9rem]">Private Krankenversicherung für Lehrer</span>
+        <span class="t-h3 mt-2 block sm:mt-3 !font-medium !text-brand-200 max-sm:!text-[1.2rem]">— mit sauberer Risikovoranfrage statt Tarifraten.</span>
       </h1>
       <p class="t-lead mt-5 max-w-2xl text-white max-sm:!text-[16px] max-sm:leading-snug sm:mt-7">
-        Du bist Lehramtsstudent, Referendar, Lehramtsanwärter oder Lehrer? Dann prüfen wir gemeinsam, welche PKV-Lösung zu
-        deinem Status, deiner Beihilfe, deinen Gesundheitsangaben und deiner langfristigen Planung passt.
+        Ich begleite dich persönlich von der ersten Einschätzung über die anonyme Risikovoranfrage bis zur passenden
+        PKV-Entscheidung. Verständlich, strukturiert und abgestimmt auf deine Situation als Lehrer.
       </p>
       <div class="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:gap-4">
-        <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" variant="light" cta="hero" class="w-full [text-shadow:none] sm:w-auto" />
+        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+          <Button href={leadHref} label="Kostenloses Erstgespräch buchen" variant="light" cta="hero" class="w-full [text-shadow:none] sm:w-auto" />
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="hero-whatsapp"
+            aria-label="Frage per WhatsApp stellen (öffnet WhatsApp in neuem Tab)"
+            class="btn btn-outline-light w-full [text-shadow:none] sm:w-auto"
+          >
+            <Icon name="message" class="h-4 w-4" />
+            Frage per WhatsApp stellen
+          </a>
+        </div>
         <p class="microcopy text-white/85">Kostenlos &amp; unverbindlich. Online oder telefonisch möglich.</p>
-        <a href="#pruefpunkte" data-cta="hero-info" class="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-          Erst informieren, dann entscheiden
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg>
-        </a>
       </div>
 
       {/* Phones and tablets: the advisor's portrait follows the call to action – nothing laid over it. */}
@@ -68,7 +77,7 @@ const trust = ["Für Referendare & Lehrer", "PKV, Beihilfe & Gesundheitsfragen",
         </figcaption>
       </figure>
 
-      <ul class="mt-6 flex flex-wrap gap-2 sm:mt-8" aria-label="Was dich erwartet">
+      <ul class="mt-6 flex flex-wrap gap-2 sm:mt-8" aria-label="So gehe ich vor">
         {
           trust.map((item) => (
             <li class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-3 py-1.5 text-[14px] text-white">

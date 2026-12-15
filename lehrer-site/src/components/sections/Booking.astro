@@ -12,7 +12,7 @@ const agenda = [
   "bestehende PKV-Angebote, falls vorhanden",
   "deine nächsten sinnvollen Schritte",
 ];
-const next = ["Du wählst einen freien Termin in meinem Kalender.", "Wir klären deine wichtigsten Fragen.", "Du bekommst einen verständlichen nächsten Schritt."];
+const next = ["Du wählst einen freien Termin in meinem Kalender.", "In 15 Minuten klären wir deine wichtigsten Fragen.", "Du bekommst einen verständlichen nächsten Schritt."];
 ---
 
 <section id="termin" class="section bg-brand-50" aria-labelledby="termin-title">
@@ -21,7 +21,7 @@ const next = ["Du wählst einen freien Termin in meinem Kalender.", "Wir klären
       <div class="relative lg:col-span-5 lg:min-h-[32rem]">
         <Image
           src={portrait}
-          alt="Fabio Rumpf – Termin für die PKV-Erstanalyse"
+          alt="Fabio Rumpf – Termin für das kostenlose Erstgespräch"
           widths={[480, 720, 960]}
           sizes="(min-width: 1024px) 34vw, 100vw"
           class="aspect-[4/3] w-full object-cover object-[50%_12%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
@@ -35,7 +35,7 @@ const next = ["Du wählst einen freien Termin in meinem Kalender.", "Wir klären
 
       <div class="p-7 sm:p-10 lg:col-span-7 lg:p-14">
         <p class="eyebrow">Termin buchen</p>
-        <h2 id="termin-title" class="t-h2 mt-5">Starte deine kostenlose PKV-Erstanalyse</h2>
+        <h2 id="termin-title" class="t-h2 mt-5">Buche dein kostenloses 15-Minuten-Erstgespräch</h2>
         <p class="t-lead mt-6 text-ink-950">
           Wähle einen passenden Termin und beantworte ein paar kurze Fragen zu deiner Situation. Im Gespräch besprechen wir
           persönlich, welche nächsten Schritte für dich sinnvoll sind.
@@ -76,7 +76,7 @@ const next = ["Du wählst einen freien Termin in meinem Kalender.", "Wir klären
         </p>
 
         <div class="mt-10 flex flex-col items-start gap-3">
-          <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" icon="calendar" cta="termin" class="w-full sm:w-auto" />
+          <Button href={leadHref} label="Kostenloses Erstgespräch buchen" icon="calendar" cta="termin" class="w-full sm:w-auto" />
           <p class="microcopy">Kostenlos &amp; unverbindlich. Keine Tarifentscheidung im Erstgespräch.</p>
         </div>
       </div>

@@ -6,51 +6,79 @@ export interface Faq {
 
 export const faqs: Faq[] = [
   {
-    question: "Ist die PKV-Erstanalyse wirklich kostenlos?",
+    question: "Ist das Erstgespräch wirklich kostenlos?",
     answer: [
-      "Ja. Die PKV-Erstanalyse ist für dich kostenlos und unverbindlich.",
-      "Im ersten Schritt geht es darum, deine Situation zu verstehen und deine wichtigsten Fragen einzuordnen.",
-      "Du musst im Gespräch keine Entscheidung treffen.",
+      "Ja. Das erste Gespräch dauert etwa 15 Minuten und ist kostenlos.",
+      "Wir klären deine grundsätzliche Situation, deine ersten Fragen und ob ich dich sinnvoll unterstützen kann.",
     ],
   },
   {
-    question: "Für wen ist die PKV-Erstanalyse geeignet?",
+    question: "Warum startest du mit einer Risikovoranfrage?",
     answer: [
-      "Die PKV-Erstanalyse ist geeignet für Lehramtsstudenten, Referendare, Lehramtsanwärter, angestellte Lehrer, angehende Beamte und bereits verbeamtete Lehrer.",
-      "Besonders sinnvoll ist sie, wenn du vor dem Referendariat, vor der Verbeamtung oder vor einer PKV-Entscheidung stehst.",
+      "Weil bei der PKV nicht nur der Tarif zählt, sondern auch die Frage, zu welchen Bedingungen du überhaupt angenommen wirst.",
+      "Die Risikovoranfrage schafft Klarheit, bevor du eine Entscheidung triffst.",
+    ],
+  },
+  {
+    question: "Was muss ich bei der Gesundheitsprüfung angeben?",
+    answer: [
+      "Du erhältst von mir einen digitalen Link und eine umfangreiche Ausfüllhilfe mit Beispielen. So kannst du deine Angaben strukturiert erfassen.",
+      "Wenn du unsicher bist, kannst du dich bei mir melden.",
+    ],
+  },
+  {
+    question: "Wird direkt ein Antrag bei einer Versicherung gestellt?",
+    answer: [
+      "Nein. Zuerst geht es um eine anonyme Risikovoranfrage.",
+      "Damit hole ich vorab Einschätzungen der Gesellschaften ein, ohne direkt einen verbindlichen Antrag zu stellen.",
+    ],
+  },
+  {
+    question: "Was kann bei der Risikovoranfrage herauskommen?",
+    answer: [
+      "Grundsätzlich sind mehrere Rückmeldungen möglich: Annahme zu Normalbedingungen, Annahme mit Risikozuschlag, Annahme mit Leistungsausschluss oder Ablehnung.",
+      "Ich bespreche mit dir, was die Rückmeldungen bedeuten und welche Option für dich sinnvoll ist.",
+    ],
+  },
+  {
+    question: "Was ist ein Risikozuschlag?",
+    answer: [
+      "Ein Risikozuschlag bedeutet, dass eine Gesellschaft dich grundsätzlich versichern würde, aber wegen bestimmter gesundheitlicher Angaben einen zusätzlichen Beitrag verlangt.",
+      "Ob das sinnvoll ist, prüfe ich mit dir im Vergleich mit den anderen Rückmeldungen.",
+    ],
+  },
+  {
+    question: "Was bedeutet Leistungsausschluss?",
+    answer: [
+      "Ein Leistungsausschluss bedeutet, dass bestimmte gesundheitliche Themen vom Versicherungsschutz ausgeschlossen werden können.",
+      "Auch hier kommt es stark auf den Einzelfall an. Deshalb ordne ich diese Rückmeldung gemeinsam mit dir ein.",
+    ],
+  },
+  {
+    question: "Was passiert, wenn eine Gesellschaft ablehnt?",
+    answer: [
+      "Eine Ablehnung bedeutet nicht automatisch, dass keine Lösung möglich ist.",
+      "Entscheidend ist, welche Gesellschaft ablehnt, warum sie ablehnt und welche Alternativen es gibt. Genau deshalb frage ich nicht nur eine Gesellschaft an.",
+    ],
+  },
+  {
+    question: "Muss ich nach dem Erstgespräch etwas abschließen?",
+    answer: [
+      "Nein. Das Erstgespräch dient dazu, deine Situation zu verstehen und den nächsten sinnvollen Schritt zu klären.",
+      "Eine Entscheidung triffst du erst, wenn alle relevanten Informationen und Rückmeldungen vorliegen.",
+    ],
+  },
+  {
+    question: "Für wen ist die Beratung geeignet?",
+    answer: [
+      "Die Beratung eignet sich für Lehrer, die ihre PKV, Beihilfe oder Berufsunfähigkeit sauber klären möchten — besonders dann, wenn Gesundheitsfragen, Vorerkrankungen oder Unsicherheit bei der Tarifwahl eine Rolle spielen.",
     ],
   },
   {
     question: "Muss ich schon ein PKV-Angebot haben?",
     answer: [
       "Nein.",
-      "Du kannst die PKV-Erstanalyse nutzen, wenn du ganz am Anfang stehst und erst einmal verstehen möchtest, worauf es ankommt.",
-      "Wenn du bereits ein oder mehrere Angebote hast, können wir diese gemeinsam einordnen.",
-    ],
-  },
-  {
-    question: "Geht es im Gespräch nur um den günstigsten Tarif?",
-    answer: [
-      "Nein.",
-      "Der Beitrag ist wichtig, aber nicht der einzige entscheidende Punkt.",
-      "Wir schauen auch auf Leistungen, Gesundheitsfragen, Beihilfe, Bedingungen, langfristige Entwicklung und deine persönliche Situation.",
-      "Nicht der billigste Tarif zählt, sondern eine passende Lösung.",
-    ],
-  },
-  {
-    question: "Was passiert, wenn ich gesundheitliche Themen habe?",
-    answer: [
-      "Dann ist es besonders wichtig, sauber vorzugehen.",
-      "Je nach Situation kann eine anonyme Risikovoranfrage sinnvoll sein, bevor du einen offiziellen Antrag stellst.",
-      "In der PKV-Erstanalyse besprechen wir, worauf du achten solltest und welcher nächste Schritt sinnvoll sein kann.",
-    ],
-  },
-  {
-    question: "Was ist eine anonyme Risikovoranfrage?",
-    answer: [
-      "Bei einer anonymen Risikovoranfrage wird vorab geprüft, wie Versicherer bestimmte gesundheitliche Angaben einschätzen könnten — ohne direkt einen verbindlichen Antrag zu stellen.",
-      "Das kann helfen, Risiken besser einzuschätzen und unnötige Fehler zu vermeiden.",
-      "Ob das in deinem Fall sinnvoll ist, hängt von deiner persönlichen Situation ab.",
+      "Du kannst auch ganz am Anfang stehen. Wenn du bereits ein oder mehrere Angebote hast, ordne ich sie gemeinsam mit dir ein.",
     ],
   },
   {
@@ -60,10 +88,6 @@ export const faqs: Faq[] = [
       "Als Beamter oder Beamtenanwärter versicherst du in der privaten Krankenversicherung meist nur den Teil, der nicht über die Beihilfe abgedeckt ist.",
       "Wie hoch dein Beihilfeanspruch ist und worauf du achten solltest, hängt unter anderem von deinem Bundesland und deinem Status ab.",
     ],
-  },
-  {
-    question: "Muss ich mich in der PKV-Erstanalyse entscheiden?",
-    answer: ["Nein.", "Die PKV-Erstanalyse soll dir eine fachliche Orientierung geben.", "Du entscheidest danach in Ruhe, ob und wie du weitermachen möchtest."],
   },
   {
     question: "Brauche ich als Referendar eine private Krankenversicherung?",
@@ -76,7 +100,7 @@ export const faqs: Faq[] = [
     question: "Was ist, wenn ich erst angestellt bin und später verbeamtet werde?",
     answer: [
       "Dann ist eine saubere Planung besonders wichtig. Denn dein Versicherungsstatus kann sich verändern, wenn du später verbeamtet wirst.",
-      "In der PKV-Erstanalyse schauen wir, worauf du in dieser Übergangsphase achten solltest.",
+      "Im Erstgespräch schauen wir, worauf du in dieser Übergangsphase achten solltest.",
     ],
   },
   {
@@ -90,14 +114,14 @@ export const faqs: Faq[] = [
     question: "Berätst du auch zu Dienstunfähigkeit?",
     answer: [
       "Ja.",
-      "Gerade für Lehrer ist die Absicherung der eigenen Arbeitskraft ein wichtiges Thema. In der PKV-Erstanalyse können wir einordnen, ob und wann eine Dienst­unfähigkeits­absicherung für dich relevant ist.",
+      "Gerade für Lehrer ist die Absicherung der eigenen Arbeitskraft ein wichtiges Thema. Im Gespräch ordne ich mit dir ein, ob und wann eine Dienst­unfähigkeits­absicherung für dich relevant ist.",
     ],
   },
   {
     question: "Was ist eine Amtshaftpflicht?",
     answer: [
       "Eine Amtshaftpflicht kann für Lehrer wichtig sein, wenn im beruflichen Alltag ein Schaden entsteht und du dafür haftbar gemacht wirst.",
-      "Ob und in welchem Umfang du sie brauchst, hängt von deiner Situation ab. Auch dieses Thema können wir im Rahmen deiner Lehrerabsicherung besprechen.",
+      "Ob und in welchem Umfang du sie brauchst, hängt von deiner Situation ab. Auch dieses Thema bespreche ich gern mit dir im Rahmen deiner Lehrerabsicherung.",
     ],
   },
   {
@@ -111,7 +135,7 @@ export const faqs: Faq[] = [
     question: "Findet die Beratung online statt?",
     answer: [
       "Ja.",
-      "Die PKV-Erstanalyse kann online oder telefonisch stattfinden. Du brauchst dafür nur einen ruhigen Moment und deine wichtigsten Fragen.",
+      "Das Erstgespräch und die Beratung finden online oder telefonisch statt. Du brauchst dafür nur einen ruhigen Moment und deine wichtigsten Fragen.",
     ],
   },
 ];

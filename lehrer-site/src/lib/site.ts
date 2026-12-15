@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "Fabio Rumpf",
-  brand: "FR Makler",
+  /** Visible name on the landing page – personal, not the company name. */
+  brand: "Fabio Rumpf",
   claim: "Spezialist für Lehrerabsicherung",
   phone: "0561 94033160",
   phoneHref: "tel:056194033160",
@@ -13,13 +14,13 @@ export const siteConfig = {
   whatsappNumber: "4956194033160",
   /** Vorformulierte WhatsApp-Nachricht. */
   whatsappMessage:
-    "Hallo FR Makler, ich bin Lehrer und habe eine Frage zu PKV, Beihilfe oder Berufsunfähigkeit. Könnt ihr mir kurz weiterhelfen?",
+    "Hallo Fabio, ich bin Lehrer und habe eine Frage zu PKV, Beihilfe oder Risikovoranfrage. Kannst du mir kurz weiterhelfen?",
   mainSiteUrl: "https://fr-makler.de",
   /** Explainer video (MP4 path in public/ or YouTube ID). Empty = show poster with "Video folgt". */
   videoSrc: "",
 };
 
-/** Every booking runs through the Calendly page for the free PKV-Erstanalyse / Erstgespräch. */
+/** Every booking runs through the Calendly page for the free 15-minute Erstgespräch. */
 export const leadHref = siteConfig.calendlyPkvUrl;
 export const BOOKING_URL = leadHref;
 

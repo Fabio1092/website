@@ -1,6 +1,7 @@
 ---
 import Button from "@/components/ui/Button.astro";
-import { leadHref } from "@/lib/site";
+import Icon from "@/components/ui/Icon.astro";
+import { leadHref, whatsappHref } from "@/lib/site";
 
 const trust = ["Freier Versicherungsmakler", "5,0 aus über 40 Google-Bewertungen", "Online oder telefonisch", "Ohne Verkaufsdruck"];
 ---
@@ -8,18 +9,12 @@ const trust = ["Freier Versicherungsmakler", "5,0 aus über 40 Google-Bewertunge
 <section id="final-cta" class="on-dark inset-panel bg-brand-800 text-[var(--text-quaternary)]" aria-labelledby="final-title">
   <div class="container-x section text-center">
     <div class="mx-auto max-w-[48.5rem]">
-      <p class="eyebrow">Kostenlose PKV-Erstanalyse</p>
-      <h2 id="final-title" class="t-h2 mt-5 !text-white">Lass deine PKV-Situation fachlich einordnen, bevor du dich entscheidest.</h2>
-      <div class="t-lead prose-stack mx-auto mt-8 max-w-2xl">
-        <p>
-          Die private Krankenversicherung ist eine wichtige Entscheidung für dein Referendariat, deine Verbeamtung und deine
-          langfristige Absicherung. Du musst sie nicht allein treffen – und nicht nur nach dem Monatsbeitrag bewerten.
-        </p>
-        <p class="text-white">
-          In der kostenlosen PKV-Erstanalyse schauen wir gemeinsam auf deine Situation und besprechen, welcher nächste Schritt
-          sinnvoll ist.
-        </p>
-      </div>
+      <p class="eyebrow">Kostenloses Erstgespräch</p>
+      <h2 id="final-title" class="t-h2 mt-5 !text-white">Du möchtest wissen, welche PKV-Lösung für dich als Lehrer realistisch ist?</h2>
+      <p class="t-lead mx-auto mt-8 max-w-2xl">
+        Dann lass uns im ersten Schritt deine Situation klären. Im kostenlosen 15-Minuten-Gespräch bekommst du eine erste
+        Orientierung und erfährst, wie ich deine Risikovoranfrage sauber vorbereite.
+      </p>
       <ul class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Das erwartet dich">
         {
           trust.map((item) => (
@@ -31,8 +26,21 @@ const trust = ["Freier Versicherungsmakler", "5,0 aus über 40 Google-Bewertunge
         }
       </ul>
       <div class="mt-8 flex flex-col items-center gap-3">
-        <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" variant="light" cta="final" class="w-full sm:w-auto" />
-        <p class="microcopy">Kostenlos &amp; unverbindlich. Keine Tarifentscheidung im Erstgespräch.<br />Du entscheidest danach in Ruhe, ob und wie du weitermachen möchtest.</p>
+        <div class="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+          <Button href={leadHref} label="Kostenloses Erstgespräch buchen" variant="light" cta="final" class="w-full sm:w-auto" />
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="final-whatsapp"
+            aria-label="Per WhatsApp fragen (öffnet WhatsApp in neuem Tab)"
+            class="btn btn-outline-light w-full sm:w-auto"
+          >
+            <Icon name="message" class="h-4 w-4" />
+            Per WhatsApp fragen
+          </a>
+        </div>
+        <p class="microcopy">Kostenlos &amp; unverbindlich. Du entscheidest erst, wenn alle Rückmeldungen vorliegen.</p>
       </div>
     </div>
   </div>

@@ -3,7 +3,12 @@ import Button from "@/components/ui/Button.astro";
 import Icon, { type IconName } from "@/components/ui/Icon.astro";
 import { leadHref } from "@/lib/site";
 
-// The five points of the free PKV-Erstanalyse – moved out of the hero so the advisor's portrait stays uncovered.
+// What I look at with you – from the free Erstgespräch to the decision.
+const facts = [
+  "Kein Verkaufsgespräch mit Entscheidungsdruck",
+  "Nicht nur der günstigste Tarif",
+  "Konkrete Empfehlung erst nach individueller Prüfung",
+];
 const checks: { icon: IconName; title: string; text: string }[] = [
   { icon: "user", title: "Status", text: "Studium, Referendariat, Angestelltenverhältnis oder Verbeamtung" },
   { icon: "landmark", title: "Beihilfe", text: "Bundesland, Anspruch und Absicherungsbedarf verstehen" },
@@ -16,11 +21,11 @@ const checks: { icon: IconName; title: string; text: string }[] = [
 <section id="pruefpunkte" class="section bg-brand-50" aria-labelledby="pruefpunkte-title">
   <div class="container-x">
     <div class="mx-auto max-w-[46rem] text-center">
-      <p class="eyebrow">Deine PKV-Erstanalyse</p>
-      <h2 id="pruefpunkte-title" class="t-h2 mt-5">Was wir in deiner PKV-Erstanalyse prüfen</h2>
+      <p class="eyebrow">Kostenloses Erstgespräch</p>
+      <h2 id="pruefpunkte-title" class="t-h2 mt-5">Worauf ich bei deiner PKV-Entscheidung mit dir schaue</h2>
       <p class="t-lead mt-6">
         Damit du deine PKV-Entscheidung nicht nur nach dem Monatsbeitrag triffst, sondern deine Situation sauber einordnen
-        kannst.
+        kannst. Das kostenlose Erstgespräch ist der erste Schritt – unverbindlich und ohne Entscheidungsdruck.
       </p>
     </div>
 
@@ -45,8 +50,19 @@ const checks: { icon: IconName; title: string; text: string }[] = [
       }
     </ol>
 
+    <ul class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Was das Erstgespräch ausmacht">
+      {
+        facts.map((fact) => (
+          <li class="inline-flex items-center gap-2 rounded-full border border-brand-800/15 bg-white px-3.5 py-1.5 text-[14px] text-ink-950">
+            <Icon name="check" class="h-3.5 w-3.5 text-brand-600" strokeWidth={2.5} />
+            {fact}
+          </li>
+        ))
+      }
+    </ul>
+
     <div class="mt-10 flex flex-col items-center gap-3 text-center">
-      <Button href={leadHref} label="Kostenlose PKV-Erstanalyse anfragen" cta="pruefpunkte" class="w-full sm:w-auto" />
+      <Button href={leadHref} label="Kostenloses Erstgespräch buchen" cta="pruefpunkte" class="w-full sm:w-auto" />
       <p class="microcopy">Kostenlos &amp; unverbindlich. Keine Tarifentscheidung im Erstgespräch.</p>
     </div>
   </div>

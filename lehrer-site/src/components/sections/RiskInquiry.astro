@@ -1,0 +1,81 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Icon, { type IconName } from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
+
+const steps: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: "file",
+    title: "1. Digital ausfüllen",
+    text: "Du erhältst einen digitalen Link und füllst deine Gesundheitsangaben Schritt für Schritt aus — inklusive Ausfüllhilfe und Beispielen.",
+  },
+  {
+    icon: "shield",
+    title: "2. Anonym anfragen",
+    text: "Ich bereite deine Angaben sauber auf und stelle deine Risikovoranfrage anonym bei passenden Gesellschaften.",
+  },
+  {
+    icon: "compass",
+    title: "3. Rückmeldungen einordnen",
+    text: "Sobald die Voten der Gesellschaften vorliegen, bespreche ich mit dir, welche Option fachlich und langfristig am sinnvollsten ist.",
+  },
+];
+const outcomes = ["Annahme zu Normalbedingungen", "Annahme mit Risikozuschlag", "Annahme mit Leistungs\u00adausschluss", "Ablehnung"];
+---
+
+<section id="risikovoranfrage" class="on-dark inset-panel bg-brand-800 text-[var(--text-quaternary)]" aria-labelledby="risikovoranfrage-title">
+  <div class="container-x section">
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">Risikovoranfrage</p>
+        <h2 id="risikovoranfrage-title" class="t-h2 mt-5 !text-white">Die Risikovoranfrage: Der saubere Weg, bevor du dich entscheidest.</h2>
+        <p class="t-lead mt-6 text-white">
+          Mit der Risikovoranfrage bringe ich Licht ins Dunkel, bevor ein verbindlicher Antrag gestellt wird. So erkennst du
+          vorab, welche Gesellschaften dich zu welchen Bedingungen versichern würden.
+        </p>
+      </div>
+      <p class="lg:col-span-5 lg:self-end">
+        Nach dem kostenlosen Erstgespräch erhältst du von mir einen digitalen Link zur Gesundheitsprüfung. Dort kannst du deine
+        Angaben strukturiert erfassen. Damit du nicht allein davor sitzt, bekommst du eine umfangreiche Ausfüllhilfe mit
+        Beispielen. Wenn du Rückfragen hast, bin ich währenddessen für dich erreichbar.
+      </p>
+    </div>
+
+    <ol class="mt-12 grid gap-4 md:grid-cols-3">
+      {
+        steps.map((step, index) => (
+          <li data-reveal style={`transition-delay:${index * 80}ms`} class="rounded-2xl bg-white/10 p-6 sm:p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-800">
+              <Icon name={step.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="t-h4 mt-5 !text-white">{step.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-4 rounded-2xl border border-white/20 p-6 sm:p-8">
+      <h3 class="font-sans text-[13px] font-semibold uppercase tracking-[1.6px] text-gold-300">Mögliche Ergebnisse der Risikovoranfrage</h3>
+      <ul class="mt-5 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          outcomes.map((outcome) => (
+            <li class="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 text-white">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-gold-300" aria-hidden="true" />
+              {outcome}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 max-w-3xl">
+        Nicht jede Rückmeldung ist automatisch schlecht. Entscheidend ist, die Ergebnisse richtig einzuordnen und daraus die
+        beste realistische Lösung für deine Situation abzuleiten.
+      </p>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start gap-3">
+      <Button href={leadHref} label="Erstgespräch zur Risikovoranfrage buchen" variant="light" cta="risikovoranfrage" class="w-full sm:w-auto" />
+      <p class="microcopy">Kostenlos &amp; unverbindlich. Kein verbindlicher Antrag ohne vorherige Prüfung.</p>
+    </div>
+  </div>
+</section>

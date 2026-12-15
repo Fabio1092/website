@@ -1,0 +1,158 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Disclosure from "@/components/ui/Disclosure.astro";
+import Icon, { type IconName } from "@/components/ui/Icon.astro";
+import { leadHref } from "@/lib/site";
+
+// Two-column graphic: what people compare first vs. what should really be checked.
+const compared = ["Monatsbeitrag", "Tarifname", "schnelle Empfehlung", "bekannte Gesellschaft", "erster Online-Vergleich"];
+const checked = [
+  "Beihilfeanspruch",
+  "Gesundheitsangaben",
+  "Leistungen und Bedingungen",
+  "langfristige Beitragsentwicklung",
+  "Wechselmöglichkeiten",
+  "persönliche Lebensplanung",
+  "Absicherung über die PKV hinaus",
+];
+const factors = [
+  "deinem Beamtenstatus",
+  "deinem Bundesland",
+  "deiner Beihilfe",
+  "deiner Gesundheitshistorie",
+  "deinem Eintrittszeitpunkt",
+  "deiner langfristigen Laufbahn",
+  "deiner Familienplanung",
+  "deinem Sicherheitsbedürfnis",
+  "deiner finanziellen Strategie",
+];
+const questions: { icon: IconName; text: string }[] = [
+  { icon: "route", text: "Welche PKV passt überhaupt zu meinem Referendariat?" },
+  { icon: "landmark", text: "Wie funktioniert Beihilfe eigentlich genau?" },
+  { icon: "heart", text: "Worauf muss ich bei Gesundheitsfragen achten?" },
+  { icon: "info", text: "Was passiert, wenn ich Vorerkrankungen habe?" },
+  { icon: "coins", text: "Ist der günstigste Tarif auch der passende?" },
+  { icon: "briefcase", text: "Was ist, wenn ich erst angestellt bin und später verbeamtet werde?" },
+  { icon: "shield", text: "Brauche ich zusätzlich eine Dienst­unfähigkeits­absicherung?" },
+  { icon: "scale", text: "Was ist mit Amtshaftpflicht?" },
+  { icon: "trend", text: "Wie plane ich langfristig bis zur Pension?" },
+];
+const calculatorShows = ["Monatsbeiträge", "Tarifnamen", "einzelne Leistungsmerkmale", "oberflächliche Vergleiche", "scheinbar günstige Optionen"];
+const mustKnow = [
+  "Passt der Tarif zu deinem Beamtenstatus?",
+  "Wie werden Gesundheitsangaben bewertet?",
+  "Welche Leistungen fehlen im Detail?",
+  "Welche Rolle spielt Beihilfeergänzung?",
+  "Was passiert bei Angestelltenverhältnis und späterer Verbeamtung?",
+  "Wie sieht eine langfristige Beitragsstrategie aus?",
+  "Welche Gesellschaft passt zu deiner Gesundheitshistorie?",
+];
+---
+
+<section id="vergleich" class="section" aria-labelledby="vergleich-title">
+  <div class="container-x">
+    <div class="mx-auto max-w-[48rem] text-center">
+      <p class="eyebrow">Tarife richtig einordnen</p>
+      <h2 id="vergleich-title" class="t-h2 mt-5">Warum du deine PKV nicht nur nach dem Monatsbeitrag auswählen solltest</h2>
+      <p class="t-lead mt-6">
+        Der Beitrag ist wichtig, aber nicht der einzige entscheidende Punkt. Gerade bei Lehrern, Referendaren und angehenden
+        Beamten spielen Beihilfe, Gesundheitsfragen, Leistungen, Tarifbedingungen und langfristige Planung eine große Rolle.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-[0.8fr_1.2fr]">
+      <div class="rounded-2xl border border-black/10 p-6 sm:p-8">
+        <h3 class="font-sans text-[13px] font-semibold uppercase tracking-[1.6px] text-[var(--text-secondary)]">Was viele zuerst vergleichen</h3>
+        <ul class="mt-5 space-y-2.5">
+          {
+            compared.map((item) => (
+              <li class="flex items-center gap-3 rounded-lg bg-muted px-4 py-3 text-ink-950/70">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-black/30" aria-hidden="true" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="on-dark rounded-2xl bg-brand-800 p-6 sm:p-8">
+        <h3 class="font-sans text-[13px] font-semibold uppercase tracking-[1.6px] text-gold-300">Was wirklich geprüft werden sollte</h3>
+        <ul class="mt-5 grid gap-2.5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+          {
+            checked.map((item) => (
+              <li class="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 text-white sm:max-md:last:col-span-2 lg:last:col-span-2">
+                <Icon name="check" class="h-4 w-4 shrink-0 text-gold-300" strokeWidth={2.5} />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="t-statement mx-auto mt-12 max-w-[44rem] text-center !text-[clamp(1.375rem,2.4vw,1.875rem)]">
+      Nicht der billigste Tarif zählt, sondern eine Lösung, die <span class="text-brand-600">zu deiner persönlichen Situation passt.</span>
+    </p>
+
+    <div class="mt-10">
+      <p class="text-[15px] font-semibold text-ink-950">Deine Entscheidung hängt ab von:</p>
+      <ul class="mt-4 flex flex-wrap gap-2.5" aria-label="Faktoren deiner Entscheidung">
+        {factors.map((factor) => <li class="tag !text-[14px]">{factor}</li>)}
+      </ul>
+    </div>
+
+    <div class="mt-10 grid gap-x-10 lg:grid-cols-2">
+      <Disclosure summary="Typische Fragen, die viele Referendare beschäftigen">
+        <ul class="space-y-3">
+          {
+            questions.map((question) => (
+              <li class="flex items-start gap-3 text-ink-950">
+                <Icon name={question.icon} class="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-700" />
+                <span>{question.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </Disclosure>
+      <Disclosure summary="Warum der Monatsbeitrag allein täuscht" class="max-lg:border-t-0">
+        <p>
+          Die meisten Referendare vergleichen PKV-Tarife sehr früh — und verstehen die eigentlichen Risiken erst spät. Den
+          Monatsbeitrag zuerst anzuschauen, ist verständlich.
+        </p>
+        <p>
+          Aber bei der privaten Krankenversicherung geht es nicht nur darum, welcher Tarif auf den ersten Blick günstig
+          aussieht. Entscheidend ist, ob der Tarif zu deinem Beamtenstatus, deinem Bundesland, deiner Beihilfe, deiner
+          Gesundheitshistorie und deinen langfristigen Zielen passt.
+        </p>
+        <p>
+          Eine unpassende Entscheidung fällt oft nicht sofort auf. Sie zeigt sich häufig erst später — wenn Leistungen fehlen,
+          Gesundheitsangaben unklar waren oder der Tarif nicht mehr zu deiner Lebenssituation passt.
+        </p>
+      </Disclosure>
+      <Disclosure summary="Warum ein Vergleichsrechner allein nicht reicht" class="border-t-0">
+        <p class="font-semibold text-ink-950">Was ein Rechner dir zeigt:</p>
+        <ul class="list-disc space-y-1 pl-5">{calculatorShows.map((item) => <li>{item}</li>)}</ul>
+        <p class="font-semibold text-ink-950">Was du wirklich wissen solltest:</p>
+        <ul class="list-disc space-y-1 pl-5">{mustKnow.map((item) => <li>{item}</li>)}</ul>
+        <p>
+          Ein Tarif, der heute günstig wirkt, kann langfristig unpassend sein, wenn er an der falschen Stelle spart. Deshalb
+          bekommst du bei mir keine reine Beitragsliste, sondern eine verständliche Einordnung.
+        </p>
+      </Disclosure>
+      <Disclosure summary="Warum Lehrer und Referendare spezialisierte Beratung brauchen" class="border-t-0">
+        <p>
+          Die PKV für Lehrer ist kein Standardthema. Ein Tarif, der für eine Person passt, kann für eine andere unpassend sein.
+          Deshalb reicht es nicht, einfach Beiträge zu vergleichen.
+        </p>
+        <p>
+          Langfristig zählt, ob Leistungen, Bedingungen, Gesundheitsprüfung und Beitragsentwicklung zu deiner Situation passen.
+          Genau darum geht es in meiner Beratung.
+        </p>
+      </Disclosure>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center gap-3 text-center">
+      <Button href={leadHref} label="PKV-Angebote einordnen lassen" cta="vergleich" class="w-full sm:w-auto" />
+      <p class="microcopy">Eine Empfehlung ist erst sinnvoll, wenn deine Situation verstanden wurde.</p>
+    </div>
+  </div>
+</section>
