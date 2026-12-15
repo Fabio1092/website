@@ -16,6 +16,8 @@ export const siteConfig = {
   whatsappMessage:
     "Hallo Fabio, ich bin Lehrer und habe eine Frage zu PKV, Beihilfe oder Risikovoranfrage. Kannst du mir kurz weiterhelfen?",
   mainSiteUrl: "https://fr-makler.de",
+  instagramUrl: "https://www.instagram.com/fr.makler/",
+  instagramHandle: "@fr.makler",
   /** Explainer video (MP4 path in public/ or YouTube ID). Empty = show poster with "Video folgt". */
   videoSrc: "",
 };

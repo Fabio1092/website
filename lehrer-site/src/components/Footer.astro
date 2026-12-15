@@ -34,6 +34,17 @@ const legal = [
             <span class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"><Icon name="mail" class="h-4 w-4" /></span>
             {siteConfig.email}
           </a>
+          <a
+            href={siteConfig.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="footer-instagram"
+            aria-label={`Instagram ${siteConfig.instagramHandle} (öffnet in neuem Tab)`}
+            class="inline-flex items-center gap-3 hover:opacity-70"
+          >
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"><Icon name="instagram" class="h-4 w-4" /></span>
+            Instagram {siteConfig.instagramHandle}
+          </a>
         </div>
       </div>
 
