@@ -1,31 +1,56 @@
 ---
-import { leadHref } from "@/lib/site";
+import Icon from "@/components/ui/Icon.astro";
+import { leadHref, whatsappHref } from "@/lib/site";
 ---
 
+{/* Mobile only: WhatsApp (secondary) and booking (primary) at the bottom edge. */}
 <div
   id="sticky-cta"
   hidden
-  class="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 lg:hidden"
+  class="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 md:hidden"
 >
-  <a href={leadHref} target="_blank" rel="noopener noreferrer" data-cta="sticky" class="btn btn-dark w-full">Erstanalyse anfragen<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+  <div class="grid grid-cols-[2fr_3fr] gap-2 rounded-xl bg-white/90 p-1.5 shadow-[0_1px_0_var(--border-primary)] [-webkit-backdrop-filter:var(--blur-overlay)] [backdrop-filter:var(--blur-overlay)]">
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta="sticky-whatsapp"
+      aria-label="Frage per WhatsApp schreiben (öffnet WhatsApp in neuem Tab)"
+      class="btn btn-outline !min-h-12 !gap-2 !px-3"
+    >
+      <Icon name="message" class="h-4 w-4" />
+      WhatsApp
+    </a>
+    <a
+      href={leadHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta="sticky"
+      aria-label="Kostenloses Erstgespräch – Termin buchen (öffnet in neuem Tab)"
+      class="btn btn-dark !min-h-12 !gap-2 !px-3"
+    >
+      <Icon name="calendar" class="h-4 w-4" />
+      Termin buchen
+    </a>
+  </div>
 </div>
 
 <script>
-  // Shown after the hero; hidden while the booking section, the final CTA, the footer or the cookie banner is visible.
+  // Shown once the hero button has scrolled away; hidden while the booking section, the final CTA, the footer or the cookie banner is visible.
   const bar = document.getElementById("sticky-cta");
-  const hero = document.getElementById("hero");
+  const heroCta = document.querySelector('#hero [data-cta="hero"]');
   const banner = document.getElementById("cookie-consent");
-  if (bar && hero) {
-    let pastHero = false;
+  if (bar && heroCta) {
+    let pastHeroCta = false;
     const blocking = new Set<Element>();
     const update = () => {
       const bannerOpen = banner !== null && !banner.classList.contains("hidden");
-      bar.hidden = !pastHero || blocking.size > 0 || bannerOpen;
+      bar.hidden = !pastHeroCta || blocking.size > 0 || bannerOpen;
     };
     new IntersectionObserver(([entry]) => {
-      pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      pastHeroCta = !entry.isIntersecting && entry.boundingClientRect.top < 0;
       update();
-    }).observe(hero);
+    }).observe(heroCta);
     const blocker = new IntersectionObserver((entries) => {
       for (const entry of entries) entry.isIntersecting ? blocking.add(entry.target) : blocking.delete(entry.target);
       update();

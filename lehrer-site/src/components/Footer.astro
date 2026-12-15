@@ -16,11 +16,14 @@ const legal = [
       <div class="max-w-md">
         <a href="#top" class="flex items-center gap-3 text-white">
           <img src="/images/Logo.png" alt="" width="40" height="40" class="h-10 w-10 rounded-md" loading="lazy" />
-          <span class="font-serif text-2xl font-semibold">{siteConfig.brand}</span>
+          <span class="flex flex-col leading-none">
+            <span class="font-serif text-2xl font-semibold">{siteConfig.brand}</span>
+            <span class="mt-1.5 text-[12px] font-semibold uppercase tracking-[1.4px] text-gold-300">{siteConfig.claim}</span>
+          </span>
         </a>
         <p class="mt-6">
-          Spezialisierte Beratung für Referendare, Lehramtsanwärter und Lehrer rund um PKV, Beihilfe, Dienstunfähigkeit,
-          Amtshaftpflicht und langfristige Planung.
+          Persönliche Beratung für Lehrer – vom Referendariat bis zur Pension: PKV, Beihilfe, Dienstunfähigkeit, Amtshaftpflicht
+          und langfristige Planung.
         </p>
         <div class="mt-8 flex flex-col gap-3 text-white">
           <a href={siteConfig.phoneHref} class="inline-flex items-center gap-3 hover:opacity-70">

@@ -1,24 +1,46 @@
 ---
-import { leadHref, siteConfig } from "@/lib/site";
+import Icon from "@/components/ui/Icon.astro";
+import { leadHref, siteConfig, whatsappHref } from "@/lib/site";
 ---
 
-{/* Landing page header: brand and one call to action – no section navigation that leads visitors away from the goal. */}
+{/* Landing page header: brand, claim and two calls to action – no section navigation that leads visitors away from the goal.
+    Phones show the brand only; the sticky bar at the bottom carries both actions there. */}
 <header id="site-header" data-scrolled="false" class="fixed inset-x-0 top-0 z-50">
   <div class="header-bar mx-[var(--section-inset)] mt-[var(--section-inset)] rounded-xl transition-[background-color,color,box-shadow,margin] duration-300">
     <div class="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
-      <a href="#top" class="flex min-w-0 items-center gap-3" aria-label={`${siteConfig.brand} – zum Seitenanfang`}>
-        <img src="/images/Logo.png" alt="" width="36" height="36" class="hidden h-9 w-9 shrink-0 rounded-md sm:block" />
+      <a href="#top" class="flex min-w-0 items-center gap-3" aria-label={`${siteConfig.brand} – ${siteConfig.claim} – zum Seitenanfang`}>
+        <img src="/images/Logo.png" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-md" />
         <span class="flex min-w-0 flex-col leading-none">
-          <span class="truncate font-serif text-[16px] font-semibold tracking-[-0.3px] sm:text-[21px] sm:tracking-[-0.2px]">{siteConfig.brand}</span>
-          <span class="header-sub mt-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[1.4px]">von Fabio Rumpf</span>
+          <span class="font-serif text-[19px] font-semibold tracking-[-0.2px] sm:text-[21px]">{siteConfig.brand}</span>
+          <span class="header-sub mt-1 truncate text-[10px] font-semibold uppercase tracking-[0.9px] min-[360px]:text-[11px] min-[360px]:tracking-[1.2px] sm:tracking-[1.4px]">{siteConfig.claim}</span>
         </span>
       </a>
 
-      <a href={leadHref} target="_blank" rel="noopener noreferrer" data-cta="header" class="header-cta btn hidden shrink-0 !min-h-11 !gap-2 !px-3 !py-3 !text-[14px] min-[410px]:inline-flex sm:!px-5 sm:!text-[15px]">
-        <span class="btn-roll md:hidden"><span>Erstanalyse anfragen</span></span>
-        <span class="btn-roll hidden md:block"><span>Kostenlose PKV-Erstanalyse anfragen</span><span aria-hidden="true">Kostenlose PKV-Erstanalyse anfragen</span></span>
-        <span class="sr-only">(öffnet in neuem Tab)</span>
-      </a>
+      <div class="hidden shrink-0 items-center gap-2.5 md:flex">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="header-whatsapp"
+          aria-label="Frage per WhatsApp schreiben (öffnet WhatsApp in neuem Tab)"
+          class="header-wa btn !min-h-11 !gap-2 !px-4 !py-3 !text-[15px]"
+        >
+          <Icon name="message" class="h-4 w-4" />
+          <span class="lg:hidden">WhatsApp</span>
+          <span class="hidden lg:inline">WhatsApp schreiben</span>
+        </a>
+        <a
+          href={leadHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="header"
+          aria-label="Kostenloses Erstgespräch buchen (Terminbuchung öffnet in neuem Tab)"
+          class="header-cta btn !min-h-11 !gap-2 !px-5 !py-3 !text-[15px]"
+        >
+          <span class="btn-roll lg:hidden"><span>Erstgespräch buchen</span></span>
+          <span class="btn-roll hidden lg:block"><span>Kostenloses Erstgespräch buchen</span><span aria-hidden="true">Kostenloses Erstgespräch buchen</span></span>
+        </a>
+      </div>
     </div>
   </div>
 </header>
@@ -38,6 +60,13 @@ import { leadHref, siteConfig } from "@/lib/site";
   .header-cta:hover {
     background: var(--bg-senary);
   }
+  .header-wa {
+    border: 1px solid rgb(255 255 255 / 0.45);
+    color: #fff;
+  }
+  .header-wa:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
   #site-header[data-scrolled="true"] .header-bar {
     margin-top: 0;
     margin-inline: 0;
@@ -54,6 +83,13 @@ import { leadHref, siteConfig } from "@/lib/site";
   #site-header[data-scrolled="true"] .header-cta {
     background: var(--bg-secondary);
     color: #fff;
+  }
+  #site-header[data-scrolled="true"] .header-wa {
+    border-color: var(--border-primary);
+    color: var(--text-primary);
+  }
+  #site-header[data-scrolled="true"] .header-wa:hover {
+    background: var(--bg-senary);
   }
   #site-header[data-scrolled="true"] .header-cta:hover {
     background: var(--bg-tertiary);
